@@ -10,7 +10,9 @@ extends TCursorScreen
 ## A game's own menu scene may list only some entries (`entry_ids`), add its own (`own_entries`) and
 ## open entries with a button instead of a row (`shortcuts`, `shortcut_buttons`); left empty, every
 ## registered entry with `listed` is listed. A shortcut whose entry is hidden by its `visible_when`
-## does nothing, is left out of `shortcut_label` and hides its button.
+## does nothing, is left out of `shortcut_label` and hides its button. `entry_flags` hides an entry
+## (its row, its shortcut and its button) while a game flag is off, so a game shows the Pokédex only
+## once the player has it. Rows, shortcut buttons and shortcut keys sound as A does (`choose_sound`).
 
 const DESCRIPTION_PREFIX: String = "START_MENU_DESC_"
 const PROMPT_KEY: StringName = &"START_MENU_PROMPT"
@@ -43,6 +45,9 @@ const PLAIN_SIGNS: Dictionary[String, String] = {"−": "-"}
 ## Labels (inside the buttons, usually) that show the button of the game action of `shortcuts` that
 ## opens the entry: entry id to label. Hidden when no action opens it.
 @export var shortcut_button_keys: Dictionary[StringName, Label] = {}
+## Entries shown only while a game flag is on: entry id to flag name (`TGameFlags`, such as
+## `FLAG_SYS_POKEDEX_GET`). An entry not named here shows as before.
+@export var entry_flags: Dictionary[StringName, StringName] = {}
 
 var entry_rows: Array[TStartMenuEntryRow] = []
 
@@ -107,9 +112,22 @@ func listed_entries() -> Array[TStartMenu.Entry]:
 		return list
 	for id: StringName in entry_ids:
 		var found: TStartMenu.Entry = find_entry(id)
-		if found != null and found.is_visible():
+		if is_shown(found):
 			list.append(found)
 	return list
+
+
+## Whether `entry` shows in this menu: its `visible_when` and its flag of `entry_flags`.
+func is_shown(entry: TStartMenu.Entry) -> bool:
+	if entry == null or not entry.is_visible():
+		return false
+	var flag_name: StringName = entry_flags.get(entry.id, &"")
+	return flag_name == &"" or TGameFlags.flag(flag_name)
+
+
+## Whether the entry `id` exists and shows in this menu.
+func is_entry_shown(id: StringName) -> bool:
+	return is_shown(find_entry(id))
 
 
 ## The entry `id`: a registered one, or one of `own_entries`. Null when there is none.
@@ -132,7 +150,7 @@ func show_shortcuts() -> void:
 	for action_name: StringName in shortcuts:
 		var found: TStartMenu.Entry = find_entry(shortcuts[action_name])
 		var keys: PackedInt32Array = TGameInput.buttons(action_name)
-		if found == null or keys.is_empty() or not found.is_visible() or shortcut_buttons.get(found.id) != null:
+		if found == null or keys.is_empty() or not is_shown(found) or shortcut_buttons.get(found.id) != null:
 			continue
 		parts.append(tr(shortcut_key).format({"button": plain_label(TPad.label(keys[0]), shortcut_label), "entry": tr(found.title_key)}))
 	shortcut_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
@@ -147,7 +165,7 @@ func show_shortcut_buttons() -> void:
 		if button == null:
 			continue
 		var found: TStartMenu.Entry = find_entry(id)
-		button.visible = found != null and found.is_visible()
+		button.visible = is_shown(found)
 		if not button.pressed.is_connected(_on_shortcut_button):
 			button.pressed.connect(_on_shortcut_button.bind(id))
 	for id: StringName in shortcut_button_keys:
@@ -169,7 +187,8 @@ func _on_shortcut_button(id: StringName) -> void:
 	if is_closing or not is_top() or _choosing:
 		return
 	var found: TStartMenu.Entry = find_entry(id)
-	if found != null and found.is_visible():
+	if is_shown(found):
+		TAudio.play_ui(choose_sound)
 		choose(found)
 
 
@@ -238,7 +257,10 @@ func _row_of(entry: TStartMenu.Entry) -> TStartMenuEntryRow:
 
 
 func _on_row_chosen(row: TStartMenuEntryRow) -> void:
+	if is_closing or not is_top() or _choosing:
+		return
 	select(entry_rows.find(row), false)
+	TAudio.play_ui(choose_sound)
 	choose(row.entry)
 
 
@@ -257,8 +279,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			if not TGameInput.is_event_pressed(action_name, event):
 				continue
 			var found: TStartMenu.Entry = find_entry(shortcuts[action_name])
-			if found != null and found.is_visible():
+			if is_shown(found):
 				accept_event()
+				TAudio.play_ui(choose_sound)
 				choose(found)
 				return
 	super._unhandled_input(event)

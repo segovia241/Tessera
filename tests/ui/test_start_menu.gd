@@ -62,6 +62,7 @@ func run() -> void:
 	await _test_save_closes_menu()
 	await _test_own_list()
 	await _test_hidden_shortcut()
+	await _test_entry_flags()
 	for pad: int in [TPad.X, TPad.B, TPad.A]:
 		_event(pad, false)
 	map.queue_free()
@@ -195,3 +196,57 @@ func _test_hidden_shortcut() -> void:
 	TGameScreens.close_all()
 	TStartMenu.unregister(&"zz_hidden")
 	await _frames(2)
+
+
+func _test_entry_flags() -> void:
+	const FLAG: StringName = &"FLAG_TEST_MENU_SAVE"
+	TGameFlags.set_value(FLAG, false, TGameFlags.Kind.SWITCH)
+	var scene: PackedScene = load(TGameScreens.scene_path(TStartMenu.SCREEN_ID)) as PackedScene
+	var menu: TStartMenuScreen = scene.instantiate() as TStartMenuScreen
+	menu.entry_ids = [TOptionsScreen.SCREEN_ID, TSaveScreen.SCREEN_ID] as Array[StringName]
+	menu.entry_flags = {TSaveScreen.SCREEN_ID: FLAG} as Dictionary[StringName, StringName]
+	menu.shortcuts = {&"pause": TSaveScreen.SCREEN_ID} as Dictionary[StringName, StringName]
+	TGameScreens.push(self, menu, TStartMenu.SCREEN_ID)
+	await _frames(2)
+	check(menu.entry_rows.size() == 1 and menu.entry_rows[0].entry.id == TOptionsScreen.SCREEN_ID and not menu.is_entry_shown(TSaveScreen.SCREEN_ID), "entry flags: an entry whose flag is off is not listed")
+	_event(TPad.PLUS, true)
+	await _frames(20)
+	_event(TPad.PLUS, false)
+	check(TGameScreens.top() == menu, "entry flags: nor opened by its shortcut")
+	TGameScreens.close_all()
+	await _frames(2)
+	TGameFlags.set_value(FLAG, true, TGameFlags.Kind.SWITCH)
+	menu = scene.instantiate() as TStartMenuScreen
+	menu.entry_ids = [TOptionsScreen.SCREEN_ID, TSaveScreen.SCREEN_ID] as Array[StringName]
+	menu.entry_flags = {TSaveScreen.SCREEN_ID: FLAG} as Dictionary[StringName, StringName]
+	TGameScreens.push(self, menu, TStartMenu.SCREEN_ID)
+	await _frames(2)
+	check(menu.entry_rows.size() == 2, "entry flags: with the flag on it is listed")
+	menu.select(0)
+	var save_row: TStartMenuEntryRow = menu.entry_rows[1]
+	save_row.button.pressed.emit()
+	var touched: AudioStream = TAudio.last_ui()
+	check(menu.choose_sound != null and touched == menu.choose_sound and menu.selected == 1, "touch sound: clicking a row plays the choose sound, as A does")
+	await _frames(20)
+	TGameScreens.close_all()
+	await _frames(2)
+	TGameFlags.reset(FLAG, TGameFlags.Kind.SWITCH)
+	const KURONIA: String = "res://addons/tessera_kuronia/screens/start_menu/kuronia_start_menu.tscn"
+	if not ResourceLoader.exists(KURONIA):
+		return
+	var kuronia: TStartMenuScreen = (load(KURONIA) as PackedScene).instantiate() as TStartMenuScreen
+	var expected: Dictionary[StringName, StringName] = {&"party": &"FLAG_SYS_POKEMON_GET", &"pokedex": &"FLAG_SYS_POKEDEX_GET",
+			&"dexnav": &"FLAG_SYS_DEXNAV_GET", &"town_map": &"FLAG_SYS_TOWN_MAP_GET", &"box": &"FLAG_SYS_PC_GET", &"link": &"FLAG_SYS_LINK_GET"}
+	var same: bool = kuronia.entry_flags.size() == expected.size()
+	for id: StringName in expected:
+		same = same and kuronia.entry_flags.get(id, &"") == expected[id]
+		var definition: TGameFlags.Definition = TGameFlags.definition(expected[id])
+		same = same and definition != null and definition.base_default == true
+	check(same, "entry flags: Kuronia's pause menu hides Pokémon, Pokédex, DexNav, Map, PC boxes and Link behind their flags, on by default (%s)" % str(kuronia.entry_flags))
+	kuronia.free()
+	var module: Script = load("res://addons/tessera_kuronia/app/module.gd") as Script
+	var flags: Dictionary = module.get_script_constant_map().get("FLAGS", {}) as Dictionary if module != null else {}
+	var off: bool = true
+	for id: StringName in expected:
+		off = off and str(flags.get(String(expected[id]), "")) == "false"
+	check(off, "entry flags: a new Kuronia project starts with them off")

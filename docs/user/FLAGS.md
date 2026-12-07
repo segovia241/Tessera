@@ -21,6 +21,7 @@ other. Some come defined, with a label, a section in the debug menu and a defaul
 | `FLAG_CAN_SURF` | Field (Pokémon projects) | on | Surf can be used on the map. Black 2 and White 2 ask for no badge, so it starts on |
 | `FLAG_NO_ENCOUNTERS` | Field (Pokémon projects) | off | On: walking in grass or surfing never meets wild Pokémon (`WILD_ENCOUNTERS.md`) |
 | `VAR_REPEL_STEP_COUNT` | Field (Pokémon projects) | 0 | A number: the steps Repel still lasts; above 0, weaker wild Pokémon stay away |
+| `FLAG_SYS_POKEMON_GET`, `FLAG_SYS_POKEDEX_GET`, `FLAG_SYS_DEXNAV_GET`, `FLAG_SYS_TOWN_MAP_GET`, `FLAG_SYS_PC_GET`, `FLAG_SYS_LINK_GET` | Pause menu (Pokémon projects) | on (off in Kuronia projects) | The pause menu's Pokémon, Pokédex, DexNav, Map, PC boxes and Link entries, in a menu scene that names them in its Entry Flags (`START_MENU.md`) |
 
 A flag that is on by default stays on until a script clears it (`clearflag(FLAG_CAN_SURF)`), and the
 save remembers that it was cleared.

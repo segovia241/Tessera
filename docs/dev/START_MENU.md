@@ -13,7 +13,13 @@ B2W2 scene opened from a map). Captures: `tests/ui/scene_lib/capture_bag.gd` (`m
 - `TStartMenuScreen` (extends `TCursorScreen`, not opaque): lists `TStartMenu.entries()` under
   `rows`, one `entry_scene` each. Pad or click chooses; an entry opens its screen (the menu
   comes back when it closes, rebuilt and on the same entry) or calls its action. X or B close it.
-  While an entry blinks, input is ignored.
+  While an entry blinks, input is ignored. A row clicked or touched, a shortcut button and a
+  shortcut's game action play `choose_sound` as A does (before 2026-12-06 only the pad sounded).
+  `entry_flags` (entry id to a game flag) hides an entry while its flag is off: its row, its
+  shortcut, its button and its hint (`is_shown(entry)`, `is_entry_shown(id)`); an entry not named
+  shows as before. The template's scenes name none; Kuronia's names `FLAG_SYS_POKEMON_GET`,
+  `FLAG_SYS_POKEDEX_GET`, `FLAG_SYS_DEXNAV_GET`, `FLAG_SYS_TOWN_MAP_GET`, `FLAG_SYS_PC_GET` and
+  `FLAG_SYS_LINK_GET` (`docs/dev/FLAGS.md`).
 - `TStartMenuEntryRow` (extends `Control`): `button`, `title_label`, `icon_rect` (the entry's
   `icon`), `selected_frame` (shown while selected; without it the screen's `cursor` marks the
   entry), `blink_frame`, `blink_count` (2), `blink_seconds` (0.06). When `blink_frame` is set,
