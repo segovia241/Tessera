@@ -27,6 +27,7 @@ func run() -> void:
 	_test_two_looks()
 	await _test_long_list()
 	await _test_own_screens()
+	await _test_sounds()
 	TItemUse.unregister(HEAL_EFFECT)
 	TGameScreens.close_all()
 	await _frames(2)
@@ -421,3 +422,44 @@ func _test_own_screens() -> void:
 	TGameScreens.close(host)
 	await _frames(2)
 
+
+## Every press sounds, by touch as by the pad: the cursor and the pocket move, an item and its menu
+## are chosen, the menu is left. Kuronia's bag has the Options screen's sounds.
+func _test_sounds() -> void:
+	_fresh_bag()
+	var screen: TBagScreen = (load(PLAIN) as PackedScene).instantiate() as TBagScreen
+	var sounds: Array[AudioStreamWAV] = [AudioStreamWAV.new(), AudioStreamWAV.new(), AudioStreamWAV.new()]
+	screen.move_sound = sounds[0]
+	screen.choose_sound = sounds[1]
+	screen.cancel_sound = sounds[2]
+	TGameScreens.push(self, screen, TBagScreen.SCREEN_ID, {"bag": bag, "pockets": [TItems.POCKET_ITEMS, TItems.POCKET_KEY_ITEMS], "pocket": TItems.POCKET_ITEMS})
+	await _frames(1)
+	screen.tabs[1].button.pressed.emit()
+	check(TAudio.last_ui() == sounds[0], "sounds: touching a pocket's tab")
+	_press(screen, TPad.DPAD_LEFT)
+	check(TAudio.last_ui() == sounds[0] and screen.current_pocket() == TItems.POCKET_ITEMS, "sounds: left changes pocket with the cursor's sound")
+	TAudio.play_ui(sounds[2])
+	screen.item_rows[1].button.pressed.emit()
+	check(TAudio.last_ui() == sounds[1] and screen.state == TBagScreen.State.ACTIONS, "sounds: touching an item chooses it with the choose sound")
+	screen.action_buttons[screen.action_buttons.size() - 1].button.pressed.emit()
+	check(TAudio.last_ui() == sounds[2] and screen.state == TBagScreen.State.ITEMS, "sounds: Cancel in its menu plays the cancel sound")
+	screen.item_rows[0].button.pressed.emit()
+	_press(screen, TPad.B)
+	check(TAudio.last_ui() == sounds[2] and screen.state == TBagScreen.State.ITEMS, "sounds: B leaves the menu with the cancel sound")
+	screen.item_rows[0].button.pressed.emit()
+	screen.action_buttons[2].button.pressed.emit()
+	TAudio.play_ui(sounds[2])
+	screen.quantity_more.pressed.emit()
+	check(TAudio.last_ui() == sounds[0] and screen.quantity == 2, "sounds: the toss count changing")
+	screen.close_button.pressed.emit()
+	check(TAudio.last_ui() == sounds[2] and screen.state == TBagScreen.State.ITEMS, "sounds: the close button leaves the count with the cancel sound")
+	TGameScreens.close_all()
+	await _frames(2)
+	const KURONIA: String = "res://addons/tessera_kuronia/screens/bag/kuronia_bag_screen.tscn"
+	if FileAccess.file_exists(KURONIA):
+		var text: String = FileAccess.get_file_as_string(KURONIA)
+		var same: bool = true
+		for pair: Array in [["move_sound", "select1.ogg"], ["choose_sound", "decide1.ogg"], ["cancel_sound", "cancel1.ogg"], ["close_sound", "cancel1.ogg"]]:
+			var id: String = "snd_" + str(pair[1]).get_basename()
+			same = same and text.contains("\n%s = ExtResource(\"%s\")" % [pair[0], id]) and text.contains("se/%s\" id=\"%s\"" % [pair[1], id])
+		check(same, "sounds: Kuronia's bag has the Options screen's sounds (select1, decide1, cancel1)")

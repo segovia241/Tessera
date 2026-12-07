@@ -10,7 +10,9 @@ extends TGameScreen
 ## A asks for the species' details (`details_requested`; the details view is not made yet), X plays the
 ## cry, B closes. By touch: a row selects it (again: the cry), a tab changes the filter,
 ## `back_button` closes. The design is the scene's; the script fills the nodes it is given and skips
-## the ones left empty.
+## the ones left empty. Sounds, on the UI bus: `move_sound` when the cursor or the filter changes (keys,
+## a row or a tab touched), `choose_sound` when A asks for the details, the screen's `close_sound`
+## when it closes.
 
 ## Emitted when the player asks for the selected species' details (`details_action`): the details view
 ## is a later block; nothing listens yet.
@@ -76,6 +78,7 @@ signal details_requested(species_id: String)
 @export var unknown_entry_offset: Vector2 = Vector2.ZERO
 @export_group("Sounds")
 @export var move_sound: AudioStream
+@export var choose_sound: AudioStream
 @export_group("")
 
 var species: Array[Dictionary] = []
@@ -83,7 +86,6 @@ var filter: int = TBw2DexList.ALL
 var selected: int = 0
 var first: int = 0
 var row_nodes: Array[TBw2DexRow] = []
-var _player: AudioStreamPlayer = null
 var _entry_home: Vector2 = Vector2.ZERO
 
 
@@ -95,7 +97,7 @@ func _opened() -> void:
 	for i: int in tab_buttons.size():
 		var tab_button: BaseButton = tab_buttons[i]
 		if tab_button != null and not tab_button.pressed.is_connected(set_filter):
-			tab_button.pressed.connect(set_filter.bind(i))
+			tab_button.pressed.connect(_on_tab_pressed.bind(i))
 	_build_rows()
 	set_filter(int(args.get("filter", TBw2DexList.ALL)))
 
@@ -109,13 +111,14 @@ func _action(action_name: StringName) -> bool:
 			move(1)
 			return true
 		&"move_left":
-			set_filter(wrapi(filter - 1, 0, filter_keys.size()))
+			change_filter(wrapi(filter - 1, 0, filter_keys.size()))
 			return true
 		&"move_right":
-			set_filter(wrapi(filter + 1, 0, filter_keys.size()))
+			change_filter(wrapi(filter + 1, 0, filter_keys.size()))
 			return true
 	if action_name == details_action:
 		if selected < species.size():
+			_play(choose_sound)
 			details_requested.emit(str(species[selected].get("id", "")))
 		return true
 	if action_name == cry_action:
@@ -133,6 +136,14 @@ func set_filter(value: int) -> void:
 			tabs[i].show_section(tr(filter_keys[i]) if i < filter_keys.size() else "")
 			tabs[i].set_selected(i == filter)
 	select(0)
+
+
+## `set_filter` as the player does it: with its sound when the filter changes.
+func change_filter(value: int) -> void:
+	var before: int = filter
+	set_filter(value)
+	if filter != before:
+		_play(move_sound)
 
 
 func move(step: int) -> void:
@@ -285,12 +296,10 @@ func _on_row_chosen(row: TBw2DexRow) -> void:
 	_play(move_sound)
 
 
+func _on_tab_pressed(index: int) -> void:
+	if is_top() and not is_closing:
+		change_filter(index)
+
+
 func _play(stream: AudioStream) -> void:
-	if stream == null:
-		return
-	if _player == null:
-		_player = AudioStreamPlayer.new()
-		_player.bus = &"SFX" if AudioServer.get_bus_index(&"SFX") >= 0 else &"Master"
-		add_child(_player)
-	_player.stream = stream
-	_player.play()
+	TAudio.play_ui(stream)

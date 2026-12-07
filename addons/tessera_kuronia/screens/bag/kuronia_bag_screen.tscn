@@ -19,6 +19,9 @@
 [ext_resource type="Texture2D" path="res://assets/bw2/items/fullheal.png" id="r15"]
 [ext_resource type="Texture2D" path="res://assets/bw2/items/superpotion.png" id="r16"]
 [ext_resource type="Texture2D" path="res://assets/bw2/items/revive.png" id="r17"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/cancel1.ogg" id="snd_cancel1"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/decide1.ogg" id="snd_decide1"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/select1.ogg" id="snd_select1"]
 
 [sub_resource type="StyleBoxFlat" id="s1"]
 bg_color = Color(0.949, 0.961, 0.973, 1)
@@ -65,6 +68,10 @@ offset_right = 640.0
 offset_bottom = 360.0
 mouse_filter = 2
 script = ExtResource("r1")
+move_sound = ExtResource("snd_select1")
+choose_sound = ExtResource("snd_decide1")
+cancel_sound = ExtResource("snd_cancel1")
+close_sound = ExtResource("snd_cancel1")
 pocket_tabs = NodePath("Pockets/Tabs")
 pocket_tab_scene = ExtResource("r2")
 pocket_label = NodePath("Pockets/Name")

@@ -33,6 +33,19 @@ KURONIA_CHALLENGE_HINT_BACK,Back,Volver
 KURONIA_CHALLENGE_HINT_BEGIN,Begin,Empezar
 KURONIA_CHALLENGE_ON,On,Sí
 KURONIA_CHALLENGE_OFF,Off,No
+KURONIA_CHALLENGE_HINT_CHOOSE,Choose,Elegir
+KURONIA_MODE_HEADING,How do you want to play?,¿Cómo quieres jugar?
+KURONIA_MODE_NORMAL,Normal,Normal
+KURONIA_MODE_NORMAL_INFO,"The adventure as it is: catch every Pokémon you like, and fainted ones are healed as always. Only the level cap is set next.","La aventura tal cual: captura los Pokémon que quieras; los debilitados se curan como siempre. Después solo se elige el nivel máximo."
+KURONIA_MODE_NUZLOCKE,Nuzlocke,Nuzlocke
+KURONIA_MODE_NUZLOCKE_INFO,"Only the first Pokémon of each area can be caught, and a fainted Pokémon is lost for good. Its rules are set next.","Solo se captura el primer Pokémon de cada zona y el que se debilita se pierde para siempre. Después se eligen sus reglas."
+KURONIA_MODE_RANDOMLOCKE,Randomlocke,Randomlocke
+KURONIA_MODE_RANDOMLOCKE_INFO,"A Nuzlocke where the randomizer changes the wild Pokémon, the trainers, the items and the abilities. Both sets of rules are set next.","Un Nuzlocke en el que el aleatorio cambia los Pokémon salvajes, los entrenadores, los objetos y las habilidades. Después se eligen las reglas de ambos."
+KURONIA_CHALLENGE_CONFIRM_TITLE,Begin the adventure?,¿Empezar la aventura?
+KURONIA_CHALLENGE_CONFIRM_MODE,Mode,Modo
+KURONIA_CHALLENGE_CONFIRM_TEXT,These rules stay for the whole game.,Estas reglas se mantienen toda la partida.
+KURONIA_CHALLENGE_CONFIRM_YES,Begin,Empezar
+KURONIA_CHALLENGE_CONFIRM_NO,Back,Volver
 KURONIA_BAG_HINT_CONFIRM,Confirm,Confirmar
 KURONIA_BAG_HINT_POCKET,Pocket,Bolsillo
 KURONIA_BAG_MONEY,Your money,Tu dinero

@@ -78,6 +78,12 @@ Optional nodes of `TBagScreen` for a list longer than its view and for menus bes
 menu, the toss count) are moved, when they open, so their top is the selected row's top plus
 `beside_row_offset`, kept between the two y of `beside_row_limits`. Kuronia's bag uses both.
 
+Sounds (UI bus): `move_sound` when the cursor, the pocket (left, right, a tab or an arrow touched) or
+the toss count changes, `choose_sound` when an item, an entry of its menu or the count is chosen (A,
+a click or a tap), `cancel_sound` when the item's menu or the count is left (B, its Cancel entry, the
+close button), the screen's `close_sound` when the bag closes. Kuronia's bag and its party
+(`kuronia_bag_party.tscn`) have the Options screen's: `select1`, `decide1`, `cancel1`.
+
 ### Bag pictures: `TBagArt`
 
 A resource with three dictionaries from pocket id to texture: `normal`, `hovered` (pointer over

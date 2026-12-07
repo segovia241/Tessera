@@ -19,7 +19,9 @@ extends TGameScreen
 ## Pokémon, is named with `cave_key`.
 ## By touch: a section enters it, a row selects it (again: searches), `search_button` searches,
 ## `back_button` goes back or closes. The design is the scene's; the script fills the nodes it is
-## given and skips the ones left empty.
+## given and skips the ones left empty. Sounds, on the UI bus: `move_sound` when the section or the
+## cursor moves, `choose_sound` when a section is entered or a search starts, `cancel_sound` when B
+## leaves a section, the screen's `close_sound` when it closes.
 
 @export_group("Sections")
 ## Where the sections go; what it holds in the scene (samples) is replaced when the screen opens.
@@ -83,6 +85,8 @@ extends TGameScreen
 @export var hud_scene: PackedScene
 @export_group("Sounds")
 @export var move_sound: AudioStream
+@export var choose_sound: AudioStream
+@export var cancel_sound: AudioStream
 @export_group("")
 
 ## Every kind a section may show, in this order.
@@ -106,7 +110,6 @@ var is_cave: bool = false
 var search_started: TBw2DexNavSearch = null
 ## Each section's cursor (selected, first) by kind, kept while the screen is open.
 var cursors: Dictionary[StringName, Vector2i] = {}
-var _player: AudioStreamPlayer = null
 var _selected_home: Vector2 = Vector2.ZERO
 
 
@@ -254,7 +257,7 @@ func enter() -> void:
 	if species.is_empty():
 		return
 	entered = true
-	_play(move_sound)
+	_play(choose_sound)
 	_show_level()
 
 
@@ -262,6 +265,7 @@ func enter() -> void:
 func back() -> void:
 	if entered:
 		entered = false
+		_play(cancel_sound)
 		_show_level()
 		return
 	close()
@@ -292,6 +296,7 @@ func search() -> void:
 	var species_name: String = str(species[selected].get("id", ""))
 	if not TBw2Pokedex.shared().is_seen(species_name):
 		return
+	_play(choose_sound)
 	var kind: StringName = section_nodes[section].kind if section < section_nodes.size() else &""
 	close({"species": species_name, "kind": kind})
 	if not start_search or map == null:
@@ -431,11 +436,4 @@ func _on_row_chosen(row: TBw2DexRow) -> void:
 
 
 func _play(stream: AudioStream) -> void:
-	if stream == null:
-		return
-	if _player == null:
-		_player = AudioStreamPlayer.new()
-		_player.bus = &"SFX" if AudioServer.get_bus_index(&"SFX") >= 0 else &"Master"
-		add_child(_player)
-	_player.stream = stream
-	_player.play()
+	TAudio.play_ui(stream)

@@ -3,6 +3,9 @@
 [ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/party/t_party_screen.gd" id="r1"]
 [ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/bag/kuronia_bag_party_card.tscn" id="r2"]
 [ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="r3"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/cancel1.ogg" id="snd_cancel1"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/decide1.ogg" id="snd_decide1"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/select1.ogg" id="snd_select1"]
 
 [sub_resource type="StyleBoxFlat" id="s1"]
 bg_color = Color(0.043, 0.063, 0.078, 1)
@@ -21,6 +24,9 @@ offset_right = 640.0
 offset_bottom = 360.0
 mouse_filter = 2
 script = ExtResource("r1")
+move_sound = ExtResource("snd_select1")
+choose_sound = ExtResource("snd_decide1")
+cancel_sound = ExtResource("snd_cancel1")
 opaque = false
 plate_scene = ExtResource("r2")
 plate_slots = [NodePath("Slots/Slot1"), NodePath("Slots/Slot2"), NodePath("Slots/Slot3"), NodePath("Slots/Slot4"), NodePath("Slots/Slot5"), NodePath("Slots/Slot6")]

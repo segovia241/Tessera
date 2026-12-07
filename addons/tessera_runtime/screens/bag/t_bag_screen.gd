@@ -8,6 +8,9 @@ extends TCursorScreen
 ## id; `pokemon` is passed along) or `choose` (closes with the chosen item's id and leaves it in the
 ## bag; `prompt` is a translation key). `pockets` limits the pockets shown, `pocket` picks the first
 ## one, `bag` is another `TBag` than `TBag.current()`. Cancel closes with null.
+## Sounds: `move_sound` when the cursor, the pocket or the toss count changes, `choose_sound` when an
+## item, an entry of its menu or the count is chosen (with A or by touch), `cancel_sound` when the
+## item's menu or the toss count is left, and the screen's `close_sound` when the bag closes.
 
 signal item_used(item_id: StringName)
 signal item_given(item_id: StringName)
@@ -95,6 +98,11 @@ const QUANTITY_STEP: int = 10
 @export var registered_key: String = "BAG_MSG_REGISTERED"
 @export var deselected_key: String = "BAG_MSG_DESELECTED"
 
+@export_group("Sounds")
+## Played when the item's menu or the toss count is left without choosing.
+@export var cancel_sound: AudioStream
+@export_group("")
+
 var bag: TBag = null
 var mode: String = MODE_FIELD
 var state: State = State.ITEMS
@@ -171,6 +179,7 @@ func show_pocket(index: int, p_cursor: int = -1) -> void:
 func change_pocket(direction: int) -> void:
 	if pocket_ids.size() > 1:
 		show_pocket(pocket_index + direction)
+		TAudio.play_ui(move_sound)
 
 
 func selected_row() -> TBagItemRow:
@@ -248,6 +257,7 @@ func run_action(action_id: StringName) -> void:
 		ACTION_REGISTER:
 			await toggle_register(item)
 		_:
+			TAudio.play_ui(cancel_sound)
 			back_to_items()
 
 
@@ -334,20 +344,25 @@ func _action(action_name: StringName) -> bool:
 				&"move_up":
 					quantity = quantity + 1 if quantity < quantity_max else 1
 					_show_quantity()
+					TAudio.play_ui(move_sound)
 				&"move_down":
 					quantity = quantity - 1 if quantity > 1 else quantity_max
 					_show_quantity()
+					TAudio.play_ui(move_sound)
 				&"move_right":
-					set_quantity(quantity + QUANTITY_STEP)
+					_step_quantity(QUANTITY_STEP)
 				&"move_left":
-					set_quantity(quantity - QUANTITY_STEP)
+					_step_quantity(-QUANTITY_STEP)
 				&"interact":
+					TAudio.play_ui(choose_sound)
 					confirm_toss(quantity)
 				&"cancel", &"menu":
+					TAudio.play_ui(cancel_sound)
 					back_to_items()
 			return true
 		State.ACTIONS:
 			if action_name == &"cancel" or action_name == &"menu":
+				TAudio.play_ui(cancel_sound)
 				back_to_items()
 				return true
 			if action_name == &"move_left" or action_name == &"move_right":
@@ -561,9 +576,10 @@ func _say(key: String, item: TItem) -> void:
 
 
 func _on_row_chosen(row: TBagItemRow) -> void:
-	if state != State.ITEMS:
+	if state != State.ITEMS or not is_top():
 		return
 	select_item(row, false)
+	TAudio.play_ui(choose_sound)
 	choose_item(row.item_id)
 
 
@@ -571,6 +587,7 @@ func _on_tab_chosen(tab: TBagPocketTab) -> void:
 	var index: int = tabs.find(tab)
 	if state == State.ITEMS and index >= 0 and index != pocket_index:
 		show_pocket(index)
+		TAudio.play_ui(move_sound)
 
 
 func _on_pocket_button(direction: int) -> void:
@@ -579,9 +596,10 @@ func _on_pocket_button(direction: int) -> void:
 
 
 func _on_action_chosen(entry: TBagActionButton) -> void:
-	if state != State.ACTIONS:
+	if state != State.ACTIONS or not is_top():
 		return
 	select_item(entry, false)
+	TAudio.play_ui(choose_sound)
 	run_action(entry.action_id)
 
 
@@ -589,13 +607,23 @@ func _on_quantity_button(direction: int) -> void:
 	if state != State.QUANTITY:
 		return
 	if direction == 0:
+		TAudio.play_ui(choose_sound)
 		confirm_toss(quantity)
 	else:
-		set_quantity(quantity + direction)
+		_step_quantity(direction)
+
+
+## Changes the toss count by `step`, kept between 1 and what the bag holds; sounds when it changed.
+func _step_quantity(step: int) -> void:
+	var before: int = quantity
+	set_quantity(quantity + step)
+	if quantity != before:
+		TAudio.play_ui(move_sound)
 
 
 func _on_close_pressed() -> void:
 	if state == State.ITEMS:
 		close()
 	elif state != State.BUSY:
+		TAudio.play_ui(cancel_sound)
 		back_to_items()
