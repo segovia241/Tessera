@@ -6,8 +6,10 @@ extends RefCounted
 ## character (grass over its feet) or behind it, whether it keeps its last frame while the
 ## character stays on the cell (Emerald's tall grass), how long its last frame stays fading out after
 ## it plays (`linger`, footprints) and whether it turns with the way the character walks (`turn`: the
-## sheet is drawn for walking down, footprints). `attach` makes a map play them when any of its
-## characters enters a cell with that behavior.
+## sheet is drawn for walking down, footprints) or has a row for each way (`directions`: down, up,
+## left, right). `attach` makes a map play them when any of its characters enters a cell with that
+## behavior, and the soft grounds' (`TSoftGrounds`): a splash on the cell entered, a footprint on the
+## soft cell just left.
 
 ## The project's effects file (`res://data/step_effects.json`); tests point it elsewhere.
 static var file: String = "res://data/step_effects.json"
@@ -26,6 +28,14 @@ class Effect:
 	var linger: float = 0.0
 	## Whether the sprite turns with the character's facing (the sheet drawn facing down).
 	var turn: bool = false
+	## Whether the sheet has a row of frames for each way the character walks (down, up, left, right).
+	var directions: bool = false
+	## A tint over the sheet.
+	var color: Color = Color.WHITE
+	## Waits, unseen, until the character has walked onto the cell, then plays (a splash at the feet).
+	var on_arrival: bool = false
+	## Pixels the picture is moved from its place, without changing how it is sorted.
+	var shift: Vector2 = Vector2.ZERO
 	var texture: Texture2D = null
 
 	static func from_dictionary(data: Dictionary) -> Effect:
@@ -40,6 +50,7 @@ class Effect:
 		effect.hold = data.get("hold", false) == true
 		effect.linger = maxf(0.0, float(data.get("linger", 0.0)))
 		effect.turn = data.get("turn", false) == true
+		effect.directions = data.get("directions", false) == true
 		return effect
 
 	func to_dictionary() -> Dictionary:
@@ -49,6 +60,8 @@ class Effect:
 			data["linger"] = linger
 		if turn:
 			data["turn"] = true
+		if directions:
+			data["directions"] = true
 		return data
 
 static var _by_behavior: Dictionary[int, Effect] = {}
@@ -116,9 +129,25 @@ static func attach(map: TesseraMap) -> void:
 
 
 static func _on_cell_entered(actor: TActor, cell: Vector2i, behavior: int, map_id: int) -> void:
-	var effect: Effect = for_behavior(behavior)
 	var map: TesseraMap = instance_from_id(map_id) as TesseraMap if is_instance_id_valid(map_id) else null
-	if effect == null or map == null or not map.is_inside_tree() or map.node_for_actor(actor) == null:
+	if map == null or not map.is_inside_tree() or map.node_for_actor(actor) == null:
+		return
+	play(for_behavior(behavior), actor, cell, map)
+	if actor.swimming or (actor.is_moving() and TMotion.is_jump(actor.motion)):
+		return
+	var ground: TSoftGround = TSoftGrounds.for_behavior(behavior)
+	if ground != null:
+		play(ground.splash_effect(), actor, cell, map)
+	var left: Vector2i = actor.previous_cell
+	if actor.is_moving() and left != cell and absi(left.x - cell.x) + absi(left.y - cell.y) == 1 and map.grid != null:
+		var left_ground: TSoftGround = TSoftGrounds.for_behavior(map.grid.behavior_at(left))
+		if left_ground != null:
+			play(left_ground.footprint_effect(), actor, left, map)
+
+
+## Plays `effect` (when not null) on `cell` of `map` for `actor`.
+static func play(effect: Effect, actor: TActor, cell: Vector2i, map: TesseraMap) -> void:
+	if effect == null or effect.texture == null:
 		return
 	var sprite: TStepEffectSprite = TStepEffectSprite.new()
 	sprite.setup(effect, actor, cell, map)

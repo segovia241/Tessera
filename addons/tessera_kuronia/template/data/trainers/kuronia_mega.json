@@ -1,0 +1,30 @@
+{
+ "name": "KURONIA_TRAINER_MEGA_NAME",
+ "class": "veteran_m",
+ "double": false,
+ "money": 10,
+ "messages": {
+  "BEFORE_BATTLE": "KURONIA_TRAINER_MEGA_INTRO",
+  "ON_DEFEAT": "KURONIA_TRAINER_MEGA_DEFEAT"
+ },
+ "party": [
+  {
+   "species": "Lucario",
+   "level": 55,
+   "item": "lucarionite",
+   "moves": [
+    "closecombat",
+    "meteormash",
+    "extremespeed",
+    "swordsdance"
+   ],
+   "evs": {
+    "hp": 252,
+    "atk": 252,
+    "spe": 4
+   },
+   "difficulty": 255
+  }
+ ],
+ "mechanic": "mega"
+}

@@ -31,6 +31,10 @@ var pixel: Vector2i = Vector2i.ZERO
 var jump_offset: int = 0
 var motion: int = -1
 var motion_frame: int = 0
+## Frames of the motion advanced per tick (below 1 on soft ground: `TWorld.step_rate`).
+var motion_rate: float = 1.0
+## What is left of `motion_rate` towards the next frame.
+var motion_carry: float = 0.0
 var motion_dir: int = TDir.NONE
 var motion_from: Vector2i = Vector2i.ZERO
 var motion_to: Vector2i = Vector2i.ZERO

@@ -505,7 +505,7 @@ Ports of NoomEngine's `MegaEvolutionEffect`, `DynamaxEffect` and `MegaCutin`.
     as the camera shows it, `fit_giant(slot, true)`), never under `giant_min` (0.8) times its
     usual size: a big Gigantamax sheet may be drawn smaller than its usual size. `TBattleSlot.giant`
     says it is Dynamaxed (its aura stays while it is set).
-- **Dynamax raid** (`raidbattle SPECIES LEVEL [gmax]` in PKS, or the context key `raid` of
+- **Dynamax raid** (`raidbattle SPECIES LEVEL [gmax]` or `raidbattle ID` with a wild Pokémon file `res://data/wild/<id>.json` in PKS, or the context key `raid` of
   `TBw2WildBattle`): Showdown has no raid rules, so `TBw2WildEngine` adds them. The foe gets the
   `dynamax` volatile before the first turn with `turns = RAID_TURNS` (`_raid_begin`, on
   `battle.endTurn`), so it never ends. The

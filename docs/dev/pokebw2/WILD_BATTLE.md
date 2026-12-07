@@ -189,11 +189,28 @@ project by its id. The project's trainers are one file each, `res://data/trainer
 projects: an entry of `res://data/trainers.json`): name, class, double, money, intro, defeat and a
 party whose Pokémon are "Species level" or, as B2W2's trainer Pokémon (`res/trainers/data`), their
 species, level, held `item`, `ability`, `gender`, `difficulty` (0-255; every IV is difficulty × 31 /
-255) and `moves` (none: the last four learned by its level); what is left to chance (nature, an
+255) and `moves` (none: the last four learned by its level), and, beyond B2W2, `gigantamax` (its
+Gigantamax form when it Dynamaxes), `tera_type` and `evs` (stat to effort values); what is left to chance (nature, an
 unset ability or gender) is drawn from the trainer's id and slot, so it is the same every battle
 (`TBw2Trainers.party_of`, `pokemon_from`). B2W2's trainer items (used in battle), AI flags, healing and
 reward item are not read. Beaten, it is kept in the save (`TScript.set_trainer_defeated`) and only
 says its defeat text.
+
+A trainer file may name a `mechanic` its Pokémon use against the player, which B2W2 has not (its
+trainers have no Mega Evolution, Z-Moves, Dynamax nor Terastallization): `mega`, `zmove`, `dynamax`
+or `terastallize`. The battle's context gets `foe_mechanic` and the foe's AI (`TBw2WildAI.mechanic`)
+adds it to its choice the first time the request allows it, so it happens on the first turn (a
+Z-Move: one of the moves its Z-Crystal powers is picked; a Mega Stone, Z-Crystal or the
+Gigantamax factor must be on the Pokémon). `dynamax` and `terastallize` also allow that mechanic in
+the battle (context `dynamax` / `terastal`) without `FLAG_BATTLE_DYNAMAX` / `FLAG_BATTLE_TERA`, for
+both sides. Primal Reversion needs no mechanic: a Groudon holding the Red Orb or a Kyogre holding
+the Blue Orb reverts as it comes out. The Kuronia trailer's trainers use it
+(`addons/tessera_kuronia/template/data/trainers/`).
+
+A static or raid Pokémon of a script can have the same fields: `setwildbattle(ID)` and
+`raidbattle(ID)` take the id of a wild Pokémon of the project, `res://data/wild/<id>.json`, written
+as a trainer's Pokémon (`TBw2FieldEvents.wild_from`), in place of a species and a level: a Groudon
+holding the Red Orb with its moves and EVs, a raid boss. Any other id is still a species.
 
 Lines during the battle (a project trainer's `messages`, `TBw2Trainers.battle_lines`, translated:
 `context.battle_lines`), as B2W2's trainer hints (`CheckTrainerHintMsg`, `btl_client.c`): in a

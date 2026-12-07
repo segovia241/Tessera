@@ -127,9 +127,44 @@ every cell with that tile has it:
 | `water_edge`, `shore`, `lava`, `lava_edge` | How water and lava are drawn (see the water page) |
 | `dry_grass` | Tall grass for every rule (random battles, hiding in it), with its own step effect (dry, yellow grass) |
 | `sand` | No effect on walking; a step effect can leave footprints on it |
+| `deep_snow` | Characters sink in it, walk at half speed and leave footprints that fade (see Soft ground) |
+| `mud` | Characters sink a little, walk slower and a ripple spreads at each step (see Soft ground) |
+| `deep_sand` | Characters sink to the ankles and leave tracks that fade (see Soft ground) |
 
 Unknown names are treated as normal tiles, so maps keep working if an add-on that defined them is
 removed.
+
+### Soft ground: deep snow, mud and deep sand
+
+Paint `deep_snow`, `mud` or `deep_sand` (labels `DEEP SNOW`, `MUD`, `DEEP SAND`) on the Behavior
+layer over the snow, swamp or dune tiles. Everyone who walks there gets the effect: the player,
+the characters of the map and the followers. Pokémon that fly, float or swim on the map do not sink.
+
+How each one looks is a resource you can change. Copy
+`addons/tessera_runtime/field/soft_ground/soft_grounds.tres` to `res://data/soft_grounds.tres` and
+open it in Godot's inspector: the game uses that file when it exists. Each entry (`TSoftGround`) has:
+
+- **Behavior**: the name painted on the map. Add an entry to give another behavior a soft look.
+- **Sinking**: `Sink Depth` (pixels of the character hidden, counted from the bottom of its frame),
+  `Sink Lowers` (it is also drawn that much lower, so it really sinks; off: only the feet are hidden,
+  as in a bush), `Sink Edge` (pixels over the cut that fade, a softer line).
+- **Walking**: `Speed Factor`, 1 is normal speed, 0.5 half. A step into or out of the ground takes
+  the slower of the two cells. Jumps are never slowed.
+- **Footprints**: `Footprints` on or off, `Footprint Sheet` (16x16 marks, one row each for walking
+  down, up, left and right when `Footprint Directions` is on; off: one mark drawn for walking down,
+  turned), `Footprint Color` (a tint; without a sheet, the colour of a simple pair of prints made for
+  you), `Footprint Seconds` (how long a mark stays) and `Footprint Fade` (how long it takes to fade
+  out). The mark is left on the cell the character walks off.
+- **Splash**: `Splash Sheet` (frames in a row; empty: no splash), `Splash Frame Size`,
+  `Splash Frames`, `Splash Seconds` (per frame), `Splash Front` (over the feet instead of under the
+  character), `Splash Offset` (pixels it is moved), `Splash On Arrival` (it waits until the character
+  is on the cell).
+
+The defaults: deep snow hides 10 pixels with a soft edge, half speed, Black 2 / White 2's snow
+footprints for 0.53 s, fading in 0.53 s; mud hides 6 pixels, 3/4 speed, Black 2 / White 2's swamp
+ripple (4 frames of 0.1 s) round the feet; deep sand hides 7 pixels like Black 2 / White 2's, normal
+speed, its sand tracks. The step effects of the Effects tab still play on these cells too, if you
+give them one.
 
 ## Characters
 

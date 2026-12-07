@@ -1,0 +1,30 @@
+{
+ "name": "KURONIA_TRAINER_GIGANTAMAX_NAME",
+ "class": "backpacker_f",
+ "double": false,
+ "money": 10,
+ "messages": {
+  "BEFORE_BATTLE": "KURONIA_TRAINER_GIGANTAMAX_INTRO",
+  "ON_DEFEAT": "KURONIA_TRAINER_GIGANTAMAX_DEFEAT"
+ },
+ "party": [
+  {
+   "species": "Charizard",
+   "level": 55,
+   "gigantamax": true,
+   "moves": [
+    "flamethrower",
+    "fireblast",
+    "airslash",
+    "focusblast"
+   ],
+   "evs": {
+    "hp": 4,
+    "spa": 252,
+    "spe": 252
+   },
+   "difficulty": 255
+  }
+ ],
+ "mechanic": "dynamax"
+}

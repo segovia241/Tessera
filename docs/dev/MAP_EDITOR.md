@@ -56,7 +56,9 @@ cell higher, drawn on its cell, so a character still stepping down into the cell
 its last frame while the character stays (Emerald's tall grass). Two more fields of the file, not
 shown in the Effects tab yet: `linger` (seconds the last frame stays, fading out, footprints) and
 `turn` (the sprite is centred on the cell and turned the way the character walks, the sheet drawn
-facing down). The world's signal carries the map
+facing down); a third, `directions` (the sheet has a row per way the character walks: down, up,
+left, right), was added for the soft grounds' marks (`TILE_BEHAVIORS.md`), which play on their own
+besides the file's effects. The world's signal carries the map
 by its instance id, since a world can outlive its map (a multiplayer host keeps the world of a map
 nobody shows); the pokebw2 trainers and wild encounters hook the world the same way. The Pokémon template ships
 Emerald's tall grass (frames in play order) and the ripple, sand footprint, short and long grass

@@ -6,6 +6,10 @@ extends RefCounted
 ## battle with its transition; won or caught, the character goes away through its flag), and
 ## `raidbattle(species, level[, gmax])`: the same wild battle as a raid (`TBw2WildBattle` context
 ## `raid`), the Pokémon Dynamaxed for the whole battle, Gigantamaxed with `gmax` when it can be.
+## In both the species may be the id of a wild Pokémon of the project, `WILD_DIR/<id>.json`, written
+## as a trainer's Pokémon (`TBw2Trainers.pokemon_from`: species, level, held item, ability, moves,
+## difficulty, Gigantamax factor, Tera type, EVs): a Groudon holding the Red Orb, a raid boss with its
+## own moves. The level argument is then left out.
 @warning_ignore_start("integer_division")
 
 const PROGRAM_PREFIX: String = "bw2-event://"
@@ -13,6 +17,8 @@ const BERRY_TEXT_PREFIX: String = "bw2_berry_day_"
 const KEY_BERRY_EMPTY: StringName = &"BW2_BERRY_TREE_EMPTY"
 const SECONDS_PER_DAY: int = 86400
 const GMAX_ARG: String = "gmax"
+## The project's wild Pokémon with fields of their own, one file each (`<id>.json`).
+const WILD_DIR: String = "res://data/wild"
 
 static var _wild_species: String = ""
 static var _wild_level: int = 0
@@ -56,7 +62,7 @@ static func set_wild_battle(_ctx: TScriptContext, a: PackedStringArray) -> Varia
 ## Starts the wild battle `setwildbattle` set up and waits for it; VAR_RESULT is 1 when it was won
 ## or the Pokémon caught, and then the talked-to character goes away.
 static func do_wild_battle(ctx: TScriptContext, _a: PackedStringArray) -> Variant:
-	var wild: TPokemon = TPokemon.create(_wild_species, _wild_level)
+	var wild: TPokemon = wild_from(_wild_species, _wild_level)
 	if wild != null:
 		wild = TBw2Randomizer.gift(wild, "static|" + (ctx.map.scene_file_path if ctx.map != null else ""))
 	return _play_wild(ctx, "dowildbattle", wild, _wild_species, {})
@@ -66,10 +72,21 @@ static func do_wild_battle(ctx: TScriptContext, _a: PackedStringArray) -> Varian
 ## species has one); VAR_RESULT and the talked-to character as `dowildbattle`.
 static func raid_battle(ctx: TScriptContext, a: PackedStringArray) -> Variant:
 	var species: String = TScriptCommands.arg(a, 0)
-	var wild: TPokemon = TPokemon.create(species, int(TScriptCommands.arg(a, 1, "5")))
-	if wild != null:
-		wild.gigantamax = TScriptCommands.arg(a, 2).to_lower() == GMAX_ARG
+	var wild: TPokemon = wild_from(species, int(TScriptCommands.arg(a, 1, "5")))
+	if wild != null and TScriptCommands.arg(a, 2).to_lower() == GMAX_ARG:
+		wild.gigantamax = true
 	return _play_wild(ctx, "raidbattle", wild, species, {"raid": true})
+
+
+## The wild Pokémon `id` names: the project's `WILD_DIR/<id>.json` when there is one, else the species
+## `id` at `level`. Null for an unknown species.
+static func wild_from(id: String, level: int) -> TPokemon:
+	var file: String = WILD_DIR.path_join(id + ".json")
+	if not id.is_empty() and FileAccess.file_exists(file):
+		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(file))
+		if parsed is Dictionary:
+			return TBw2Trainers.pokemon_from(parsed as Dictionary, "wild:" + id)
+	return TPokemon.create(id, level)
 
 
 static func _play_wild(ctx: TScriptContext, command: String, wild: TPokemon, species: String, extra: Dictionary) -> Variant:

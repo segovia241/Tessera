@@ -1,0 +1,30 @@
+{
+ "name": "KURONIA_TRAINER_TERA_NAME",
+ "class": "artist",
+ "double": false,
+ "money": 10,
+ "messages": {
+  "BEFORE_BATTLE": "KURONIA_TRAINER_TERA_INTRO",
+  "ON_DEFEAT": "KURONIA_TRAINER_TERA_DEFEAT"
+ },
+ "party": [
+  {
+   "species": "Zoroark",
+   "level": 55,
+   "tera_type": "Dark",
+   "moves": [
+    "nightdaze",
+    "flamethrower",
+    "sludgebomb",
+    "nastyplot"
+   ],
+   "evs": {
+    "hp": 4,
+    "spa": 252,
+    "spe": 252
+   },
+   "difficulty": 255
+  }
+ ],
+ "mechanic": "terastallize"
+}

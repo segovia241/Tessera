@@ -1,0 +1,17 @@
+{
+ "species": "Groudon",
+ "level": 65,
+ "item": "redorb",
+ "moves": [
+  "precipiceblades",
+  "heatcrash",
+  "stoneedge",
+  "swordsdance"
+ ],
+ "evs": {
+  "hp": 252,
+  "atk": 252,
+  "spe": 4
+ },
+ "difficulty": 255
+}

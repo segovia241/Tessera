@@ -1,0 +1,16 @@
+{
+ "species": "Kyurem",
+ "level": 50,
+ "moves": [
+  "freezedry",
+  "dragonpulse",
+  "earthpower",
+  "focusblast"
+ ],
+ "evs": {
+  "hp": 252,
+  "spd": 252,
+  "def": 4
+ },
+ "difficulty": 255
+}

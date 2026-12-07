@@ -1,0 +1,17 @@
+{
+ "species": "Kyogre",
+ "level": 65,
+ "item": "blueorb",
+ "moves": [
+  "originpulse",
+  "waterspout",
+  "icebeam",
+  "thunder"
+ ],
+ "evs": {
+  "hp": 252,
+  "spa": 252,
+  "spe": 4
+ },
+ "difficulty": 255
+}

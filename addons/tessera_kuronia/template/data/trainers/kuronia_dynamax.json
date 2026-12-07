@@ -1,0 +1,29 @@
+{
+ "name": "KURONIA_TRAINER_DYNAMAX_NAME",
+ "class": "pokefan_m",
+ "double": false,
+ "money": 10,
+ "messages": {
+  "BEFORE_BATTLE": "KURONIA_TRAINER_DYNAMAX_INTRO",
+  "ON_DEFEAT": "KURONIA_TRAINER_DYNAMAX_DEFEAT"
+ },
+ "party": [
+  {
+   "species": "Zekrom",
+   "level": 55,
+   "moves": [
+    "boltstrike",
+    "outrage",
+    "crunch",
+    "dragondance"
+   ],
+   "evs": {
+    "hp": 252,
+    "atk": 252,
+    "spe": 4
+   },
+   "difficulty": 255
+  }
+ ],
+ "mechanic": "dynamax"
+}

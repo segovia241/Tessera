@@ -20,6 +20,7 @@ const SURF_MOUNT_RISE: int = 8
 const SURF_BOB_MIN: int = 4
 const SURF_BOB_MAX: int = 16
 const IDLE_TICKS: int = 16
+const SINK_SHADER: Shader = preload("res://addons/tessera_runtime/field/soft_ground/sink.gdshader")
 
 static var _shadows: Dictionary[int, ImageTexture] = {}
 ## What characters ride on while they surf when they have no `surf_mount` of their own. Modules set it.
@@ -130,6 +131,8 @@ var _overhead_rise: int = 0
 var _overhead_ticks: int = 0
 var _overhead_age: int = 0
 var _overhead_start: int = 0
+var _sink_material: ShaderMaterial
+var _sink: int = 0
 
 
 func _ready() -> void:
@@ -326,6 +329,7 @@ func _apply_frame(dir: int, column: int, jump: int) -> void:
 	_sprite.vframes = rows
 	_sprite.frame = row * SHEET_COLUMNS + column
 	_sprite.position = Vector2(-frame_size.x / 2, -frame_size.y + jump - surf_bob_pixels())
+	_apply_sink(frame_size.y)
 
 
 ## The shadow for a character whose frames are `frame_width` pixels wide: a pixel oval a bit under half
@@ -552,9 +556,62 @@ func _apply_pose_frame(jump: int) -> void:
 	_sprite.vframes = rows
 	_sprite.frame = mini(_pose_frame, columns * rows - 1)
 	_sprite.position = Vector2(-size.x / 2, -size.y + jump - surf_bob_pixels() - _pose_lift)
+	_apply_sink(size.y)
 	_shadow.visible = shadow and not _riding and not (actor != null and actor.swimming)
 	_shadow.texture = shadow_texture(size.x)
 	_shadow.position = Vector2(0, -_shadow.texture.get_height() / 2.0)
+
+
+## Whether the character can sink into soft ground (`TSoftGround`). Subclasses that fly or float say no.
+func sinks_in_ground() -> bool:
+	return true
+
+
+## Rows of the character sunk into the ground now (`TSoftGrounds.sink_depth` of its cell; between two
+## cells, row by row along the step). 0 while it swims, rides or jumps.
+func sink_pixels() -> int:
+	if actor == null or map == null or map.grid == null or actor.swimming or _riding or not sinks_in_ground():
+		return 0
+	if not actor.is_moving():
+		return TSoftGrounds.sink_depth(map.grid.behavior_at(actor.cell))
+	if TMotion.is_jump(actor.motion):
+		return 0
+	var from: int = TSoftGrounds.sink_depth(map.grid.behavior_at(actor.motion_from))
+	var to: int = TSoftGrounds.sink_depth(map.grid.behavior_at(actor.motion_to))
+	var length: int = maxi(1, actor.motion_length())
+	return roundi(lerpf(float(from), float(to), clampf(float(actor.motion_frame) / float(length), 0.0, 1.0)))
+
+
+## Rows hidden in the last frame drawn.
+func shown_sink() -> int:
+	return _sink
+
+
+func _sink_ground() -> TSoftGround:
+	if actor == null or map == null or map.grid == null:
+		return null
+	var ground: TSoftGround = TSoftGrounds.for_behavior(map.grid.behavior_at(actor.cell))
+	if ground == null and actor.is_moving():
+		ground = TSoftGrounds.for_behavior(map.grid.behavior_at(actor.motion_from))
+	return ground
+
+
+func _apply_sink(frame_height: int) -> void:
+	_sink = mini(sink_pixels(), frame_height)
+	if _sink <= 0:
+		if _sprite.material == _sink_material and _sink_material != null:
+			_sprite.material = null
+		return
+	var ground: TSoftGround = _sink_ground()
+	if _sink_material == null:
+		_sink_material = ShaderMaterial.new()
+		_sink_material.shader = SINK_SHADER
+	_sink_material.set_shader_parameter(&"frame_height", float(frame_height))
+	_sink_material.set_shader_parameter(&"depth", float(_sink))
+	_sink_material.set_shader_parameter(&"edge", float(ground.sink_edge if ground != null else 0))
+	_sprite.material = _sink_material
+	if ground == null or ground.sink_lowers:
+		_sprite.position.y += _sink
 
 
 ## Shows `texture` over the character's head (an item held up), its centre rising `rise` pixels in

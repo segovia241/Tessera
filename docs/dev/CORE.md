@@ -13,7 +13,7 @@ holds no game-specific rules: modules add them through the registries described 
 |---|---|---|
 | `t_dir.gd` | `TDir` | Directions and vectors |
 | `t_collision.gd` | `TCollision` | Collision flags and special results |
-| `t_behavior.gd` | `TBehavior` | Behavior registry (rule flags per tile behavior id) |
+| `t_behavior.gd` | `TBehavior` | Behavior registry (rule flags per tile behavior id; soft ground `F_SINK`: TILE_BEHAVIORS.md) |
 | `t_motion.gd` | `TMotion` | Motion ids and per-frame pixel / jump tables |
 | `t_map_grid.gd` | `TMapGrid` | Packed per-cell data |
 | `t_actor.gd` | `TActor` | One character's grid state |
@@ -414,8 +414,9 @@ orders, blocked and walk area cases, the RNG and the move code table.
 ## Extension points
 
 - **Behaviors**: `TBehavior.register(id, "name", flags)` with ids from 64. Rule flags the core
-  understands: `F_GRASS`, `F_WATER`, `F_NO_RUN`, `F_SLIDE`, `F_LEDGE`, `F_WALL_*`, `F_FORCE`, plus a
-  direction in bits 12..14 for ledges and force tiles. Bits from `F_CUSTOM_START` are free for
+  understands: `F_GRASS`, `F_WATER`, `F_NO_RUN`, `F_SLIDE`, `F_LEDGE`, `F_WALL_*`, `F_FORCE`, `F_SINK`
+  (soft ground, slower steps: `TILE_BEHAVIORS.md`), plus a direction in bits 12..14 for ledges and
+  force tiles. Bits from `F_CUSTOM_START` are free for
   modules. Unknown ids act as normal tiles. Maps can store behaviors by name (String custom data), so
   ids can change without repainting.
 - **Special collision results**: `TWorld.register_move_resolver(func(world, actor, dir, dest,

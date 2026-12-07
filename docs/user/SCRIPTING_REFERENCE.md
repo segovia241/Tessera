@@ -305,6 +305,12 @@ normal scripts. The other pokeemerald types (`ON_RESUME`, `ON_WARP_INTO_MAP_TABL
 | `trainerbattle_single ID[, INTRO, DEFEAT]` | Intro text, then the battle against trainer ID (`THIS` for the character talked to, a character's name, or the id of a trainer of the project: `data/trainers/<id>.json`, made in the editor's Trainers module). Won: beaten for good and VAR_RESULT = 1. Already beaten: only its defeat text. |
 | `trainerbattle_no_intro ID` | The same without the intro text. |
 | `trainerbattle_two_trainers ID` | For now, the first trainer's battle. |
+| `setwildbattle SPECIES, LEVEL` then `dowildbattle` | A wild battle against that Pokémon. SPECIES may be the id of a wild Pokémon of the project, `data/wild/<id>.json` (written as a trainer's Pokémon: `species`, `level`, `item`, `ability`, `moves`, `difficulty`, `gigantamax`, `tera_type`, `evs`), and LEVEL is left out. Won or caught: VAR_RESULT = 1 and the character talked to goes away. |
+| `raidbattle SPECIES, LEVEL[, gmax]` | The same as a Dynamax raid (or `raidbattle ID` with a wild Pokémon file). |
+
+A trainer file may have `"mechanic"`: `mega`, `zmove`, `dynamax` or `terastallize`; its Pokémon use it
+on their first turn (their Mega Stone, Z-Crystal, Gigantamax factor or Tera type), and `dynamax` /
+`terastallize` allow that mechanic in its battle without the game flags.
 
 ## Shops (Pokémon module)
 
