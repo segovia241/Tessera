@@ -24,43 +24,74 @@ them); the same rules hold for a map drawn by hand in the map editor.
   show a large patch of plain ground. Fill it with something that has a reason to be there (next
   rule), not with scattered decoration.
 
-### Layers and shadows
+### Mapping rules
 
-- **Shadows are see-through.** A shadow darkens the ground under it; it is never a flat grey
-  patch. The source sheet (`LastTilesets.png`) lost its shadows' transparency: every shadow there is
-  one opaque colour (palette index 4). The kit takes those pixels out of the tiles and draws them
-  again, semi-transparent, from a shadow sheet of its own (`shadows.py`, `tiles.SHADOW_RGBA`).
-- **Each thing on its layer**, bottom to top:
-  1. `Ground`: the base fill (grass, sand, water);
-  2. `Ground2`, `Ground3`: terrain over it (paths, sand on grass, the plaza's paving);
-  3. `Shadow`: every shadow, over the ground and under everything else, so a shadow never darkens
-     a character or an object standing in it;
-  4. `Cover`, `Cover2`...: the parts of objects a character stands in front of (a tree's trunk, a
-     house's front wall, a lamp's foot), drawn under the characters;
-  5. `Over`, `Over2`...: the parts a character walks behind (tree tops, roofs, lamp heads), drawn
-     over the characters.
-  A group gets one more layer wherever things overlap, so a piece placed later never erases one
-  placed before; a tile hidden under an opaque one is dropped.
-- **Overlapping trees**: back trees first, front trees over them; each tree is whole.
+The owner's rules for mapping correctly (2026-12-06), each with what went wrong in the trailer maps
+before. A rule marked **(checked)** is tested by `check_maps.py` in the kit, or enforced while the
+map is generated (`Map.obj` refuses the object); a map is finished only with `check_maps.py` at
+`bad 0`, the walk test (`walk.sh`) without a FAIL, and its day and night pictures looked at.
 
-### Whole objects, clear routes
-
-- **Nothing is cut.** Every object (tree, house, lamp) is whole inside its map: an edge of the map,
-  where another map or the border picture starts, never cuts one. A lamp with no head or the
-  bottom half of a tree at a map's edge is a bug.
-- **Nothing overlaps.** Props never stand on each other or on a tree; only trees overlap trees.
-- **Seamless joins.** Across a connection the two maps show the same ground: the same grass, the
-  path going on with the same tiles and the same width, no object cut by the line between them.
-- **Doors stay free.** Nothing stands on a door, in front of it or on the path to it: lanterns and
-  planters go beside the door's path, not on the porch.
-- **Collisions follow the picture.** An object blocks where its base stands on the ground (a
-  tree's trunk, a house's walls, a lamp's foot, a bench's legs); what is only drawn above it (a
-  roof's top, a lamp's head, a crown) is walked behind. Paths are always walkable.
-- **Routes.** Every entrance, door, person and connection is reached on foot from the player's
-  start, by ways at least 2 tiles wide on the main paths (`check_maps.py`).
-- **Lamps along ways, not in woods**: by the path, at a crossing or a door, never in a row
-  hugging a plaza or among trees.
-- **Benches face something** (the fountain, the view), with room in front of them.
+1. **Layers and draw order.** Bottom to top:
+   1. `Ground`: the base fill (grass, sand, water);
+   2. `Ground2`, `Ground3`...: terrain over it (paths, sand on grass, the plaza's paving);
+   3. `Shadow`: every shadow, over the ground and under everything else, so a shadow never darkens
+      a character or an object standing in it;
+   4. `Cover`, `Cover2`...: the parts of objects a character stands in front of (a trunk, a house's
+      front wall, a lamp's foot), under the characters;
+   5. `Over`, `Over2`...: the parts a character walks behind (crowns, roofs, lamp heads), over them.
+   A group gets one more layer wherever things overlap, so a piece placed later never erases one
+   placed before; a tile hidden under an opaque one is dropped. *Example: a player's head drawn over
+   a house's eave, because the eave was on a layer under the characters.*
+2. **Shadows are semi-transparent.** A shadow darkens the ground under it, never a flat grey
+   patch. The source sheet (`LastTilesets.png`) lost its shadows' transparency: every shadow there is
+   one opaque colour (palette index 4); the kit takes those pixels out of the tiles and draws them
+   again, semi-transparent, from its shadow sheet (`shadows.py`). *Example: a pale blue-grey block
+   along a house's front and side at night.*
+3. **Every multi-tile object whole (checked).** Inside its map, never cut by a map's edge or the
+   edge of a band of the generator, never on another prop or a tree. *Examples: the bottoms of a
+   row of trees erased by a straight line where the meadow meets the town; a pink tree and a bush
+   cut on the seam with the coast; a lamp post with no head at the top of the town; the log pile
+   on the pink tree; crates on the baker's counter.*
+4. **Collision on the base (checked in game).** An object blocks where it stands on the ground: a
+   tree's trunk, a house's walls, a lamp's foot, a bench, a rock's base; what is only drawn above
+   it (a roof's top, a crown, a lamp's head) is walked behind. Paths are always walkable; no
+   invisible wall on open ground. *Example: the player standing inside a house's left wall and
+   roof; empty forest cells that blocked.*
+5. **Main paths at least 2 tiles wide (checked)** from the player's start to every door and
+   connection.
+6. **Doors, people and connections reachable (checked), nothing in front of a door (checked).**
+   Every door's front cell and the cell before it stay free; every standing person or event can be
+   talked to; every connection is reached on foot. *Example: a lamp post standing on a house's
+   porch, in front of the door.*
+7. **Props only where a real town or route would have them.** Lamps along streets, at a plaza's
+   corners, at crossings and by doors, never among trees or in a row hugging a plaza (checked: a
+   lamp's foot within 2 cells of a way and not among trees). A fountain in the middle of its plaza
+   where the roads meet. Benches face a path or the fountain with open ground in front (checked).
+   *Examples: lamps in the middle of a forest; a row of lamps along the plaza's side; a bench in
+   the plaza facing nothing; a fountain pushed into a corner of the plaza.*
+8. **Seamless ground across connections (checked).** Both maps show the same ground on the seam:
+   the same grass, the path going on with the same tiles, the same width and on the same rows. A
+   change of ground (dirt to sand, grass to snow) happens inside a map, away from the edge, with
+   edge tiles. *Example: the town's orange dirt street meeting the coast's yellow sand path in a
+   hard vertical line.*
+9. **Tree groups overlap back to front.** Back trees first, front ones over them, each whole; the
+   wood blocks only where a tree stands. *Example: a row of trees cut by a hard horizontal line, a
+   dark grass block with a square edge.*
+10. **Routes are long, wide and natural.** A route is several screens long in the travel direction
+   (about 4-6 screens, 120+ tiles) and 2-3 screens wide in parts, so there is room to explore.
+   - The path winds and changes width, forks, and opens side pockets (an item, a trainer) and
+     small clearings. Never a straight corridor between tree walls.
+   - Tree lines are irregular: groups of different sizes, gaps, lone trees. Tall grass in natural
+     blobs; flowers, rocks and bushes in clusters, never spread evenly or on a grid.
+   - The terrain varies: slopes or ledges, a stream or a pond, height changes where the art allows;
+     every change of ground has its edge tiles.
+   - One or two landmarks per route, built from existing art: a big old tree, a waterfall, a
+     lookout over the sea, a ruined arch, a frozen lake, an oasis.
+   - No man-made props in the wild without a reason: a sign at the entrance, a fence along a
+     ledge, a bridge over a stream. No lamp posts on routes.
+   - The checked rules still hold: a main way at least 2 tiles wide from end to end, every
+     connection reachable, nothing cut at the edges.
+   *Owner, 2026-12-06: routes must be long and wide, beautiful, eye-catching and very natural.*
 
 ### Every element has a reason
 
