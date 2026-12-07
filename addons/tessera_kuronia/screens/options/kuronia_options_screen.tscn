@@ -1,0 +1,125 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_runtime/screens/options/t_options_screen.gd" id="script"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/select1.ogg" id="se_select1"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/decide1.ogg" id="se_decide1"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/cancel1.ogg" id="se_cancel1"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/options/kuronia_option_header.tscn" id="header"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/options/kuronia_option_row_slider.tscn" id="row_slider"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/options/kuronia_option_row_toggle.tscn" id="row_toggle"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/options/kuronia_option_row_choice.tscn" id="row_choice"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/options/background.png" id="background"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/common/kuronia_ui_title.tscn" id="title"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/ui/icon.png" id="icon"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/common/kuronia_ui_card.tscn" id="card"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/common/kuronia_ui_scroll.tscn" id="scroll"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/common/kuronia_ui_scroll_fade.tscn" id="fade"]
+[ext_resource type="Script" path="res://addons/tessera_runtime/ui/t_scroll_fade.gd" id="fade_script"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/common/kuronia_ui_button.tscn" id="pill_button"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/ui/icon_back.png" id="icon_back"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/ui/icon_back_selected.png" id="icon_back_sel"]
+
+[node name="KuroniaOptionsScreen" type="Control" node_paths=PackedStringArray("rows", "hint_label", "back_button", "back_selected_frame", "scroll")]
+custom_minimum_size = Vector2(640, 360)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+script = ExtResource("script")
+move_sound = ExtResource("se_select1")
+choose_sound = ExtResource("se_decide1")
+close_sound = ExtResource("se_cancel1")
+rows = NodePath("Scroll/Rows")
+hint_label = NodePath("Side/Card/Text")
+back_button = NodePath("Side/Back")
+back_hint_key = "KURONIA_OPTIONS_BACK_HINT"
+back_selected_frame = NodePath("Side/Back/Selected")
+section_scene = ExtResource("header")
+slider_row_scene = ExtResource("row_slider")
+toggle_row_scene = ExtResource("row_toggle")
+choice_row_scene = ExtResource("row_choice")
+scroll = NodePath("Scroll")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+texture = ExtResource("background")
+
+[node name="Title" parent="." instance=ExtResource("title")]
+layout_mode = 0
+
+[node name="Icon" parent="Title" index="0"]
+texture = ExtResource("icon")
+
+[node name="Name" parent="Title" index="1"]
+text = "KURONIA_OPTIONS_TITLE"
+
+[node name="Scroll" parent="." instance=ExtResource("scroll")]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 46.0
+offset_right = 402.0
+offset_bottom = 340.0
+
+[node name="FadeTop" parent="." instance=ExtResource("fade")]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 46.0
+offset_right = 402.0
+offset_bottom = 78.0
+
+[node name="FadeBottom" parent="." instance=ExtResource("fade")]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 308.0
+offset_right = 402.0
+offset_bottom = 340.0
+flip_v = true
+
+[node name="ScrollFade" type="Node" parent="." node_paths=PackedStringArray("scroll", "top_fade", "bottom_fade")]
+script = ExtResource("fade_script")
+scroll = NodePath("../Scroll")
+top_fade = NodePath("../FadeTop")
+bottom_fade = NodePath("../FadeBottom")
+
+[node name="Side" type="Control" parent="."]
+layout_mode = 0
+offset_left = 416.0
+offset_top = 48.0
+offset_right = 624.0
+offset_bottom = 344.0
+mouse_filter = 2
+
+[node name="Card" parent="Side" instance=ExtResource("card")]
+layout_mode = 0
+
+[node name="Back" parent="Side" instance=ExtResource("pill_button")]
+layout_mode = 0
+offset_left = 136.0
+offset_top = 272.0
+offset_right = 208.0
+offset_bottom = 292.0
+text_key = "KURONIA_OPTIONS_BACK"
+
+[node name="Icon" parent="Side/Back/Normal" index="1"]
+offset_left = 52.0
+offset_top = 3.0
+offset_right = 66.0
+offset_bottom = 17.0
+texture = ExtResource("icon_back")
+
+[node name="Text" parent="Side/Back/Normal" index="2"]
+offset_left = 10.0
+
+[node name="Icon" parent="Side/Back/Selected" index="1"]
+offset_left = 52.0
+offset_top = 3.0
+offset_right = 66.0
+offset_bottom = 17.0
+texture = ExtResource("icon_back_sel")
+
+[node name="Text" parent="Side/Back/Selected" index="2"]
+offset_left = 10.0

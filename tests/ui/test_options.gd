@@ -398,6 +398,16 @@ func _test_pad(generic: bool) -> void:
 	check(screen.scroll.scroll_vertical > 0, "pad: the list is scrolled (%d)" % screen.scroll.scroll_vertical)
 	_press(screen, TPad.DPAD_DOWN)
 	check(screen.selected_item() == screen.reset_button and screen.hint_label.text == "", "pad: down from the last row reaches reset")
+	screen.reset_hint_key = "TEST_RESET_HINT"
+	screen.back_hint_key = "TEST_BACK_HINT"
+	screen._selection_changed()
+	check_eq(screen.hint_label.text, "TEST_RESET_HINT", "hint: the reset button shows its hint when one is set")
+	screen.select_item(screen.back_button)
+	check_eq(screen.hint_label.text, "TEST_BACK_HINT", "hint: the back button shows its hint when one is set")
+	screen.reset_hint_key = ""
+	screen.back_hint_key = ""
+	screen.select_item(screen.reset_button)
+	check_eq(screen.hint_label.text, "", "hint: without keys the buttons show nothing")
 	_press(screen, TPad.DPAD_RIGHT)
 	check(screen.selected_item() == screen.back_button, "pad: right goes from reset to back")
 	_press(screen, TPad.DPAD_RIGHT)

@@ -10,6 +10,10 @@ const SCREEN_ID: StringName = &"options"
 @export var rows: Container
 ## Shows the hint of the selected option.
 @export var hint_label: Label
+## The text shown in `hint_label` while the reset button is the selected item. Empty shows nothing.
+@export var reset_hint_key: String = ""
+## The text shown in `hint_label` while the back button is the selected item. Empty shows nothing.
+@export var back_hint_key: String = ""
 ## Puts every option shown back to its default.
 @export var reset_button: BaseButton
 ## Closes the screen.
@@ -95,8 +99,16 @@ func reset_options() -> void:
 func _selection_changed() -> void:
 	if hint_label == null:
 		return
-	var row: TOptionRow = selected_item() as TOptionRow
-	hint_label.text = row.option.hint_key if row != null and row.option != null else ""
+	var item: Control = selected_item()
+	var row: TOptionRow = item as TOptionRow
+	if row != null and row.option != null:
+		hint_label.text = row.option.hint_key
+	elif item != null and item == reset_button:
+		hint_label.text = reset_hint_key
+	elif item != null and item == back_button:
+		hint_label.text = back_hint_key
+	else:
+		hint_label.text = ""
 
 
 func _item_selected(item: Control, on: bool) -> void:

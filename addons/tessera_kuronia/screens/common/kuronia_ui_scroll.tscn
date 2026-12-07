@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://addons/tessera_kuronia/screens/common/kuronia_ui_theme.tres" id="theme"]
+
+[node name="KuroniaUiScroll" type="ScrollContainer"]
+custom_minimum_size = Vector2(96, 64)
+offset_right = 394.0
+offset_bottom = 292.0
+focus_mode = 0
+theme = ExtResource("theme")
+horizontal_scroll_mode = 0
+
+[node name="Rows" type="VBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2

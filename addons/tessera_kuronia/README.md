@@ -4,6 +4,8 @@ The owner's own game, made on Tessera. Everything that belongs to Kuronia only (
 texts, data) lives in this folder and nowhere else, so that Tessera can be left with its templates
 alone by deleting it.
 
+Kuronia's screens are built from reusable pieces: see [UI_COMPONENTS.md](UI_COMPONENTS.md).
+
 ## Rules
 
 - Nothing of Kuronia is written outside `addons/tessera_kuronia/`. Tessera's templates

@@ -127,3 +127,6 @@ KURONIA_CGEAR_LAN_TITLE,Local network,Red local
 KURONIA_CGEAR_INTERNET_TITLE,Internet,Internet
 KURONIA_CGEAR_ENTER_CODE,Enter a code,Poner un código
 KURONIA_CGEAR_NO_INTERNET,Internet is not available in this version.,Internet no disponible en esta versión.
+KURONIA_OPTIONS_TITLE,Options,Opciones
+KURONIA_OPTIONS_BACK,Back,Volver
+KURONIA_OPTIONS_BACK_HINT,Saves the changes and goes back.,Guarda los cambios y vuelve atrás.

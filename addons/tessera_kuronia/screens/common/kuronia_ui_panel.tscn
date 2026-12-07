@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/ui/panel.png" id="panel"]
+
+[node name="KuroniaUiPanel" type="NinePatchRect"]
+custom_minimum_size = Vector2(32, 32)
+offset_right = 408.0
+offset_bottom = 304.0
+mouse_filter = 2
+texture = ExtResource("panel")
+patch_margin_left = 6
+patch_margin_top = 6
+patch_margin_right = 6
+patch_margin_bottom = 6

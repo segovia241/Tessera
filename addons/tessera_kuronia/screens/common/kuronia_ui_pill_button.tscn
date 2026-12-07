@@ -1,0 +1,92 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_kuronia/screens/common/kuronia_ui_pill_button.gd" id="script"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/ui/pill.png" id="pill"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/ui/pill_selected.png" id="pill_sel"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/ui/cursor.png" id="cursor"]
+[ext_resource type="LabelSettings" path="res://addons/tessera_kuronia/fonts/ui/kuronia_ui_text.tres" id="normal_text"]
+[ext_resource type="LabelSettings" path="res://addons/tessera_kuronia/fonts/ui/kuronia_ui_text.tres" id="selected_text"]
+
+[sub_resource type="StyleBoxEmpty" id="empty"]
+
+[node name="KuroniaUiPillButton" type="Button" node_paths=PackedStringArray("labels")]
+custom_minimum_size = Vector2(208, 24)
+offset_right = 208.0
+offset_bottom = 24.0
+focus_mode = 0
+theme_override_styles/focus = SubResource("empty")
+theme_override_styles/disabled = SubResource("empty")
+theme_override_styles/hover_pressed = SubResource("empty")
+theme_override_styles/hover = SubResource("empty")
+theme_override_styles/pressed = SubResource("empty")
+theme_override_styles/normal = SubResource("empty")
+script = ExtResource("script")
+labels = [NodePath("Normal/Text"), NodePath("Selected/Text")]
+
+[node name="Normal" type="Control" parent="."]
+layout_mode = 0
+offset_right = 208.0
+offset_bottom = 24.0
+mouse_filter = 2
+
+[node name="Pill" type="NinePatchRect" parent="Normal"]
+layout_mode = 0
+offset_right = 208.0
+offset_bottom = 24.0
+mouse_filter = 2
+texture = ExtResource("pill")
+patch_margin_left = 12
+patch_margin_top = 12
+patch_margin_right = 12
+patch_margin_bottom = 12
+
+[node name="Text" type="Label" parent="Normal"]
+layout_mode = 0
+offset_top = 4.0
+offset_right = 416.0
+offset_bottom = 36.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+text = "Botón"
+label_settings = ExtResource("normal_text")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Selected" type="Control" parent="."]
+visible = false
+layout_mode = 0
+offset_right = 208.0
+offset_bottom = 24.0
+mouse_filter = 2
+
+[node name="Pill" type="NinePatchRect" parent="Selected"]
+layout_mode = 0
+offset_right = 208.0
+offset_bottom = 24.0
+mouse_filter = 2
+texture = ExtResource("pill_sel")
+patch_margin_left = 12
+patch_margin_top = 12
+patch_margin_right = 12
+patch_margin_bottom = 12
+
+[node name="Text" type="Label" parent="Selected"]
+layout_mode = 0
+offset_top = 4.0
+offset_right = 416.0
+offset_bottom = 36.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+text = "Botón"
+label_settings = ExtResource("selected_text")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Cursor" type="TextureRect" parent="Selected"]
+layout_mode = 0
+offset_left = -16.0
+offset_right = -6.0
+offset_bottom = 24.0
+mouse_filter = 2
+texture = ExtResource("cursor")
+stretch_mode = 3

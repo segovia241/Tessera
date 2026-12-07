@@ -1,0 +1,25 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/ui/scroll_track.png" id="track"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/ui/scroll_thumb.png" id="thumb"]
+
+[sub_resource type="StyleBoxTexture" id="track_style"]
+texture = ExtResource("track")
+texture_margin_left = 0.0
+texture_margin_top = 2.0
+texture_margin_right = 0.0
+texture_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxTexture" id="thumb_style"]
+texture = ExtResource("thumb")
+texture_margin_left = 0.0
+texture_margin_top = 4.0
+texture_margin_right = 0.0
+texture_margin_bottom = 4.0
+
+[resource]
+VScrollBar/styles/scroll = SubResource("track_style")
+VScrollBar/styles/scroll_focus = SubResource("track_style")
+VScrollBar/styles/grabber = SubResource("thumb_style")
+VScrollBar/styles/grabber_highlight = SubResource("thumb_style")
+VScrollBar/styles/grabber_pressed = SubResource("thumb_style")

@@ -1,0 +1,6 @@
+[gd_resource type="FontVariation" format=3]
+
+[ext_resource type="FontFile" path="res://addons/tessera_kuronia/fonts/power_red_and_blue_intl.ttf" id="base"]
+
+[resource]
+base_font = ExtResource("base")

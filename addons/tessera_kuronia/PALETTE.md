@@ -40,3 +40,31 @@ uses this palette's accent.
 
 The title screen uses it (see README.md): a cool grade over the forest, cool light, the Accent glow
 of the data key and of the logo, and Press Start on a slanted Night plate with an Accent stripe.
+
+## The screens as built: dark blue, from BW2's structure (2026-12-07, fourth round)
+
+Taken from pokebw2's options colours (measured from `tessera_pokebw2/art/bw2/ui/options/`: black screen,
+charcoal rows with a rim, cyan text, navy selection, violet-grey buttons) and turned bluer than green,
+with no yellow (the owner found it ugly). Neutrals are blue-tinted, one accent blue, one pale blue for
+the marks. The tables that made the art are in `~/Documents/GitHub/TesseraTestKit/kuronia/`
+(`theme_bw2.py`, then `theme_bluer.py`); the light version before them is in `backup_light_ui/`.
+
+| Name | Hex | Used for |
+|---|---|---|
+| Screen | `#0E1626` | The screen, outlines of the buttons. |
+| Grid | `#16263D` | The grid of the background. |
+| Panel | `#0A111D` | The panel behind the list. |
+| Row | `#1F2C45` | Rows, the help card, the band of the background. |
+| Plate | `#263052` | Section and title plates, the row's lower lip, the empty slider. |
+| Tab | `#38496B` | The name tab of a row. |
+| Rim | `#5C9BD6` | The rim of rows and of the help card. |
+| Accent | `#5CB8FF` | Arrows, filled sliders, the diagonal's line. |
+| Accent deep | `#2A6AB0` | The shade of the accent and of text shadows. |
+| Mark | `#8FD0FF` | The cursor, the stripe of the title and sections, the focused knob. |
+| Pale | `#D6EBFF` | Values, outline of the selected row, icons of the buttons. |
+| Selected row / tab | `#1F4A8A` / `#264B82` | The selected row. |
+| Button / rim | `#33406A` / `#9FB0D6` | Buttons; the selected one `#1E5BB5` with a white rim. |
+
+Text: names `#7FC4FF` (role `kuronia_ui_text`), values `#D6EBFF`, titles white, shadows `#1F4C86` or `#263052`.
+
+Contrast (WCAG): Names on row 7.5:1; Names on tab 4.8:1; Names on selected tab 4.7:1; Names on selected row 4.7:1; Values on row 11.4:1; Values on selected 7.1:1; Title on plate 12.9:1; Button text on button 5.4:1; Button text on selected 3.5:1; Row rim on screen (graphic) 6.1:1; Row on screen (graphic) 1.3:1.

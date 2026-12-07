@@ -1,0 +1,18 @@
+[gd_resource type="LabelSettings" format=3]
+
+[ext_resource type="FontVariation" path="res://addons/tessera_kuronia/fonts/ui/kuronia_ui_font.tres" id="r1"]
+
+[resource]
+font = ExtResource("r1")
+font_size = 26
+font_color = Color(0.498, 0.769, 1.000, 1)
+stacked_shadow_count = 3
+stacked_shadow_0/offset = Vector2(2, 0)
+stacked_shadow_0/color = Color(0.122, 0.298, 0.525, 1)
+stacked_shadow_0/outline_size = 0
+stacked_shadow_1/offset = Vector2(0, 2)
+stacked_shadow_1/color = Color(0.122, 0.298, 0.525, 1)
+stacked_shadow_1/outline_size = 0
+stacked_shadow_2/offset = Vector2(2, 2)
+stacked_shadow_2/color = Color(0.122, 0.298, 0.525, 1)
+stacked_shadow_2/outline_size = 0

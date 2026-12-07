@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_runtime/screens/options/t_option_section_header.gd" id="script"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/common/kuronia_ui_section_plate.tscn" id="plate"]
+
+[node name="KuroniaOptionHeader" type="Control" node_paths=PackedStringArray("title_label")]
+custom_minimum_size = Vector2(384, 22)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 384.0
+offset_bottom = 22.0
+mouse_filter = 2
+script = ExtResource("script")
+title_label = NodePath("Plate/Name")
+
+[node name="Plate" parent="." instance=ExtResource("plate")]
+layout_mode = 0
+offset_top = 4.0
+offset_right = 128.0
+offset_bottom = 20.0
