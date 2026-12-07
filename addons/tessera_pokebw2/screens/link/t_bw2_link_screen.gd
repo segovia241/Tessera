@@ -22,9 +22,18 @@ extends TCursorScreen
 ##   (`player_row_scene`), the host and this game marked. **Leave** (`leave_button`) closes the room
 ##   or leaves it; while a room is being joined it cancels.
 ##
+## - A hub (optional, `hub_page`): offline, the screen opens on a page of section buttons instead of
+##   the offline page, as the C-Gear's main screen does. `lan_button` opens `lan_page` (open a room,
+##   the rooms found), `internet_button` opens `internet_page` (open an internet room, Code; the
+##   button is disabled without the WebRTC plugin) and `join_button` asks for an address at once.
+##   B and `back_button` go back from a section to the hub, and close the screen from the hub. Each
+##   button of `TBw2LinkRow` may carry a `hint`, shown while it is selected. Without `hub_page` the
+##   screen is one offline page, as before.
+##
 ## Before hosting or joining, the network takes the save's player name and the player's sprite
 ## sheet, so the others see this player's name and look. While a room is opening or being joined
-## the hint shows it, and a failure shows its reason there.
+## the hint shows it, and a failure shows its reason there. `online_icons` show while in a room and
+## `offline_icons` while not.
 
 const SCREEN_ID: StringName = &"link"
 
@@ -47,9 +56,26 @@ const SCREEN_ID: StringName = &"link"
 @export var players: Container
 @export var player_row_scene: PackedScene
 @export var leave_button: TBw2LinkRow
+@export_group("Hub")
+## The page of section buttons the screen opens on while offline. Empty: no hub.
+@export var hub_page: CanvasItem
+@export var lan_button: TBw2LinkRow
+@export var lan_page: CanvasItem
+@export var internet_button: TBw2LinkRow
+@export var internet_page: CanvasItem
+## Asks for the host's address with the text entry, as `address_button` does.
+@export var join_button: TBw2LinkRow
+## Closes the screen from the hub (the C-Gear's power button).
+@export var hub_close_button: TBw2LinkRow
+## Shown with every page but the hub: what the sections and the room page share (their backdrop,
+## header and `back_button`).
+@export var menu_frame: CanvasItem
 @export_group("Bar")
 @export var back_button: TBw2LinkRow
 @export var hint_label: Label
+## Shown while in a room, and while not: the signal icons, one on each page that has one.
+@export var online_icons: Array[CanvasItem] = []
+@export var offline_icons: Array[CanvasItem] = []
 @export_group("")
 ## The most characters an address may have (an IPv6 address is up to 45).
 @export var address_length: int = 45
@@ -68,6 +94,7 @@ var _joined_changed: Callable = Callable()
 var _left_changed: Callable = Callable()
 var _public_address: String = ""
 var _by_code: bool = false
+var _section: CanvasItem = null
 
 
 ## The map's network, or null when the map has none.
@@ -95,7 +122,11 @@ func _opened() -> void:
 	_connect_button(address_button, _ask_address)
 	_connect_button(code_button, _ask_code)
 	_connect_button(leave_button, _leave)
-	_connect_button(back_button, close)
+	_connect_button(back_button, _back)
+	_connect_button(lan_button, _open_section.bind(lan_page))
+	_connect_button(internet_button, _open_section.bind(internet_page))
+	_connect_button(join_button, _ask_address)
+	_connect_button(hub_close_button, close)
 	beacon.rooms_changed.connect(_refresh_rooms)
 	if network != null:
 		network.session_started.connect(_on_started)
@@ -148,11 +179,27 @@ func _online() -> bool:
 ## Shows the page of the current state and sets the items the cursor goes through.
 func _show_page() -> void:
 	var online: bool = _online()
+	var on_hub: bool = hub_page != null and _section == null
 	if offline_page != null:
-		offline_page.visible = not online
+		offline_page.visible = not online and not on_hub
 	if online_page != null:
 		online_page.visible = online
+	if hub_page != null:
+		hub_page.visible = not online and on_hub
+	for page: CanvasItem in [lan_page, internet_page]:
+		if page != null:
+			page.visible = not online and _section == page
+	if menu_frame != null:
+		menu_frame.visible = online or not on_hub
+	for icon: CanvasItem in online_icons:
+		if icon != null:
+			icon.visible = online
+	for icon: CanvasItem in offline_icons:
+		if icon != null:
+			icon.visible = not online
 	var codes: bool = network != null and network.webrtc_available()
+	if internet_button != null:
+		internet_button.set_enabled(codes)
 	if address_button != null:
 		address_button.visible = not online and not _busy
 	if code_button != null:
@@ -183,6 +230,12 @@ func _set_items_for_page() -> void:
 	var list: Array[Control] = []
 	if _online():
 		_add_item(list, leave_button)
+	elif hub_page != null and _section == null:
+		_add_item(list, lan_button)
+		_add_item(list, internet_button)
+		_add_item(list, join_button)
+		_add_item(list, leave_button)
+		_add_item(list, hub_close_button)
 	else:
 		_add_item(list, host_row)
 		_add_item(list, internet_host_row)
@@ -201,14 +254,48 @@ func _set_items_for_page() -> void:
 
 
 func _add_item(list: Array[Control], item: Control) -> void:
-	if item != null and item.visible:
+	if item == null or (item is BaseButton and (item as BaseButton).disabled):
+		return
+	if item.is_visible_in_tree() if item.is_inside_tree() else item.visible:
 		list.append(item)
 
 
 func _item_selected(item: Control, on: bool) -> void:
 	var row: TBw2LinkRow = item as TBw2LinkRow
-	if row != null:
-		row.set_selected(on)
+	if row == null:
+		return
+	row.set_selected(on)
+	if on and not _busy and hub_page != null:
+		_set_hint(tr(row.hint) if not row.hint.is_empty() else _hint_text)
+
+
+## Opens a section of the hub (`lan_page`, `internet_page`).
+func _open_section(page: CanvasItem) -> void:
+	if page == null or _busy or _online():
+		return
+	_section = page
+	_show_page()
+	select(0)
+
+
+## B or `back_button`: from a section back to the hub, otherwise the screen closes.
+func _back() -> void:
+	if _section != null and not _online() and not _busy:
+		var from: CanvasItem = _section
+		_section = null
+		_show_page()
+		var button: TBw2LinkRow = lan_button if from == lan_page else internet_button
+		select_item(button)
+		return
+	close()
+
+
+func _action(action_name: StringName) -> bool:
+	if action_name == &"cancel" and _section != null and not _online() and not _busy:
+		TAudio.play_ui(close_sound)
+		_back()
+		return true
+	return super._action(action_name)
 
 
 func _shows_cursor(_item: Control) -> bool:

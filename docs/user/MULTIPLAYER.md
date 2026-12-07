@@ -106,6 +106,14 @@ The others see you with your save's name and your character (Nate or Rosa).
 The screen is `addons/tessera_pokebw2/screens/link/bw2_link_screen.tscn`: edit it to change how it
 looks.
 
+A screen of your own can start on a **hub**, a page of big buttons, as Kuronia's C-Gear does
+(`addons/tessera_kuronia/screens/link/kuronia_cgear_screen.tscn`): **Local network** opens a page
+with Open a room and the rooms nearby, **Internet** a page with the internet room and Code (greyed
+out without the WebRTC plugin), **Address** asks for the address, the power button closes. B, or
+the return button, goes from a page back to the hub. Set the root's `hub_page`, `lan_page`,
+`internet_page`, `menu_frame` and the buttons in the inspector (group Hub); each button's `hint`
+is the text shown while it is selected.
+
 ## Playing over the internet
 
 There are three ways. The easiest is a room code (Connect screen, above): the host's game and the

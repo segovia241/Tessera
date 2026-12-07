@@ -85,6 +85,19 @@ the WebRTC plugin. While joining, **Leave** reads **Cancel**. Before hosting or 
 sheet path (`player_appearance`). Black 2 / White 2 connect through the C-Gear and the Union Room;
 this screen is Tessera's own.
 
+A scene can put a **hub** in front of the offline page (`hub_page`, Kuronia's C-Gear does): the
+screen opens on the hub, whose buttons are `lan_button` (opens `lan_page`: open a room and the rooms
+heard), `internet_button` (opens `internet_page`: internet room and code; disabled through
+`TBw2LinkRow.set_enabled` without the WebRTC plugin, and then skipped by the cursor), `join_button`
+(asks for the address at once) and `hub_close_button` (closes the screen). In a section, B and
+`back_button` go back to the hub with that section's button selected; on the hub B closes.
+`menu_frame` shows with every page but the hub (the sections' header and return button). Each
+`TBw2LinkRow` can carry a `hint` key, shown in `hint_label` while it is selected, and a
+`disabled_frame`. `online_icons` / `offline_icons` follow the connection. Without `hub_page` the
+screen is the module's, unchanged. Test: `tests/ui/test_link_screen.gd` (the module's scene, the
+hub, a room on the local network found and joined from the list, a room opened and joined by a
+second game in the same process).
+
 ## Differences from NoomEngine and Black 2 / White 2
 
 - B2W2's menu on the map is a grid of six big icons (Pokémon, Pokédex, Bag, Trainer card, Save,

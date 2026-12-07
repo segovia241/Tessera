@@ -96,3 +96,13 @@ KURONIA_NPC_SNOW_HIKER,"That little cave keeps the wind off. Rest a while before
 KURONIA_NPC_SNOW_FISHER,"I cut a hole in the ice at dawn. Nothing bites yet, but the quiet is worth it.","Abrí un agujero en el hielo al amanecer. Aún no pica nada, pero esta calma lo vale."
 KURONIA_NPC_SNOW_BACKPACKER,"This old fir has stood here longer than anyone remembers. I always stop to greet it.","Este abeto viejo lleva aquí más de lo que nadie recuerda. Siempre paro a saludarlo."
 KURONIA_NPC_SNOW_WALKER,"Watch your step on the ledges. The snow hides the edge!","Cuidado en las cornisas. ¡La nieve esconde el borde!"
+KURONIA_CGEAR_JOIN,Address,Dirección
+KURONIA_CGEAR_INTERNET,Internet,Internet
+KURONIA_CGEAR_LAN,Local,Red local
+KURONIA_CGEAR_HINT_JOIN,Join a room by typing its address.,Únete a una sala escribiendo su dirección.
+KURONIA_CGEAR_HINT_INTERNET,Open a room on the internet or join one with its code.,Crea una sala en internet o únete a una con su código.
+KURONIA_CGEAR_HINT_LAN,Open a room or join one on this network.,Crea una sala o únete a una de esta red.
+KURONIA_CGEAR_HINT_CLOSE,Turn the C-Gear off.,Apaga el C-Gear.
+KURONIA_CGEAR_LAN_TITLE,Local network,Red local
+KURONIA_CGEAR_INTERNET_TITLE,Internet,Internet
+KURONIA_CGEAR_ENTER_CODE,Enter a code,Poner un código

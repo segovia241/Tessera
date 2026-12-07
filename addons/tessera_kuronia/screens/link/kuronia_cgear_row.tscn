@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/link/t_bw2_link_row.gd" id="row"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/menu_bar.png" id="bar"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/menu_bar_selected.png" id="bar_selected"]
+[ext_resource type="LabelSettings" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_text_light.tres" id="text"]
+
+[node name="KuroniaCGearRow" type="Button" node_paths=PackedStringArray("name_label", "detail_label", "selected_frame")]
+custom_minimum_size = Vector2(228, 32)
+offset_right = 228.0
+offset_bottom = 32.0
+focus_mode = 0
+flat = true
+script = ExtResource("row")
+name_label = NodePath("Name")
+detail_label = NodePath("Detail")
+selected_frame = NodePath("Selected")
+
+[node name="Bar" type="TextureRect" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_right = 228.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = ExtResource("bar")
+
+[node name="Selected" type="TextureRect" parent="."]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_right = 228.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = ExtResource("bar_selected")
+
+[node name="Name" type="Label" parent="."]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 14.0
+offset_top = 2.0
+offset_right = 330.0
+offset_bottom = 58.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+text = "Sala de Nate"
+label_settings = ExtResource("text")
+vertical_alignment = 1
+clip_text = true
+
+[node name="Detail" type="Label" parent="."]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 120.0
+offset_top = 2.0
+offset_right = 308.0
+offset_bottom = 58.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+text = "1/4"
+label_settings = ExtResource("text")
+horizontal_alignment = 2
+vertical_alignment = 1
