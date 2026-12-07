@@ -5,18 +5,18 @@ extends RefCounted
 ## [method TMapProperties.resolve_music], which module subclasses can override (for example by season).
 ##
 ## A map with other music fades the current one out over `fade_out_seconds` and then starts its own,
-## faded in over `fade_in_seconds`: pokebw2's `FieldSnd_ChangeZoneBGM` and `FieldSnd_SetZoneBGM`
+## faded in over `fade_in_seconds`: B2W2's `FieldSnd_ChangeZoneBGM` and `FieldSnd_SetZoneBGM`
 ## (`field_sound.c`) fade the old BGM out in 60 frames and start the new one at full volume
 ## (`FieldSnd_FadeInImmediate`, 0 frames). A warp waits on the black screen for that fade
-## (`TMapTravel.wait_for_music`, pokebw2's `EventWaitFieldSound` in `EventMapChangeCore`).
+## (`TMapTravel.wait_for_music`, B2W2's `EventWaitFieldSound` in `EventMapChangeCore`).
 
 const BUS: StringName = &"Music"
 ## The volume a fade starts from or goes to, in dB: silent.
 const SILENT_DB: float = -80.0
 
-## Seconds the playing music takes to fade out when a map with other music starts (pokebw2: 60 frames).
+## Seconds the playing music takes to fade out when a map with other music starts (B2W2: 60 frames).
 static var fade_out_seconds: float = 1.0
-## Seconds a map's music takes to fade in after the old one faded out (pokebw2: 0, at full volume at once).
+## Seconds a map's music takes to fade in after the old one faded out (B2W2: 0, at full volume at once).
 static var fade_in_seconds: float = 0.0
 
 static var _player: AudioStreamPlayer
@@ -122,7 +122,7 @@ static func current() -> AudioStream:
 
 
 ## The player's volume now, in dB (what a fade has brought it to).
-static func volume_db() -> float:
+static func current_volume_db() -> float:
 	return _player.volume_db if is_instance_valid(_player) else SILENT_DB
 
 

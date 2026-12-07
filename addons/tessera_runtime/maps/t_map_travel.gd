@@ -33,7 +33,7 @@ static var switching: bool = false
 static var active: TMapTravel
 static var change_scenes: bool = true
 ## The screen stays black until the music of the map left has faded out, when the new map has other
-## music (`TMapMusic.fade_out_seconds`): pokebw2's map change waits for the field sound
+## music (`TMapMusic.fade_out_seconds`): B2W2's map change waits for the field sound
 ## (`EventWaitFieldSound` in `EventMapChangeCore`, `event_mapchange.c`) after `FieldSnd_SetZoneBGM`.
 ## Off, the old music fades out over the new map before its own starts.
 static var wait_for_music: bool = true

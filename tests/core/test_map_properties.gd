@@ -185,15 +185,15 @@ func _test_music_fade() -> void:
 	check(TMapMusic.current() == song_a and TMapMusic.is_fading() and TMapMusic.next() == song_b, "a map with other music fades the playing one out first")
 	for i: int in 30:
 		await process_frame
-	check(TMapMusic.current() == song_a and TMapMusic.volume_db() < -3.5 and TMapMusic.volume_db() > -40.0, "half way it is quieter (%.1f dB)" % TMapMusic.volume_db())
+	check(TMapMusic.current() == song_a and TMapMusic.current_volume_db() < -3.5 and TMapMusic.current_volume_db() > -40.0, "half way it is quieter (%.1f dB)" % TMapMusic.current_volume_db())
 	for i: int in 40:
 		await process_frame
 	check(TMapMusic.current() == song_b and not TMapMusic.is_fading(), "after the fade the map's music plays")
-	check_eq(TMapMusic.volume_db(), 0.0, "at full volume at once (pokebw2's fade in of 0 frames)")
+	check_eq(TMapMusic.current_volume_db(), 0.0, "at full volume at once (pokebw2's fade in of 0 frames)")
 	TMapMusic.change(self, song_a, -3.0)
 	await process_frame
 	TMapMusic.change(self, song_b, 0.0)
-	check(TMapMusic.current() == song_b and not TMapMusic.is_fading() and TMapMusic.volume_db() == 0.0, "coming back to the music that still plays takes the fade back")
+	check(TMapMusic.current() == song_b and not TMapMusic.is_fading() and TMapMusic.current_volume_db() == 0.0, "coming back to the music that still plays takes the fade back")
 	TMapMusic.play(self, song_a)
 	check(not TMapMusic.is_fading() and TMapMusic.current() == song_a, "play changes the music at once")
 	map_b.queue_free()

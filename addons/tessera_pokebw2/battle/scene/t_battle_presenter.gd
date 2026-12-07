@@ -1051,10 +1051,10 @@ func _play_faint(event: TBattleEvent) -> void:
 	await say(_text(&"BATTLE_MSG_FAINT", {"pokemon": shown_name}))
 
 
-## Waits as long as `species`' cry lasts played at `speed` (at most `limit` seconds).
-func _wait_cry(species: String, speed: float, limit: float) -> void:
+## Waits as long as `species`' cry lasts played at `cry_speed` (at most `limit` seconds).
+func _wait_cry(species: String, cry_speed: float, limit: float) -> void:
 	var sound: AudioStream = TBw2Cries.stream(species)
-	var seconds: float = minf(sound.get_length() / maxf(speed, 0.01), limit) if sound != null else 0.0
+	var seconds: float = minf(sound.get_length() / maxf(cry_speed, 0.01), limit) if sound != null else 0.0
 	if seconds > 0.0:
 		await get_tree().create_timer(seconds).timeout
 
