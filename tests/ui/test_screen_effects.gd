@@ -56,6 +56,9 @@ func _test_scene_setting() -> void:
 	var own: TesseraScreenEffects = (load(kuronia) as PackedScene).instantiate() as TesseraScreenEffects
 	check(own != null and own.day_tint.sample(0.0).get_luminance() < base.day_tint.sample(0.0).get_luminance() - 0.15, "Kuronia's night is darker")
 	check(own != null and is_equal_approx(own.day_tint.sample(0.5).get_luminance(), base.day_tint.sample(0.5).get_luminance()), "and its noon the same")
+	check(own != null and own.saturation <= 1.05 and own.bloom_threshold >= 0.8 and own.bloom_strength <= 0.6,
+		"Kuronia's noon stays near the art as drawn: little saturation and a bloom only on the brightest parts")
+	check(own != null and own.weather_moods.size() == base.weather_moods.size(), "and it has its own mood for every weather the runtime has")
 	base.free()
 	if own != null:
 		own.free()

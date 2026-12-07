@@ -190,7 +190,9 @@ measured again on the emulator). Continue puts the player on the saved map and c
   screen), registers one debug entry each in the section `DEBUG_SECTION_EFFECTS` (`toggle` and
   `status` bound to the key) and puts `screen_effects.tscn` (or the scene the project setting
   `tessera/effects/scene` names, `TScreenEffects.scene_path`; Kuronia's template sets its own, which
-  inherits it with a darker night) (`TesseraScreenEffects`, a `CanvasLayer`
+  inherits it with a darker night and a calmer day: its own saturation, bloom, vignette, clouds,
+  day tints and weather moods, measured against the art with the effects off; see
+  `addons/tessera_kuronia/MAP_DESIGN.md`) (`TesseraScreenEffects`, a `CanvasLayer`
   at layer 1 with a full-screen rect whose material is `screen_effects.gdshader`) on the root. The
   node sets each uniform to its exported strength, or to zero when its setting is off, shows only
   over a `TesseraMap` with no opaque screen open, and gives the shader the camera's position every
