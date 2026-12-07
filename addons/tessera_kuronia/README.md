@@ -356,17 +356,30 @@ Shield's barrier has no B2W2 picture) shows the segments still standing.
 
 `screens/bag/kuronia_bag_screen.tscn` follows the owner's Sword / Shield picture at 640x360, 1:1:
 
-- the background is its own scene, `kuronia_bag_background.tscn`: the Pokédex's moving grid and
-  chevrons with a pale blue panel over the right side, cut by a diagonal from (300, 0) to (232, 360)
-  with a blue and white edge, and a faint Poké Ball (`art/bag/emblem.png`) at the bottom right;
-- top left the Black 2 bag icon and MOCHILA (`power_clear_bold` 26 at 0.5); under it the party as
+- the background is its own scene, `kuronia_bag_background.tscn`: the Pokédex's moving grid (the
+  `Scroll` parallax) drawn at x2 with nearest filtering, so its squares are 16 pixels, without the
+  Pokédex's chevron band; a pale blue panel over the right side, cut by a diagonal from (300, 0) to
+  (232, 360) with a blue and white edge, and a faint Poké Ball (`art/bag/emblem.png`) at the bottom
+  right;
+- every text is in `power_clear` / `power_clear_bold` 26 at 0.5 through `LabelSettings` in `fonts/`
+  (`clear_text_dark`, `_muted`, `_light`, `clear_bold_dark`, `_muted`, `_light`), each with the
+  box's three stacked one-pixel shadows (right, down, diagonal): `#d8d8d8` under dark text, dark grey
+  under light text;
+- top left the bag icon (`art/bag/bag_icon.png`, 24x24, drawn with PixelMath in the pocket icons'
+  style: white outline, the screen's blues) on a dark rounded plate, and MOCHILA in `power_clear_bold`
+  52 at 0.5 (`fonts/clear_bold_title.tres`: the font's pixels at exactly x2, its shadow two pixels);
+  the give and choose prompts start at x 152, after it; under it the party as
   six cards (`kuronia_bag_party_card.tscn`, a `TPartyPlate`: menu icon, name, gender picture from
   the battle's `gender_male.png` / `gender_female.png`, HP bar and numbers, level, status), filled by
   a `TPartyPanel`;
 - top right TU DINERO in a white pill; under it the pockets as icons (`kuronia_bag_pocket_icon.tscn`,
-  the pictures of `kuronia_bag_pockets.tres`: 16x16 slate outlines, the open pocket 24x24 in white on a
-  blue disc, all drawn with PixelMath in `art/bag/`), ◄ ► buttons, and the pocket's name on a slanted
-  dark tab;
+  the pictures of `kuronia_bag_pockets.tres`, 32x24, the same open or not): the category icons of the
+  battle's bag menu (La Base de Sky's PBS pictures, `tessera_pokebw2/art/pbs/ui/bag_*.png`), the Poké
+  Ball for Items and the potion for Medicine cut from them; the TM disc, the berry and the key drawn
+  with PixelMath in their style (white outline, grey corners, one colour and its light; documents in
+  `Kuronia Resources/ui/bag/`, with `bag_icon.pxm.json`). Each sits on
+  a dark rounded plate (`Plate`); the open pocket's plate is blue with a white border (`Current`);
+  then ◄ ► buttons, and the pocket's name on a slanted dark tab;
 - the items (`kuronia_bag_item_row.tscn`): white pills, the selected one a black pill with white text
   and its quantity on a blue cap (two looks, `normal_frame` and `more_name_labels`), the registered
   item's Y mark; 7 rows show, a blue arrow above or below (`more_above`, `more_below`) when the list
@@ -386,8 +399,8 @@ party's Give and a choose prompt show beside the title too.
 
 `screens/box/kuronia_box_screen.tscn` follows the owner's Sword / Shield pictures at 640x360, 1:1:
 
-- the background is its own scene, `kuronia_box_background.tscn`: the bag's (the Pokédex's moving
-  grid and chevrons, the pale blue panel, the faint Poké Ball) with the diagonal moved left, from
+- the background is its own scene, `kuronia_box_background.tscn`: the bag's as it was before
+  2026-12-06's restyle (the Pokédex's moving grid and chevrons, the pale blue panel, the faint Poké Ball) with the diagonal moved left, from
   (170, 0) to (122, 360), so the party cards cross it as Sword / Shield's do;
 - every text is in Emerald's font, `fonts/power_red_and_blue_intl.ttf` (La Base de Sky's
   "power red and blue intl", with ñ, accents and ¿), 26 at 0.5, through `LabelSettings` in

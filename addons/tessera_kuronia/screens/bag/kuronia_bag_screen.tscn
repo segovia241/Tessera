@@ -9,10 +9,8 @@
 [ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/bag/kuronia_bag_party_card.tscn" id="r7"]
 [ext_resource type="Script" path="res://addons/tessera_pokebw2/party/ui/t_party_panel.gd" id="r18"]
 [ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/bag/kuronia_bag_party.tscn" id="r19"]
-[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear_bold.ttf" id="r8"]
-[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="r9"]
-[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/icons/bag.png" id="r10"]
-[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/bag/pocket_medicine_open.png" id="r11"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/bag/bag_icon.png" id="r10"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/bag/pocket_medicine.png" id="r11"]
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/bag/pocket_tms_hms.png" id="r12"]
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/bag/pocket_berries.png" id="r13"]
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/bag/pocket_key_items.png" id="r14"]
@@ -22,6 +20,12 @@
 [ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/cancel1.ogg" id="snd_cancel1"]
 [ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/decide1.ogg" id="snd_decide1"]
 [ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/select1.ogg" id="snd_select1"]
+[ext_resource type="LabelSettings" path="res://addons/tessera_kuronia/fonts/clear_bold_dark.tres" id="ls_bold_dark"]
+[ext_resource type="LabelSettings" path="res://addons/tessera_kuronia/fonts/clear_bold_light.tres" id="ls_bold_light"]
+[ext_resource type="LabelSettings" path="res://addons/tessera_kuronia/fonts/clear_bold_title.tres" id="ls_bold_title"]
+[ext_resource type="LabelSettings" path="res://addons/tessera_kuronia/fonts/clear_text_dark.tres" id="ls_text_dark"]
+[ext_resource type="LabelSettings" path="res://addons/tessera_kuronia/fonts/clear_text_light.tres" id="ls_text_light"]
+[ext_resource type="LabelSettings" path="res://addons/tessera_kuronia/fonts/clear_text_muted.tres" id="ls_text_muted"]
 
 [sub_resource type="StyleBoxFlat" id="s1"]
 bg_color = Color(0.949, 0.961, 0.973, 1)
@@ -31,6 +35,13 @@ corner_radius_bottom_right = 7
 corner_radius_bottom_left = 7
 
 [sub_resource type="StyleBoxEmpty" id="s2"]
+
+[sub_resource type="StyleBoxFlat" id="s5"]
+bg_color = Color(0.043, 0.063, 0.078, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
 
 [sub_resource type="StyleBoxFlat" id="s3"]
 bg_color = Color(1, 1, 1, 1)
@@ -108,26 +119,33 @@ offset_right = 640.0
 offset_bottom = 360.0
 mouse_filter = 2
 
-[node name="Icon" type="TextureRect" parent="Title"]
+[node name="Plate" type="Panel" parent="Title"]
 layout_mode = 0
 offset_left = 12.0
 offset_top = 6.0
-offset_right = 44.0
-offset_bottom = 38.0
+offset_right = 40.0
+offset_bottom = 34.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("s5")
+
+[node name="Icon" type="TextureRect" parent="Title"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 8.0
+offset_right = 38.0
+offset_bottom = 32.0
 mouse_filter = 2
 texture = ExtResource("r10")
 
 [node name="Name" type="Label" parent="Title"]
 layout_mode = 0
-offset_left = 48.0
-offset_top = 13.0
-offset_right = 368.0
-offset_bottom = 45.0
+offset_left = 46.0
+offset_top = 4.0
+offset_right = 446.0
+offset_bottom = 68.0
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
-theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
-theme_override_fonts/font = ExtResource("r8")
-theme_override_font_sizes/font_size = 26
+label_settings = ExtResource("ls_bold_title")
 text = "BAG_TITLE"
 vertical_alignment = 1
 uppercase = true
@@ -135,15 +153,13 @@ uppercase = true
 [node name="Prompt" type="Label" parent="Title"]
 visible = false
 layout_mode = 0
-offset_left = 108.0
+offset_left = 152.0
 offset_top = 13.0
 offset_right = 488.0
 offset_bottom = 45.0
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
-theme_override_colors/font_color = Color(0.173, 0.263, 0.345, 1)
-theme_override_fonts/font = ExtResource("r9")
-theme_override_font_sizes/font_size = 26
+label_settings = ExtResource("ls_text_muted")
 text = "BAG_PROMPT_GIVE"
 vertical_alignment = 1
 
@@ -220,9 +236,7 @@ offset_right = 630.0
 offset_bottom = 42.0
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
-theme_override_colors/font_color = Color(0.173, 0.263, 0.345, 1)
-theme_override_fonts/font = ExtResource("r9")
-theme_override_font_sizes/font_size = 26
+label_settings = ExtResource("ls_text_muted")
 text = "KURONIA_BAG_MONEY"
 vertical_alignment = 1
 uppercase = true
@@ -236,9 +250,7 @@ offset_right = 736.0
 offset_bottom = 42.0
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
-theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
-theme_override_fonts/font = ExtResource("r8")
-theme_override_font_sizes/font_size = 26
+label_settings = ExtResource("ls_bold_dark")
 text = "12480 $"
 horizontal_alignment = 2
 vertical_alignment = 1
@@ -342,9 +354,7 @@ offset_right = 696.0
 offset_bottom = 104.0
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
-theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
-theme_override_fonts/font = ExtResource("r8")
-theme_override_font_sizes/font_size = 26
+label_settings = ExtResource("ls_bold_light")
 text = "BW2BAG_POCKET_MEDICINE"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -427,9 +437,7 @@ offset_right = 914.0
 offset_bottom = 132.0
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
-theme_override_colors/font_color = Color(0.173, 0.263, 0.345, 1)
-theme_override_fonts/font = ExtResource("r9")
-theme_override_font_sizes/font_size = 26
+label_settings = ExtResource("ls_text_muted")
 text = "BAG_EMPTY"
 vertical_alignment = 1
 
@@ -456,9 +464,7 @@ offset_right = 708.0
 offset_bottom = 302.0
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
-theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
-theme_override_fonts/font = ExtResource("r8")
-theme_override_font_sizes/font_size = 26
+label_settings = ExtResource("ls_bold_light")
 text = "Full Heal"
 vertical_alignment = 1
 
@@ -471,9 +477,7 @@ offset_right = 948.0
 offset_bottom = 371.0
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
-theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
-theme_override_fonts/font = ExtResource("r9")
-theme_override_font_sizes/font_size = 26
+label_settings = ExtResource("ls_text_dark")
 text = "A spray-type medicine. It heals all the status problems of a single Pokémon."
 autowrap_mode = 3
 
@@ -537,9 +541,7 @@ offset_right = 176.0
 offset_bottom = 36.0
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
-theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
-theme_override_fonts/font = ExtResource("r9")
-theme_override_font_sizes/font_size = 26
+label_settings = ExtResource("ls_text_dark")
 text = "BAG_TOSS_HOW_MANY"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -557,9 +559,7 @@ offset_right = 170.0
 offset_bottom = 61.0
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
-theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
-theme_override_fonts/font = ExtResource("r8")
-theme_override_font_sizes/font_size = 26
+label_settings = ExtResource("ls_bold_dark")
 text = "×2"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -607,9 +607,7 @@ offset_right = 28.0
 offset_bottom = 31.0
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
-theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
-theme_override_fonts/font = ExtResource("r8")
-theme_override_font_sizes/font_size = 26
+label_settings = ExtResource("ls_bold_dark")
 text = "A"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -622,9 +620,7 @@ offset_right = 218.0
 offset_bottom = 31.0
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
-theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
-theme_override_fonts/font = ExtResource("r9")
-theme_override_font_sizes/font_size = 26
+label_settings = ExtResource("ls_text_light")
 text = "KURONIA_BAG_HINT_CONFIRM"
 vertical_alignment = 1
 uppercase = true
@@ -653,9 +649,7 @@ offset_right = 222.0
 offset_bottom = 31.0
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
-theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
-theme_override_fonts/font = ExtResource("r9")
-theme_override_font_sizes/font_size = 26
+label_settings = ExtResource("ls_text_light")
 text = "KURONIA_BAG_HINT_POCKET"
 vertical_alignment = 1
 uppercase = true
@@ -696,9 +690,7 @@ offset_right = 28.0
 offset_bottom = 31.0
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
-theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
-theme_override_fonts/font = ExtResource("r8")
-theme_override_font_sizes/font_size = 26
+label_settings = ExtResource("ls_bold_dark")
 text = "B"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -711,9 +703,7 @@ offset_right = 218.0
 offset_bottom = 31.0
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
-theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
-theme_override_fonts/font = ExtResource("r9")
-theme_override_font_sizes/font_size = 26
+label_settings = ExtResource("ls_text_light")
 text = "KURONIA_CHALLENGE_HINT_BACK"
 vertical_alignment = 1
 uppercase = true

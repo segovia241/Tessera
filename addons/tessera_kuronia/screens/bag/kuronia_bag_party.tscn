@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/party/t_party_screen.gd" id="r1"]
 [ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/bag/kuronia_bag_party_card.tscn" id="r2"]
-[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="r3"]
 [ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/cancel1.ogg" id="snd_cancel1"]
 [ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/decide1.ogg" id="snd_decide1"]
 [ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/select1.ogg" id="snd_select1"]
+[ext_resource type="LabelSettings" path="res://addons/tessera_kuronia/fonts/clear_text_light.tres" id="ls_text_light"]
 
 [sub_resource type="StyleBoxFlat" id="s1"]
 bg_color = Color(0.043, 0.063, 0.078, 1)
@@ -90,9 +90,9 @@ mouse_filter = 2
 
 [node name="Message" type="Panel" parent="."]
 layout_mode = 0
-offset_left = 108.0
+offset_left = 152.0
 offset_top = 12.0
-offset_right = 300.0
+offset_right = 320.0
 offset_bottom = 32.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("s1")
@@ -101,13 +101,11 @@ theme_override_styles/panel = SubResource("s1")
 layout_mode = 0
 offset_left = 10.0
 offset_top = 2.0
-offset_right = 362.0
+offset_right = 306.0
 offset_bottom = 34.0
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
-theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
-theme_override_fonts/font = ExtResource("r3")
-theme_override_font_sizes/font_size = 26
+label_settings = ExtResource("ls_text_light")
 text = "PARTY_PROMPT_CHOOSE"
 vertical_alignment = 1
 clip_text = true

@@ -1,9 +1,11 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://addons/tessera_runtime/screens/bag/t_bag_item_row.gd" id="r1"]
-[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear_bold.ttf" id="r2"]
-[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="r3"]
 [ext_resource type="Texture2D" path="res://assets/bw2/items/potion.png" id="r4"]
+[ext_resource type="LabelSettings" path="res://addons/tessera_kuronia/fonts/clear_bold_dark.tres" id="ls_bold_dark"]
+[ext_resource type="LabelSettings" path="res://addons/tessera_kuronia/fonts/clear_bold_light.tres" id="ls_bold_light"]
+[ext_resource type="LabelSettings" path="res://addons/tessera_kuronia/fonts/clear_text_dark.tres" id="ls_text_dark"]
+[ext_resource type="LabelSettings" path="res://addons/tessera_kuronia/fonts/clear_text_light.tres" id="ls_text_light"]
 
 [sub_resource type="StyleBoxEmpty" id="s1"]
 
@@ -73,9 +75,7 @@ offset_right = 436.0
 offset_bottom = 35.0
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
-theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
-theme_override_fonts/font = ExtResource("r3")
-theme_override_font_sizes/font_size = 26
+label_settings = ExtResource("ls_text_dark")
 text = "Potion"
 vertical_alignment = 1
 clip_text = true
@@ -89,9 +89,7 @@ offset_right = 336.0
 offset_bottom = 35.0
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
-theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
-theme_override_fonts/font = ExtResource("r2")
-theme_override_font_sizes/font_size = 26
+label_settings = ExtResource("ls_bold_dark")
 text = "×8"
 horizontal_alignment = 2
 vertical_alignment = 1
@@ -119,9 +117,7 @@ offset_right = 436.0
 offset_bottom = 35.0
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
-theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
-theme_override_fonts/font = ExtResource("r3")
-theme_override_font_sizes/font_size = 26
+label_settings = ExtResource("ls_text_light")
 text = "Potion"
 vertical_alignment = 1
 clip_text = true
@@ -135,9 +131,7 @@ offset_right = 336.0
 offset_bottom = 35.0
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
-theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
-theme_override_fonts/font = ExtResource("r2")
-theme_override_font_sizes/font_size = 26
+label_settings = ExtResource("ls_bold_dark")
 text = "×8"
 horizontal_alignment = 2
 vertical_alignment = 1
@@ -178,9 +172,7 @@ offset_right = 28.0
 offset_bottom = 31.0
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
-theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
-theme_override_fonts/font = ExtResource("r2")
-theme_override_font_sizes/font_size = 26
+label_settings = ExtResource("ls_bold_light")
 text = "Y"
 horizontal_alignment = 1
 vertical_alignment = 1
