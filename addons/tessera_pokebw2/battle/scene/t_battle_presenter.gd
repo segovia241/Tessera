@@ -35,6 +35,15 @@ const TEAM_JOINER: String = " & "
 @export var heal_sound: AudioStream
 @export var clock: Timer
 @export var message_time: float = 1.1
+## Speed (and pitch) of a fainting Pokémon's cry: pokebw2's faint effect (`effects/010.s`,
+## `PlayCry EFFVM_ATTACKER, -5120`: a wave speed of 32768 - 5120 out of 32768, about 2.9 semitones
+## lower and 1.19 times longer). pokeemerald's `CRY_MODE_FAINT` is about 0.79.
+@export var faint_cry_speed: float = 0.84375
+## The Pokémon falls only once its cry has ended (pokebw2's `Wait EFFVM_WAIT_CRY` before
+## `SEQ_SE_DEAD` and the drop); off, it falls while it cries.
+@export var faint_after_cry: bool = true
+## The longest the fall waits for the cry, in seconds.
+@export var faint_cry_wait_limit: float = 3.0
 @export var short_message_time: float = 0.7
 @export var hp_time: float = 0.6
 ## The trainer's presentation before this client's side Mega Evolves or Dynamaxes
@@ -1035,11 +1044,19 @@ func _play_faint(event: TBattleEvent) -> void:
 			slot.hp_box.visible = false
 		_note_effect(&"faint", event.actor)
 		var fainted: TBattleState.Mon = state.mon_at(TBattleState.position_of(event.actor))
-		if cries and fainted != null:
-			TBw2Cries.play(fainted.species, TBw2Cries.MODE_FAINT)
+		if cries and fainted != null and TBw2Cries.play(fainted.species, TBw2Cries.MODE_FAINT, faint_cry_speed) and faint_after_cry:
+			await _wait_cry(fainted.species, faint_cry_speed, faint_cry_wait_limit)
 		await effects.faint(slot)
 		slot.clear()
 	await say(_text(&"BATTLE_MSG_FAINT", {"pokemon": shown_name}))
+
+
+## Waits as long as `species`' cry lasts played at `cry_speed` (at most `limit` seconds).
+func _wait_cry(species: String, cry_speed: float, limit: float) -> void:
+	var sound: AudioStream = TBw2Cries.stream(species)
+	var seconds: float = minf(sound.get_length() / maxf(cry_speed, 0.01), limit) if sound != null else 0.0
+	if seconds > 0.0:
+		await get_tree().create_timer(seconds).timeout
 
 
 func _play_form(event: TBattleEvent) -> void:

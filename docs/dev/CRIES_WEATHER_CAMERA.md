@@ -8,7 +8,14 @@ art: the cries of B2W2's 649 species from Pokémon Essentials, copied by `tools/
 
 - Scripts: `playmoncry SPECIES, MODE` (`SPECIES_PIKACHU`, a name, or a variable holding a dex number;
   `CRY_MODE_*`, the faint mode lower and slower) and `waitmoncry`.
-- Battles: a Pokémon's cry when it comes in, lower when it faints (`TBattlePresenter.cries`).
+- Battles: a Pokémon's cry when it comes in (`TBattlePresenter.cries`). When it faints it cries as
+  pokebw2's faint effect does (`res/battle/animations/effects/010.s`): `PlayCry EFFVM_ATTACKER, -5120`
+  (`PokeVoice_AdjustSpeed`, `pm_voice.c`: the wave's speed 32768 - 5120 of 32768, so 0.84375: lower by
+  about 2.9 semitones and 1.19 times longer; `faint_cry_speed`), `Wait EFFVM_WAIT_CRY`, then the faint
+  sound (`SEQ_SE_DEAD`) and the drop (`faint_after_cry`; the wait is the cry's length at that speed,
+  at most `faint_cry_wait_limit`). Scripts' `CRY_MODE_FAINT` keeps pokeemerald's value
+  (`FAINT_PITCH` 0.8: pitch 14440 against 15360, release 200). pokebw2 also cries lower (-0xa00, 0.92)
+  when a Pokémon in the yellow comes in (`BtlvMcss_PlayCry`, speed 0x80000000): not done.
 - The field move cut-in and the species graphics editor (which shows Tessera's cry when the project
   has none) use them too.
 

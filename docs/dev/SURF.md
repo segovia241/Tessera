@@ -35,7 +35,11 @@ Pokémon part (who can surf, the question, the Pokémon ridden) is `pokebw2`.
    (`TesseraActor.show_surf_mount_at`), waits `WAIT_TICKS` (15, pokebw2's `SURF_STATE_WAIT`), then
    `try_step(facing, HOP)`. The hop sets `TActor.swimming` when it starts; the player is unlocked when
    it ends.
-4. On the water `TPlayerController` moves at `swim_speed` (`FAST`), never runs, never jumps ledges.
+4. On the water `TPlayerController` moves at `swim_speed` (`FAST`, 8 frames a cell), never jumps ledges. The
+   run button does nothing, as in pokebw2 (`FieldPlayerGrid_UpdateSurfMove`: always `ACMD_WALK_4F`, the
+   B button only matters on foot) and pokeemerald (`PlayerWalkFast`), unless `TPlayerController.swim_run_allowed`
+   says so: then held it surfs at `swim_run_speed` (`FASTER`, 4 frames a cell, measured). Pokémon projects
+   tie it to the game flag `FLAG_SURF_RUN` (off; on in the Kuronia template, the owner's request).
 5. Pushing toward land gives `LEAVE_WATER` and the controller hops off (`HOP`); `swimming` clears when
    the hop starts.
 
@@ -73,7 +77,7 @@ hosts, Rosa joins) and the guest of `test_net_map_change` (Rosa) use it.
 | Used message | "{0} used Surf!" (`Global10000_Text_UsedSurf`), the window closes, then the HM pose and cut-in | `TEXTO_USA_SURF`, then `usar_mo` (pose, `CorteMOBW2`) | `BW2_SURF_USED`, then `TBw2FieldMove.use` |
 | Save and Continue | `PlayerState.exState` saved in `SaveLocation` (`player_savedata.c`); `FieldPlayerGrid_Create` runs sequence 4 (surf form, `FldeffSurfPokemon_Start` with BOB follow, surf BGM) | `ponerse_a_surfear` on its 3D map | `TGameState.swimming`; `TSave.map_started` sets `TActor.swimming` again when the saved cell is still water |
 | Start sequence | `FieldSurfTCB_Callback`: Pokémon on the water, wait 15, `ACMD_JUMP_1`, form change | `SurfTask` (Emerald: field move pose, blob, jump) | mount at the cell, 15 ticks, `HOP` |
-| Speed | `FieldPlayerGrid_UpdateSurfMove` `ACMD_WALK_4F` | `PLAYER_SPEED_FAST` | `swim_speed = FAST` |
+| Speed | `FieldPlayerGrid_UpdateSurfMove` `ACMD_WALK_4F`, B ignored | `PLAYER_SPEED_FAST` | `swim_speed = FAST`; `swim_run_speed = FASTER` with the run button only when `FLAG_SURF_RUN` is on |
 | Bobbing | `FldeffSurfPokemon_UpdateGrid`: 1..4 by 0.25 a frame, player and Pokémon together | `UpdateBobbingEffect` | `SURF_BOB_MIN`..`MAX` in quarters, 0..3 px |
 | Landing | `CheckSurfExitEvent`: no collision, not water, `IsSurfExitPathClear` | `CanStopSurfing`: land at 3, nobody there | `LEAVE_WATER`: land at the swimmer's elevation or 3, nobody at the land's level |
 | Followers | hidden while surfing | `rpg_followers` hides on `FLAG_SURFING` | `TFollowers` hides on `is_surfing()` |

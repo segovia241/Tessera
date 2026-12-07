@@ -1,5 +1,7 @@
 extends TTest
 
+const FALLBACK_MAP: String = "res://tests/fixtures/pokebw2_maps/maps/littleroot_town.tscn"
+
 
 func run() -> void:
 	time_limit = 240.0
@@ -7,6 +9,11 @@ func run() -> void:
 	TSave.new_game()
 	check(TGameScreens.has(TBw2IntroScreen.SCREEN_ID), "intro: the screen is registered")
 	var intro: TBw2IntroScreen = TGameScreens.open(get_root().get_tree(), TBw2IntroScreen.SCREEN_ID) as TBw2IntroScreen
+	intro.start_map = "res://no/such_map.tscn"
+	intro.fallback_map = FALLBACK_MAP
+	check_eq(intro.start_map_path(), intro.fallback_map, "intro: a start map the game lacks gives way to the fallback map")
+	intro.fallback_map = ""
+	check_eq(intro.start_map_path(), "", "intro: with neither map New Game stays where it is")
 	intro.start_map = ""
 	await process_frame
 	check(TTouchControls.hidden_by.has(TBw2IntroScreen.HIDES_PAD), "intro: the on-screen pad hides during the intro")

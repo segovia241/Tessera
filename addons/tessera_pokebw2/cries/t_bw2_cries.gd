@@ -70,15 +70,17 @@ static func stream(species: String) -> AudioStream:
 	return _streams[found]
 
 
-## Plays a species' cry (stopping the one before). True when it has one.
-static func play(species: String, mode: int = MODE_NORMAL) -> bool:
+## Plays a species' cry (stopping the one before). True when it has one. `speed` above 0 sets its
+## speed and pitch together (a DS wave played faster or slower, pokebw2's `PokeVoice_AdjustSpeed`)
+## instead of the mode's.
+static func play(species: String, mode: int = MODE_NORMAL, speed: float = 0.0) -> bool:
 	var sound: AudioStream = stream(species)
 	var player: AudioStreamPlayer = _player()
 	if sound == null or player == null:
 		return false
 	player.stop()
 	player.stream = sound
-	player.pitch_scale = pitch_of(mode)
+	player.pitch_scale = speed if speed > 0.0 else pitch_of(mode)
 	player.play()
 	return true
 

@@ -19,6 +19,7 @@ other. Some come defined, with a label, a section in the debug menu and a defaul
 | `FLAG_SYS_B_DASH` | Player | on | The Running Shoes: without it the player cannot run (pokeemerald's name) |
 | `FLAG_BADGE01_GET` .. `FLAG_BADGE08_GET` | Badges (Pokémon projects) | off | The eight Unova badges: Basic, Toxic, Insect, Bolt, Quake, Jet, Legend, Wave (pokeemerald's names) |
 | `FLAG_CAN_SURF` | Field (Pokémon projects) | on | Surf can be used on the map. Black 2 and White 2 ask for no badge, so it starts on |
+| `FLAG_SURF_RUN` | Field (Pokémon projects) | off | Holding the run button while surfing goes twice as fast. Black 2 and White 2 surf at one speed, so it starts off (on in Kuronia projects) |
 | `FLAG_NO_ENCOUNTERS` | Field (Pokémon projects) | off | On: walking in grass or surfing never meets wild Pokémon (`WILD_ENCOUNTERS.md`) |
 | `VAR_REPEL_STEP_COUNT` | Field (Pokémon projects) | 0 | A number: the steps Repel still lasts; above 0, weaker wild Pokémon stay away |
 

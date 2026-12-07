@@ -35,6 +35,9 @@ const FADE_STEPS: int = 16
 @export var pokemon_species: String = "Cinccino"
 ## The map New Game ends on (the player where that map places it).
 @export_file("*.tscn") var start_map: String = "res://maps/inside_of_truck.tscn"
+## The map New Game ends on when `start_map` is not in the game (a game whose first map is made
+## later); empty for none.
+@export_file("*.tscn") var fallback_map: String = ""
 ## The introduction's music (B2W2's `SEQ_BGM_STARTING2` in the template), faded out at the end.
 @export_file("*.ogg") var music_path: String = "res://assets/audio/music/starting2.ogg"
 ## Rosa's sheets for a girl: each of the player's sheets with `boy_sheet` in its file name gets
@@ -119,8 +122,17 @@ func run() -> void:
 ## Leaves the intro for the first map.
 func start_game(tree: SceneTree) -> void:
 	TGameScreens.close_all()
-	if not start_map.is_empty() and ResourceLoader.exists(start_map):
-		tree.change_scene_to_file(start_map)
+	var first_map: String = start_map_path()
+	if not first_map.is_empty():
+		tree.change_scene_to_file(first_map)
+
+
+## The map New Game goes to: `start_map`, else `fallback_map`, else "" when neither is in the game.
+func start_map_path() -> String:
+	for path: String in [start_map, fallback_map]:
+		if not path.is_empty() and ResourceLoader.exists(path):
+			return path
+	return ""
 
 
 func _talk(key: StringName) -> void:
