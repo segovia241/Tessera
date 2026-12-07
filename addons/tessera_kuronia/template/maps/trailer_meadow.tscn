@@ -20,6 +20,7 @@
 [ext_resource type="Texture2D" path="res://assets/bw2/characters/school_kid_m.png" id="18_58113"]
 [ext_resource type="Texture2D" path="res://assets/bw2/characters/backpacker_m.png" id="19_7db60"]
 [ext_resource type="Texture2D" path="res://assets/tiles/atlases/trailer_meadow_border.png" id="map_border"]
+[ext_resource type="Texture2D" path="res://assets/characters/raid_den.png" id="40_raid_den"]
 
 [sub_resource type="Resource" id="Resource_03db3"]
 script = ExtResource("2_ydx4l")
@@ -146,6 +147,20 @@ route = "R"
 [node name="Event" type="Node" parent="Day_backpacker"]
 script = ExtResource("17_63c25")
 message = "KURONIA_NPC_MEADOW_BACKPACKER"
+
+[node name="RaidDen" type="Node2D" parent="."]
+position = Vector2(280, 368)
+script = ExtResource("8_doaov")
+sheet = ExtResource("40_raid_den")
+facing = 1
+movement = 0
+turns_to_talker = false
+shadow = false
+idle_animation = true
+
+[node name="Event" type="Node" parent="RaidDen"]
+script = ExtResource("17_63c25")
+script_label = "res://maps/trailer_meadow.pks:TrailerMeadow_RaidDen"
 
 [node name="Network" type="Node" parent="." unique_id=1461817344]
 process_physics_priority = -1

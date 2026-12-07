@@ -31,6 +31,34 @@ alone by deleting it.
 - [TERRACES.md](TERRACES.md): how the terraced snowy summit was built.
 - The neighbours' texts of the trailer maps are keys of `i18n/kuronia.csv` (`KURONIA_NPC_<MAP>_<NAME>`);
   the chimney smoke is `art/tiles/chimney_smoke.png` (4 frames, one tile animation per cell).
+- Trailer battles in the maps (TRAILER.md, blocks B5 to B7), each played again every time:
+  five visiting trainers in Pueblo Farol (`maps/trailer_town.pks`, trainers
+  `data/trainers/kuronia_*.json` with their `mechanic`, texts `KURONIA_TRAINER_*`), each using its
+  mechanic on its first turn; two wild Primals, Groudon at the crags' east cave mouth
+  (`maps/trailer_crags.pks`) and Kyogre at the end of the coast's pier (`maps/trailer_coast.pks`),
+  both `setwildbattle` with a wild Pokémon file (`data/wild/kuronia_primal_*.json`: the Orb held, its
+  moves and EVs; texts `KURONIA_EVENT_*`), invisible events (no overworld sprite of either exists; Kyogre stands on the pier's last cell, as a cell of the sea
+  is at another elevation than the pier and could not be talked to from it);
+  and a raid den in Prado Susurro (`maps/trailer_meadow.pks`, `raidbattle(kuronia_raid_kyurem)`,
+  `assets/characters/raid_den.png` drawn with PixelMath: a ring of the sheets' grey rocks with a red
+  beam, the beam brighter on the idle frame). Before each trainer battle its beaten flag is cleared;
+  every one sets `battlecanlose` and heals the party after it (`HealPlayerParty`, which also makes
+  that place the respawn point). A Primal or the raid beaten or caught hides until the map is
+  entered again. The trainers' front sprites and eye music are B2W2's
+  (`tools/pokebw2/import_trainers.py`). They stand still and only battle when talked to (no
+  sight). The kit's map scripts (`TesseraTestKit/trailer/maps/*.py`) do not place any of them: a map
+  rebuilt with the kit loses them. Every Pokémon has the best IVs and 252 EVs in two stats.
+
+  | Who | Map, cell (talk from) | Pokémon | What it does |
+  |---|---|---|---|
+  | Veteran Bruno (`veteran_m`) | town (13, 12), south-west corner of the plaza | Lucario 55 @ Lucarionite: Close Combat, Meteor Mash, Extreme Speed, Swords Dance | Mega Evolves |
+  | School Kid Lani (`school_kid_f`) | town (22, 13), south-east corner of the plaza | Pikachu 55 @ Pikanium Z: Volt Tackle, Iron Tail, Knock Off, Quick Attack | Catastropika (Volt Tackle's Z-Move) |
+  | Artist Vera (`artist`) | town (10, 17), the green south of the street | Zoroark 55, Tera Dark: Night Daze, Flamethrower, Sludge Bomb, Nasty Plot | Terastallizes |
+  | Pokéfan Galo (`pokefan_m`) | town (25, 18) | Zekrom 55: Bolt Strike, Outrage, Crunch, Dragon Dance | Dynamaxes |
+  | Backpacker Kira (`backpacker_f`) | town (13, 18) | Charizard 55, Gigantamax factor: Flamethrower, Fire Blast, Air Slash, Focus Blast | Gigantamaxes (G-Max Wildfire from its Fire moves) |
+  | Primal Groudon | crags (24, 4), the east cave mouth (24, 5) | Groudon 65 @ Red Orb: Precipice Blades, Heat Crash, Stone Edge, Swords Dance | wild; Primal Reversion as it comes out |
+  | Primal Kyogre | coast (21, 22), the pier's end, beside the fisherman (21, 21) | Kyogre 65 @ Blue Orb: Origin Pulse, Water Spout, Ice Beam, Thunder | wild; Primal Reversion as it comes out |
+  | Raid den | meadow (17, 22), west of the path from the town (17, 23) | Kyurem 50: Freeze-Dry, Dragon Pulse, Earth Power, Focus Blast | Dynamax raid (long HP box, barrier) |
 
 ## Screens
 

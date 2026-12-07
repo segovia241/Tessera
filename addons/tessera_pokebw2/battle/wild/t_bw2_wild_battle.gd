@@ -12,6 +12,8 @@ extends RefCounted
 ## `night` (else the clock and the season), `seed` (the battle seed), `speed` (the presenter's speed),
 ## `raid` (the wild Pokémon is Dynamaxed for the whole battle, with the long raid HP box),
 ## `battle_weather` / `battle_terrain` (Showdown ids; else the weather drawn over the map, `field_of`).
+## `foe_mechanic` (a trainer's: "mega", "zmove", "dynamax" or "terastallize"): the foe uses it the
+## first time it can (`TBw2WildAI.mechanic`).
 ##
 ## What `run` does, as Black 2 / White 2's wild battle (`BtlSetup_SetWildNormal`, the battle's
 ## server and client, `EventBattleLose`):
@@ -358,9 +360,9 @@ func run() -> void:
 	session = TBattleSession.new(built.setup, engine)
 	if built.setup.has_partners("p2"):
 		for seat: String in built.setup.partner_seats("p2"):
-			session.set_ai(seat, TBw2WildAI.new(built.setup.battle_seed + seat))
+			session.set_ai(seat, TBw2WildAI.new(built.setup.battle_seed + seat, str(context.get("foe_mechanic", ""))))
 	else:
-		session.set_ai("p2", TBw2WildAI.new(built.setup.battle_seed + "wild"))
+		session.set_ai("p2", TBw2WildAI.new(built.setup.battle_seed + "wild", str(context.get("foe_mechanic", ""))))
 	if session.start() != OK:
 		push_warning("TBw2WildBattle: the battle session did not start")
 		await _leave(RAN)

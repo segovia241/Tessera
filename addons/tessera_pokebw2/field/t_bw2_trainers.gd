@@ -15,8 +15,11 @@ extends RefCounted
 ## sending its last Pokémon, when that one falls under half its HP, on losing; the intro and defeat
 ## texts are those of BEFORE_BATTLE and ON_DEFEAT, older files' `intro` and `defeat` otherwise); each Pokémon of `party` is "Species level" or, as B2W2's trainer
 ## Pokémon (`res/trainers/data`), `{"species", "level", "item", "ability", "gender", "difficulty",
-## "moves"}` (`pokemon_from`). `double`, as the character's `double_battle`, battles two Pokémon at
-## once.
+## "moves", "gigantamax", "tera_type", "evs"}` (`pokemon_from`). `double`, as the character's `double_battle`,
+## battles two Pokémon at once. `mechanic` (not in B2W2): "mega", "zmove", "dynamax" or
+## "terastallize", used by its Pokémon the first time they can (`TBw2WildAI`); "dynamax" and
+## "terastallize" also allow that mechanic in its battle without the game flags
+## (`FLAG_BATTLE_DYNAMAX`, `FLAG_BATTLE_TERA`). Primal Reversion needs nothing: the Orb held does it.
 ##
 ## Not beaten yet: its intro text (INTRO, else its own), then the battle (`TBw2WildBattle` in trainer
 ## mode: its team one after another, no running nor Balls, more experience, prize money); won, the
@@ -342,7 +345,8 @@ static func from_file(id: String) -> Dictionary:
 		"intro": str(TranslationServer.translate(intro_key)) if not intro_key.is_empty() else str(entry.get("intro", "")),
 		"defeat": str(TranslationServer.translate(defeat_key)) if not defeat_key.is_empty() else str(entry.get("defeat", "")),
 		"messages": messages, "money": int(entry.get("money", TBw2WildBattle.DEFAULT_MONEY_BASE)),
-		"class": str(entry.get("class", "")), "double": bool(entry.get("double", false))}
+		"class": str(entry.get("class", "")), "double": bool(entry.get("double", false)),
+		"mechanic": str(entry.get("mechanic", ""))}
 
 
 ## The trainer `id` of the project as written: `DIR/<id>.json`, else its entry of `FILE`; empty when
@@ -382,7 +386,9 @@ static func party_of(entries: Array, p_seed: String) -> Array[TPokemon]:
 ## `ability` (an ability id; empty: one of the species' own); `gender` ("M", "F"; empty: by its
 ## ratio); `difficulty` 0 to 255, every IV being difficulty × 31 / 255 (`TrainerData` in B2W2; when
 ## missing the IVs are left as drawn); `moves` (up to four; none: the last four it learns by its
-## level). Null for an unknown species.
+## level); `gigantamax` (true: its Gigantamax form when it Dynamaxes, if the species has one);
+## `tera_type` (the type it Terastallizes into; empty: its first type); `evs` (stat to effort
+## values, "hp", "atk", "def", "spa", "spd", "spe", 0 to 252). Null for an unknown species.
 static func pokemon_from(entry: Dictionary, p_seed: String) -> TPokemon:
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 	rng.seed = hash(p_seed)
@@ -406,6 +412,15 @@ static func pokemon_from(entry: Dictionary, p_seed: String) -> TPokemon:
 			moves.append(str(move))
 	if not moves.is_empty():
 		pokemon.moves = moves
+	pokemon.gigantamax = bool(entry.get("gigantamax", false))
+	var evs: Variant = entry.get("evs", {})
+	if evs is Dictionary:
+		for stat_name: String in TPokemon.STATS:
+			if (evs as Dictionary).has(stat_name):
+				pokemon.evs[stat_name] = clampi(int((evs as Dictionary)[stat_name]), 0, 252)
+	var tera: String = str(entry.get("tera_type", ""))
+	if not tera.is_empty():
+		pokemon.tera_type = tera
 	pokemon.restore_pp()
 	pokemon.hp = pokemon.max_hp()
 	return pokemon
@@ -610,6 +625,13 @@ static func _start(ctx: TScriptContext, trainer: Dictionary, defeat: String, par
 		context["partner_money_base"] = int(partner.get("money", TBw2WildBattle.DEFAULT_MONEY_BASE))
 	var trainer_class: String = str(trainer.get("class", ""))
 	context["trainer_class"] = trainer_class
+	var mechanic: String = str(trainer.get("mechanic", ""))
+	if TBw2WildAI.MECHANICS.has(mechanic):
+		context["foe_mechanic"] = mechanic
+		if mechanic == TBw2WildAI.DYNAMAX:
+			context["dynamax"] = true
+		elif mechanic == TBw2WildAI.TERASTALLIZE:
+			context["terastal"] = true
 	if TBw2TrainerClasses.battle_music(trainer_class) != null:
 		context["music"] = TBw2TrainerClasses.battle_music(trainer_class)
 	if TBw2TrainerClasses.victory_music(trainer_class) != null:

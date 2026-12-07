@@ -176,6 +176,17 @@ route = "R"
 script = ExtResource("17_67b8b")
 message = "KURONIA_NPC_COAST_WALKER"
 
+[node name="Event_Kyogre" type="Node2D" parent="."]
+position = Vector2(344, 368)
+script = ExtResource("8_doaov")
+turns_to_talker = false
+shadow = false
+movement = 0
+
+[node name="Event" type="Node" parent="Event_Kyogre"]
+script = ExtResource("17_67b8b")
+script_label = "res://maps/trailer_coast.pks:TrailerCoast_Kyogre"
+
 [node name="Network" type="Node" parent="." unique_id=1461817344]
 process_physics_priority = -1
 script = ExtResource("11_xuadn")

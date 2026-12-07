@@ -124,6 +124,17 @@ route = "D"
 script = ExtResource("17_58b76")
 message = "KURONIA_NPC_CRAGS_HIKER"
 
+[node name="Event_Groudon" type="Node2D" parent="."]
+position = Vector2(392, 80)
+script = ExtResource("8_doaov")
+turns_to_talker = false
+shadow = false
+movement = 0
+
+[node name="Event" type="Node" parent="Event_Groudon"]
+script = ExtResource("17_58b76")
+script_label = "res://maps/trailer_crags.pks:TrailerCrags_Groudon"
+
 [node name="Network" type="Node" parent="." unique_id=1461817344]
 process_physics_priority = -1
 script = ExtResource("11_xuadn")

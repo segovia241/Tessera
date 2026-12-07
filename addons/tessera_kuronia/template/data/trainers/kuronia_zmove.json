@@ -1,0 +1,30 @@
+{
+ "name": "KURONIA_TRAINER_ZMOVE_NAME",
+ "class": "school_kid_f",
+ "double": false,
+ "money": 10,
+ "messages": {
+  "BEFORE_BATTLE": "KURONIA_TRAINER_ZMOVE_INTRO",
+  "ON_DEFEAT": "KURONIA_TRAINER_ZMOVE_DEFEAT"
+ },
+ "party": [
+  {
+   "species": "Pikachu",
+   "level": 55,
+   "item": "pikaniumz",
+   "moves": [
+    "volttackle",
+    "irontail",
+    "knockoff",
+    "quickattack"
+   ],
+   "evs": {
+    "hp": 4,
+    "atk": 252,
+    "spe": 252
+   },
+   "difficulty": 255
+  }
+ ],
+ "mechanic": "zmove"
+}
