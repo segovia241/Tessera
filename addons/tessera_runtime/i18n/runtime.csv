@@ -254,6 +254,7 @@ NAME_INPUT_PROMPT,What is your name?,¿Cómo te llamas?
 NAME_INPUT_EMPTY,Please enter a name.,Escribe un nombre.
 NAME_INPUT_DELETE,Delete,Borrar
 NAME_INPUT_CONFIRM,OK,OK
+NAME_INPUT_CANCEL,Back,Volver
 NAME_INPUT_SHIFT,Shift,Mayús
 NAME_INPUT_SPACE,Space,Espacio
 NAME_INPUT_PROMPT_NICKNAME,{name}'s nickname?,¿Qué mote le pones a {name}?

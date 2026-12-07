@@ -44,6 +44,12 @@ SOUNDS = {
     "fld_81": "the climb up a waterfall starts (FieldPlayerGrid_JumpUpStart)",
     "fld_82": "a swimmer starts down a waterfall (FieldPlayerGrid_UpdateJumpDown)",
     "fld_83": "the climb up a waterfall lands on the water above (FieldPlayerGrid_JumpUpLand)",
+    "mscl_07": "the C-Gear's own buttons: power, help, customize (c_gear_sw.c, CGearSw_CheckTouch, CGearSw_CreateTouchEvent)",
+    "decide3": "a C-Gear marker is touched and its connection starts (c_gear_sw.c, CGearSw_CreateTouchEvent)",
+    "sys_100": "a C-Gear marker that cannot be used now (c_gear_sw.c, CGearSw_CreateTouchEvent, CGearSw_StateRefused)",
+    "sys_69": "a button of the C-Gear's connection menu (ircbattlemenu.c, IrcMenu_MainTouch)",
+    "sys_70": "the connection menu's back button (ircbattlemenu.c, IrcMenu_MainTouch, IRC_MENU_MAIN_BACK)",
+    "fld_124": "two games are linked and the friend is registered (ircbattlematch.c, IrcBattleMatch_StateShowFriendResult)",
 }
 ## Sounds taken from the game running in DeSmuME instead of rendered: NoomEngine's renderer has no
 ## PSG noise channel, which SEQ_SE_TB_START plays on. It was recorded in Route 20's trainer battle

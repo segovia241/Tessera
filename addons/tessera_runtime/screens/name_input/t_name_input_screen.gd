@@ -50,6 +50,11 @@ const BOUNCE_TIME: float = 0.07
 ## is no picture.
 @export var picture_button: BaseButton
 
+@export_group("Cancel")
+## Touched, leaves without a text (null), whatever is written: the way back on a touch screen. Shown
+## only when `args.allow_cancel` is on; B does the same once the text is empty.
+@export var cancel_button: BaseButton
+
 @export_group("Keyboard")
 ## The pages of characters, in tab order. `args.pages` picks some of them or gives others.
 @export var pages: Array[TNameInputPage] = []
@@ -196,6 +201,9 @@ func _opened() -> void:
 		_show_picture(args.get("picture"))
 	if picture_button != null:
 		picture_button.pressed.connect(fill_from_picture)
+	if cancel_button != null:
+		cancel_button.visible = allow_cancel
+		cancel_button.pressed.connect(cancel)
 	_apply_page(_start_page())
 	_refresh_prompt()
 	_refresh_text()
@@ -550,6 +558,13 @@ func _on_key_pressed(key: TNameInputKey) -> void:
 		TNameInputKey.Kind.PAGE:
 			_clear_message()
 			switch_page(key.page_index)
+
+
+## Leaves without a text when `allow_cancel` is on (`cancel_button`).
+func cancel() -> void:
+	if allow_cancel and not is_closing:
+		_play(sound_delete)
+		close(null)
 
 
 func _action(action_name: StringName) -> bool:

@@ -109,14 +109,18 @@ looks.
 A screen of your own can start on a **hub**, a page of big buttons, as Kuronia's C-Gear does
 (`addons/tessera_kuronia/screens/link/kuronia_cgear_screen.tscn`): **Local network** opens a page
 with Open a room and the rooms nearby, **Internet** a page with the internet room and Code (greyed
-out without the WebRTC plugin), **Address** asks for the address, the power button closes. B, or
-the return button, goes from a page back to the hub. Set the root's `hub_page`, `lan_page`,
-`internet_page`, `menu_frame` and the buttons in the inspector (group Hub); each button's `hint`
-is the text shown while it is selected.
+out, with a sentence for the player, in a game without the WebRTC plugin), **Address** asks for the
+address. B, or the return button, goes from a page back to the hub; in a room the only way back is
+Leave. Set the root's `hub_page`, `lan_page`, `internet_page`, `menu_frame` and the buttons in the
+inspector (group Hub); each button's `hint` is the text shown while it is selected.
 
-Such a screen can also change its look: list **skins** (each a `TBw2LinkSkin` resource: its name, a
-preview and the picture of each node, by the node's path) in the group Skins, and give it an edit
-button and a picker. The player's choice is kept in the save.
+The screen can be a **panel** that slides in over the map (group Panel: the `panel` node, where it
+slides from and how long it takes), and it plays a sound for each action (group Sounds). While it is
+open the map stands still: no one walks, no wild Pokémon appears, no battle starts.
+
+A template whose games need internet rooms says `webrtc: true` (Kuronia's does): its new projects get
+the WebRTC plugin (`addons/webrtc_native`) when Tessera has it (`tools/build/fetch_webrtc_native.sh`).
+A project made before can get it by copying that folder in and opening the project once.
 
 To open the screen from the map in one press, make a scene whose root is a `CanvasLayer` with the
 script `TBw2LinkShortcut` and a button in it, and name it in Project Settings

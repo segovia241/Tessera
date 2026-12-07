@@ -21,6 +21,10 @@ const ACTIONS: Array[StringName] = [&"interact", &"cancel", &"menu", &"pause", &
 ## it closes: a phone has either the screen's own touch or the pad, never both. A screen that is
 ## part of walking on a map (its messages) keeps it. A keyboard or a real controller always works.
 @export var keeps_touch_pad: bool = false
+## Freezes the field while it is open (`TGameScreens.field_paused`): the map's people and wild
+## Pokémon stand still and nothing starts a battle or an event, as when the game is paused. The
+## players stay locked as under any screen; the network keeps running.
+@export var pauses_field: bool = false
 ## A screen the menus opened over it return to (a battle, the title menu): their "close all"
 ## buttons (`TGameScreens.close_menus`) stop here instead of closing it too.
 @export var menu_base: bool = false

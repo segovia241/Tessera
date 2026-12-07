@@ -87,31 +87,47 @@ this screen is Tessera's own.
 
 A scene can put a **hub** in front of the offline page (`hub_page`, Kuronia's C-Gear does): the
 screen opens on the hub, whose buttons are `lan_button` (opens `lan_page`: open a room and the rooms
-heard), `internet_button` (opens `internet_page`: internet room and code; disabled through
-`TBw2LinkRow.set_enabled` without the WebRTC plugin, and then skipped by the cursor), `join_button`
-(asks for the address at once) and `hub_close_button` (closes the screen). In a section, B and
-`back_button` go back to the hub with that section's button selected; on the hub B closes.
+heard), `internet_button` (opens `internet_page`: internet room and code), `join_button` (asks for
+the address at once) and, optional, `hub_close_button` (closes the screen). Without the WebRTC
+plugin the internet rows are unavailable (`TBw2LinkRow.set_enabled(false)`: `unavailable`, its
+`disabled_frame` shown, still reached by the cursor; pressing it only plays `refuse_sound`) and
+`codes_unavailable` shows a sentence for the player. In a section, B and `back_button` go back to the
+hub with that section's button selected; on the hub B closes. While online or connecting
+`back_button` hides when there is a `leave_button`: the room has one way back.
 `menu_frame` shows with every page but the hub (the sections' header and return button). Each
 `TBw2LinkRow` can carry a `hint` key, shown in `hint_label` while it is selected, and a
 `disabled_frame`. `online_icons` / `offline_icons` follow the connection. Without `hub_page` the
 screen is the module's, unchanged. A list (`rooms`, `players`) inside a `ScrollContainer` scrolls
 to the selected row.
 
-**Skins** (group Skins): `skins` lists `TBw2LinkSkin` resources (a name key, a preview, and the
-picture of each node by its path from the screen). `skin_button` opens `skin_picker`, one
-`skin_entry_scene` (`TBw2LinkSkinEntry`) per skin in `skin_list`; the skin under the cursor is put
-on the nodes at once, A keeps it (the save's variable `skin_var`, `LINK_SKIN`), B puts the old one
-back. The kept skin is put on each time the screen opens. B2W2 customize the C-Gear from its edit
-button, cycling each ring's colour and the markers' shape (`CGearSw_TouchEdit`).
+**Panel** (group Panel): `panel` slides in from `slide_offset` to its place in the scene in
+`slide_time` (0.25 s, cubic ease-out) when the screen opens, and back out (ease-in) before it closes
+(`leave()`; B on the hub, the field button, L). The screen sets `pauses_field` (`TGameScreen`): while
+it is open `TGameScreens.field_paused()` is true, `TesseraMap.tick` sets `TWorld.others_paused`
+(actors other than the players run no controller and no component), and `TBw2WildOverworld` neither
+ticks nor starts a battle. `TBw2Encounters.is_blocked` already stops encounters while a screen is
+open. Kuronia's C-Gear is such a panel (addons/tessera_kuronia/README.md).
+
+**Sounds** (group Sounds, each optional): `open_sound` / `close_sound` (the slide), `move_sound`,
+`section_sound` (a hub button), `button_sound` (any other row, a room), `back_sound` (return, B,
+Leave), `refuse_sound` (an unavailable row, a failed host or join, a connection lost, a wrong
+code), `linked_sound` (the room open, a player joining), `player_left_sound`. Kuronia gives
+pokebw2's C-Gear and IR menu sounds (the table in its README). The address and code keyboards are
+the name input screen, with its own sounds and a touch **Back** button (`cancel_button`, shown when
+cancelling is allowed).
 
 **The field shortcut**: `TBw2LinkShortcut` (a `CanvasLayer` on the root, added by the module's boot
 when the project setting `tessera/link/shortcut_scene` names its scene; none by default) opens
 `link` in one press: the action `link_screen` (L by default, in the controls menu) or its `button`,
 only when `can_open()` (no screen open, the current map has a network, its players stand free,
-`required_flag` set in the save when one is asked). The button shows only then. Kuronia sets it.
-Test: `tests/ui/test_link_screen.gd` (the module's scene, the
-hub, a room on the local network found and joined from the list, a room opened and joined by a
-second game in the same process).
+`required_flag` set in the save when one is asked). A press while walking waits for the end of the
+step (checked in `_physics_process` before the map's tick); a bump into a wall counts as standing.
+The button shows while the shortcut is available and while its screen is on top, where it (or L)
+closes the screen with `leave()`. Kuronia sets it.
+Test: `tests/ui/test_link_screen.gd` (the module's scene, the hub, the panel's slide, a room on
+the local network found and joined from the list, a room opened and joined by a second game in the
+same process, one way back in the room, every sound by pad and by touch, the keyboard's Back
+button, the frozen field, the shortcut opening and closing).
 
 ## Differences from NoomEngine and Black 2 / White 2
 

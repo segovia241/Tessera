@@ -17,6 +17,7 @@ func run() -> void:
 	_test_size(registry, projects_dir)
 	_test_links(registry, projects_dir)
 	_test_partial_failure(registry, projects_dir)
+	_test_webrtc(registry, projects_dir)
 	TProjectService.delete_dir(base_dir)
 	check(not DirAccess.dir_exists_absolute(base_dir), "test folder cleaned up")
 
@@ -155,6 +156,29 @@ func _test_overlay_and_modules(registry: String, projects_dir: String) -> void:
 	var from_addons: TModuleRegistry = TModuleRegistry.new("res://does/not/exist", "res://tests/fixtures/addon_modules")
 	check(from_addons.modules.size() == 1 and from_addons.modules[0].id == &"sample_addon", "an addon's own app module (app/module.gd) is found, an addon without one skipped")
 	check(not from_addons.find_template(&"sample_addon_template").is_empty(), "with its project template")
+
+
+## A template with `webrtc: true` gets the WebRTC plugin as an overlay and the project lists it as a
+## GDExtension; without the plugin in the app, the project is made without it.
+func _test_webrtc(registry: String, projects_dir: String) -> void:
+	var registry_modules: TModuleRegistry = TModuleRegistry.new()
+	var kuronia: Dictionary = registry_modules.find_template(&"kuronia")
+	if not kuronia.is_empty():
+		var pairs: Array = (kuronia.get("overlays", []) as Array).filter(func(pair: Array) -> bool: return pair[0] == TProjectService.WEBRTC_SOURCE)
+		check_eq(pairs.size(), 1, "Kuronia's template asks for the WebRTC plugin")
+	var plugin: String = base_dir.path_join("plugin/webrtc_native")
+	DirAccess.make_dir_recursive_absolute(plugin)
+	_write(plugin.path_join(TProjectService.WEBRTC_EXTENSION), "[configuration]\n")
+	var service: TProjectService = TProjectService.new(registry)
+	var info: Dictionary = service.create_project("Online", projects_dir, [[plugin, TProjectService.WEBRTC_DEST]])
+	var dest: String = projects_dir.path_join("Online")
+	check(not info.is_empty() and FileAccess.file_exists(dest.path_join(TProjectService.WEBRTC_DEST).path_join(TProjectService.WEBRTC_EXTENSION)),
+		"the plugin is copied into the game")
+	check_eq(FileAccess.get_file_as_string(dest.path_join(".godot/extension_list.cfg")).strip_edges(),
+		"res://addons/webrtc_native/webrtc_native.gdextension", "and listed as an extension, as the editor's import does")
+	info = service.create_project("Offline", projects_dir, [["res://does/not/exist", TProjectService.WEBRTC_DEST]])
+	check(not info.is_empty() and not FileAccess.file_exists(projects_dir.path_join("Offline/.godot/extension_list.cfg")),
+		"without the plugin the project is made without it")
 
 
 func _test_bundles(registry: String, projects_dir: String) -> void:

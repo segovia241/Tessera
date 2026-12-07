@@ -6,37 +6,31 @@ The C-Gear (src/ov079/c_gear_sw.c, archive res/graphics/c_gear, ARCID_C_GEAR), a
 with every panel and the skin in colour scheme 0 (blue), the save's defaults (c_gear_savedata.c):
 
 - CGearSw_LoadBG: characters 08 and palette 04 (the girl's 05) for four backgrounds; screen 12 on BG 7
-  (the dark ground and the rings' glow), screen 11 on BG 6 (`rings.png`: the five rings, one per
-  panel, and the bar in the middle; screen 10 is the same without the bar, while the beacons are off)
-  and screen 09 on BG 4 (the corners outside the big circle). The ground and the corners are only
-  256x192: Kuronia's 640x360 ones (`wide_backdrop.png`, `wide_frame.png`) were drawn with PixelMath
-  in their colours, line widths and ring spacing (`Kuronia Resources/cgear/wide_backdrop.pxm.json`). Palette
-  bank 0 takes the skin colours (07.pal), banks 1 and 2 the panels' (06.pal, CGearSw_LoadPanelColors).
+  (the dark ground and the rings' glow), screen 10 on BG 6 (`rings.png`: the five rings, one per
+  panel, as while the beacons are off; screen 11 adds the bar of beacon dots in the middle) and
+  screen 09 on BG 4 (the corners outside the big circle). Kuronia draws only the rings, over a
+  see-through ground. Palette bank 0 takes the skin colours (07.pal), banks 1 and 2 the panels'
+  (06.pal, CGearSw_LoadPanelColors).
 - CGearSw_LoadObjRes / sActorData: objects of characters 16, cells 17 and animations 18 in palette 14,
   with the panels' colours: the GEAR title (`title_gear.png`), the clock's plate for AM and PM
   (`clock_am.png`, `clock_pm.png`, the colon blinks: `*_blink.png`) and its digits (`clock_digits.png`,
-  ten 8x8 cells side by side), the battery plate (`battery.png`), the power, help and customize buttons
-  (`power.png`, `help.png`, `edit.png` and their `_pressed`), RADAR (`radar.png`, `radar_lit.png`), the
-  row of beacon dots in the middle (`dots.png`), the markers' lamps (`lamp_<kind>.png`) and the rings
-  that grow out of them while they are moved (`lamp_<kind>_ring.png`, `lamp_<kind>_ring_wide.png`).
+  ten 8x8 cells side by side), the markers' lamps (`lamp_<kind>.png`) and the ring that grows out of
+  them while they are moved (`lamp_<kind>_ring.png`, the selected marker here). The power, customize,
+  battery, help and RADAR buttons, the beacon dots and the wireless signal (src/gfl/wm_icon.c) have
+  no use in Kuronia's C-Gear panel and are not imported.
 - The markers (CGearSw_LoadSkinChars): characters 19 + gender * 5 + skin with cells 29; skin 0 is the
   round one (`marker_ir.png`, `marker_wireless.png`, `marker_online.png`).
-- The wireless signal (src/gfl/wm_icon.c, res/graphics/wm_icon): characters 02, palette 01, four
-  16x16 levels (`signal_0.png` to `signal_3.png`).
 
 The C-Gear's menus (src/ov036/ircbattlemenu.c, IrcMenu_LoadGraphics and IrcMenu_LoadButtonResources,
-res/graphics/gsync_menu): screen 09 on palette 02, the dark blue stripes, cut in a tile of its top
-(`menu_stripes.png`) and its bottom glow (`menu_glow.png`, a strip to repeat across), and the
-buttons, objects of characters 05, cells 07, palette 03 (each at rest and pressed, `_selected`):
-`menu_return`, the hexagon plates `menu_plate_red`, `_blue`, `_orange`, `_green`, `_grey` (180x72), the
-corner plates `menu_battle` (red), `menu_trade` (blue), `menu_corner_orange`, `menu_corner_green`, the
-`menu_feeling` (orange) and `menu_friend_code` (green) plates, the long red bar `menu_bar` and the
-circuit lines `menu_line_orange`, `menu_line_green`.
+res/graphics/gsync_menu): the buttons, objects of characters 05, cells 07, palette 03 (each at rest
+and pressed, `_selected`): `menu_return`, the hexagon plates `menu_plate_red`, `_blue`, `_orange`
+(180x72) and the long red bar `menu_bar`. Kuronia's menus are drawn over the see-through ground,
+without the menus' striped backdrop. `menu_header.png` (the title bar, 640x24) was drawn with
+PixelMath (`Kuronia Resources/cgear/`).
 
-Kuronia's C-Gear skins are not from here: they are the owner's pictures of downloaded wallpapers
-(`art/cgear/wallpapers/`, cut by `~/Documents/GitHub/TesseraTestKit/kuronia/cut_cgear_wallpapers.py`).
 The C-Gear's own colour schemes (06.pal, 07.pal) and markers' shapes (characters 19 to 28) are not
-imported.
+imported: Kuronia's C-Gear has one look. Its field button (`field_button.png`) was drawn with PixelMath
+(`Kuronia Resources/cgear/field_button.pxm.json`).
 
 Written to addons/tessera_kuronia/art/cgear/. With --reference, the C-Gear's main screen as the game
 lays it out (`cgear_reference.png`, 256x192, without the skin) is written to <folder>.
@@ -60,11 +54,8 @@ OBJ_SIZES = {(0, 0): (8, 8), (0, 1): (16, 16), (0, 2): (32, 32), (0, 3): (64, 64
 # name: cell of 17.ncer
 CGEAR_CELLS = {
     "title_gear": 1, "clock_am": 48, "clock_am_blink": 49, "clock_pm": 50, "clock_pm_blink": 51,
-    "battery": 37, "power": 22, "help": 23, "edit": 24, "power_pressed": 25, "help_pressed": 26,
-    "edit_pressed": 27, "radar": 29, "radar_lit": 28, "dots": 52,
-    "lamp_ir": 53, "lamp_ir_ring": 54, "lamp_ir_ring_wide": 55,
-    "lamp_wireless": 56, "lamp_wireless_ring": 57, "lamp_wireless_ring_wide": 58,
-    "lamp_online": 59, "lamp_online_ring": 60, "lamp_online_ring_wide": 61,
+    "lamp_ir": 53, "lamp_ir_ring": 54, "lamp_wireless": 56, "lamp_wireless_ring": 57,
+    "lamp_online": 59, "lamp_online_ring": 60,
 }
 DIGIT_CELLS = range(38, 48)
 # Each digit is one 8x8 object placed by its top left corner (CGearSw_AddActors: x 33, 39, 48, 54 and
@@ -74,17 +65,11 @@ DIGIT_SIDE = 8
 MARKER_CELLS = {"marker_ir": 1, "marker_wireless": 2, "marker_online": 3}
 # name: (cell at rest, cell pressed) of gsync_menu 07.ncer
 MENU_CELLS = {
-    "menu_return": (0, 1), "menu_trade": (2, 3), "menu_battle": (4, 5), "menu_feeling": (6, 7),
-    "menu_friend_code": (8, 9), "menu_corner_orange": (22, 23), "menu_corner_green": (24, 25),
-    "menu_plate_grey": (28, 29), "menu_bar": (35, 36), "menu_plate_red": (38, 39),
-    "menu_plate_blue": (40, 41), "menu_plate_orange": (42, 43), "menu_plate_green": (44, 45),
+    "menu_return": (0, 1), "menu_bar": (35, 36), "menu_plate_red": (38, 39),
+    "menu_plate_blue": (40, 41), "menu_plate_orange": (42, 43),
 }
-# The first row of the menu backdrop's glow; above it the stripes are all the same.
-MENU_GLOW_TOP = 136
-MENU_SINGLE = {"menu_line_orange": 37, "menu_line_green": 46}
 # The actors' places on the 256x192 screen (sActorData, CGearSw_AddActors), for the reference.
-REFERENCE_ACTORS = [("clock_am", 48, 22), ("battery", 208, 22), ("title_gear", 128, 10), ("power", 200, 180),
-    ("help", 215, 163), ("edit", 228, 144), ("radar", 35, 160), ("dots", 128, 96),
+REFERENCE_ACTORS = [("clock_am", 48, 22), ("title_gear", 128, 10),
     ("lamp_ir", 68, 60), ("lamp_wireless", 128, 164), ("lamp_online", 188, 60)]
 REFERENCE_MARKERS = [("marker_ir", 68, 60), ("marker_wireless", 128, 164), ("marker_online", 188, 60)]
 
@@ -219,7 +204,7 @@ def main() -> None:
     background, objects = cgear_palettes(folder)
     tiles = Image.open(folder / "08.png")
     layers = {name: compose(tiles, folder / screen, background) for name, screen in
-        (("backdrop", "12.nscr"), ("rings", "11.nscr"), ("frame", "09.nscr"))}
+        (("backdrop", "12.nscr"), ("rings", "10.nscr"), ("frame", "09.nscr"))}
     layers["rings"].save(OUT / "rings.png")
     cells, boundary = read_cells(folder / "17.ncer")
     characters = Image.open(folder / "16.png")
@@ -237,23 +222,7 @@ def main() -> None:
     for name, cell in MARKER_CELLS.items():
         pieces[name] = draw_cell(skin_cells[cell], skin_characters, objects, skin_boundary)
         save(pieces[name][0], name, origins, pieces[name][1])
-    icon_palette = read_palette(graphics / "wm_icon/01.pal")
-    icons = Image.open(graphics / "wm_icon/02.png")
-    icon_pixels = icons.load()
-    for level in range(4):
-        icon = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
-        for part in range(4):
-            tile = level * 4 + part
-            for y in range(8):
-                for x in range(8):
-                    value = icon_pixels[tile * 8 + x, y] % 16
-                    if value:
-                        icon.putpixel(((part % 2) * 8 + x, (part // 2) * 8 + y), icon_palette[value] + (255,))
-        icon.save(OUT / ("signal_%d.png" % level))
     menu = graphics / "gsync_menu"
-    menu_backdrop = compose(Image.open(menu / "04.png"), menu / "09.nscr", read_palette(menu / "02.pal"))
-    menu_backdrop.crop((0, 0, 8, 8)).save(OUT / "menu_stripes.png")
-    menu_backdrop.crop((0, MENU_GLOW_TOP, 8, 192)).save(OUT / "menu_glow.png")
     menu_cells, menu_boundary = read_cells(menu / "07.ncer")
     menu_characters = Image.open(menu / "05.png")
     menu_palette = read_palette(menu / "03.pal")
@@ -262,9 +231,6 @@ def main() -> None:
         save(image, name, origins, origin)
         image, origin = draw_cell(menu_cells[pressed], menu_characters, menu_palette, menu_boundary)
         save(image, name + "_selected", origins, origin)
-    for name, cell in MENU_SINGLE.items():
-        image, origin = draw_cell(menu_cells[cell], menu_characters, menu_palette, menu_boundary)
-        save(image, name, origins, origin)
     for name in sorted(origins):
         print(name, "origin", origins[name])
     if reference is not None:
