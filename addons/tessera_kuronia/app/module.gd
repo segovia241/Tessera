@@ -7,7 +7,8 @@ extends TAppModule
 ## Kuronia's texts loaded, its game flags' defaults (`FLAGS`), its field obstacles' sheets
 ## (`OBSTACLE_SHEETS`), its screen effects with a darker night (`EFFECTS_SCENE`, through
 ## `tessera/effects/scene`), and the game files of `template/` over the template's (`data/step_effects.json`:
-## the step effects cut from Kuronia's own tiles, `art/step_effects/`; the template keeps Emerald's). It lives in this folder,
+## the step effects cut from Kuronia's own tiles, `art/step_effects/`; the template keeps Emerald's; the four
+## trailer maps with their tile set, people and Pokémon, `maps/trailer_*.tscn`). It lives in this folder,
 ## so deleting `addons/tessera_kuronia/` takes it out of Tessera too. The project does not get this
 ## file: it is an app script and the game has no app.
 

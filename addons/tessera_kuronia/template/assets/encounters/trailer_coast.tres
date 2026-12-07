@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="TBw2EncounterTable" format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/encounters/t_bw2_encounter_slot.gd" id="1_slot"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/encounters/t_bw2_encounter_table.gd" id="2_table"]
+
+[sub_resource type="Resource" id="Resource_s0"]
+script = ExtResource("1_slot")
+species = "Ducklett"
+min_level = 10
+max_level = 15
+
+[sub_resource type="Resource" id="Resource_s1"]
+script = ExtResource("1_slot")
+species = "Frillish"
+min_level = 10
+max_level = 15
+
+[sub_resource type="Resource" id="Resource_s2"]
+script = ExtResource("1_slot")
+species = "Psyduck"
+min_level = 10
+max_level = 15
+
+[sub_resource type="Resource" id="Resource_s3"]
+script = ExtResource("1_slot")
+species = "Marill"
+min_level = 10
+max_level = 15
+
+[sub_resource type="Resource" id="Resource_s4"]
+script = ExtResource("1_slot")
+species = "Wingull"
+min_level = 10
+max_level = 15
+
+[resource]
+script = ExtResource("2_table")
+surf_rate = 6
+surf = Array[ExtResource("1_slot")]([SubResource("Resource_s0"), SubResource("Resource_s1"), SubResource("Resource_s2"), SubResource("Resource_s3"), SubResource("Resource_s4")])
+source = "Kuronia trailer"

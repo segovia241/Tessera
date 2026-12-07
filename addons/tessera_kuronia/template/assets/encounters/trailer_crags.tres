@@ -1,0 +1,82 @@
+[gd_resource type="Resource" script_class="TBw2EncounterTable" format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/encounters/t_bw2_encounter_slot.gd" id="1_slot"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/encounters/t_bw2_encounter_table.gd" id="2_table"]
+
+[sub_resource type="Resource" id="Resource_s0"]
+script = ExtResource("1_slot")
+species = "Sandile"
+min_level = 12
+max_level = 15
+
+[sub_resource type="Resource" id="Resource_s1"]
+script = ExtResource("1_slot")
+species = "Drilbur"
+min_level = 12
+max_level = 15
+
+[sub_resource type="Resource" id="Resource_s2"]
+script = ExtResource("1_slot")
+species = "Roggenrola"
+min_level = 12
+max_level = 15
+
+[sub_resource type="Resource" id="Resource_s3"]
+script = ExtResource("1_slot")
+species = "Dwebble"
+min_level = 12
+max_level = 15
+
+[sub_resource type="Resource" id="Resource_s4"]
+script = ExtResource("1_slot")
+species = "Rufflet"
+min_level = 12
+max_level = 15
+
+[sub_resource type="Resource" id="Resource_s5"]
+script = ExtResource("1_slot")
+species = "Trapinch"
+min_level = 12
+max_level = 15
+
+[sub_resource type="Resource" id="Resource_s6"]
+script = ExtResource("1_slot")
+species = "Sandile"
+min_level = 13
+max_level = 16
+
+[sub_resource type="Resource" id="Resource_s7"]
+script = ExtResource("1_slot")
+species = "Drilbur"
+min_level = 13
+max_level = 16
+
+[sub_resource type="Resource" id="Resource_s8"]
+script = ExtResource("1_slot")
+species = "Roggenrola"
+min_level = 13
+max_level = 16
+
+[sub_resource type="Resource" id="Resource_s9"]
+script = ExtResource("1_slot")
+species = "Dwebble"
+min_level = 13
+max_level = 16
+
+[sub_resource type="Resource" id="Resource_s10"]
+script = ExtResource("1_slot")
+species = "Larvesta"
+min_level = 14
+max_level = 16
+
+[sub_resource type="Resource" id="Resource_s11"]
+script = ExtResource("1_slot")
+species = "Sandshrew"
+min_level = 12
+max_level = 15
+
+[resource]
+script = ExtResource("2_table")
+grass_rate = 8
+grass = Array[ExtResource("1_slot")]([SubResource("Resource_s0"), SubResource("Resource_s1"), SubResource("Resource_s2"), SubResource("Resource_s3"), SubResource("Resource_s4"), SubResource("Resource_s5"), SubResource("Resource_s6"), SubResource("Resource_s7"), SubResource("Resource_s8"), SubResource("Resource_s9"), SubResource("Resource_s10"), SubResource("Resource_s11")])
+source = "Kuronia trailer"

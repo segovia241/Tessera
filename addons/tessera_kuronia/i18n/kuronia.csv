@@ -64,3 +64,7 @@ KURONIA_BOX_INFO_ITEM,{item},{item}
 KURONIA_BOX_INFO_ABILITY,{ability},{ability}
 KURONIA_BOX_INFO_NATURE,{nature},{nature}
 KURONIA_BOX_WALLPAPERS,Wallpapers,Fondos
+PLACE_TRAILER_MEADOW,"Whisper Meadow","Prado Susurro"
+PLACE_TRAILER_TOWN,"Lantern Town","Pueblo Farol"
+PLACE_TRAILER_COAST,"Breeze Coast","Costa Brisa"
+PLACE_TRAILER_CRAGS,"Ochre Crags","Riscos Ocres"
