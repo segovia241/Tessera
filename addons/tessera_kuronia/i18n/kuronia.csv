@@ -24,6 +24,10 @@ KURONIA_NPC_TOWN_KID_A,You're it! Run!,¡Te toca a ti! ¡Corre!
 KURONIA_NPC_TOWN_KID_B,You can't catch me!,¡No me pillas!
 KURONIA_NPC_TOWN_GARDENER,The sunflowers look at the sun. I look at the sunflowers.,Los girasoles miran al sol. Yo miro a los girasoles.
 KURONIA_NPC_TOWN_GUARD,"I do my rounds every night. In Kuronia, everyone sleeps soundly.",Hago la ronda cada noche. En Kuronia se duerme tranquilo.
+KURONIA_NPC_GIFTS_GIVE,"I raised these two, but they need someone to travel with.\pTake care of them!","Crié a estos dos, pero necesitan a alguien con quien viajar.\p¡Cuídalos mucho!"
+KURONIA_NPC_GIFTS_DONE,You received Charizard and Rayquaza!,¡Has recibido a Charizard y a Rayquaza!
+KURONIA_NPC_GIFTS_FULL,"I'd give you two Pokémon, but your party has no room for both.","Te daría dos Pokémon, pero en tu equipo no caben los dos."
+KURONIA_NPC_GIFTS_AFTER,"Charizard and Rayquaza look happy with you.","Charizard y Rayquaza se ven felices contigo."
 KURONIA_CHALLENGE_TITLE,New Game / Challenge,Nueva partida / Desafío
 KURONIA_CHALLENGE_SUBTITLE,Choose your rules,Elige tus reglas
 KURONIA_CHALLENGE_SUMMARY,Your run,Tu partida

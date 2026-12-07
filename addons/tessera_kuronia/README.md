@@ -73,7 +73,7 @@ alone by deleting it.
 | `bag` | `screens/bag/kuronia_bag_screen.tscn` | The bag in Sword / Shield's layout with Kuronia's look (below), the runtime's `TBagScreen`. Opened from the pause menu's MOCHILA row and by the party's Give. Approved and wired. |
 | `box` | `screens/box/kuronia_box_screen.tscn` | The PC boxes in Sword / Shield's layout with Kuronia's look and Emerald's font (below), the module's `TBoxScreen`. Opened by the PC. Approved and wired. |
 | `save` | `screens/save/kuronia_save_screen.tscn` | The save screen in Sword / Shield's layout with Kuronia's look (below), the runtime's `TSaveScreen`. Opened by the pause menu's Save row. Made 2026-12-07, wired, not yet seen by the owner. |
-| `link` | `screens/link/kuronia_cgear_screen.tscn` | The connection screen as Black 2 / White 2's C-Gear (below), a panel sliding in from the field button, the module's `TBw2LinkScreen` with its hub. Opened from the pause menu's Link button, with L or the C-Gear button on the field. Made on 2026-12-07; the panel after the owner's second look. |
+| `link` | `screens/link/kuronia_cgear_screen.tscn` | The connection screen as Black 2 / White 2's C-Gear (below), a panel sliding in from the field button, the module's `TBw2LinkScreen` with its hub. Opened with L or the C-Gear button on the field (not from the pause menu). Made on 2026-12-07; the panel after the owner's second look. |
 | `bw2_intro` | `screens/intro/kuronia_intro_screen.tscn` | The template's Professor Juniper intro (an instance of the module's scene) ending in Pueblo Farol (`start_map` `res://maps/trailer_town.tscn`, the player in the square where the map places it) instead of the truck; `fallback_map` is the truck while the game has no Pueblo Farol. The four trailer maps ship in `template/` (`maps/trailer_{town,meadow,coast,crags}.tscn`, the tile set `tilesets/kuronia_last.tres` with its sheets in `assets/tiles/atlases/`, the wild tables `assets/encounters/trailer_*.tres`, the people and the Pokémon they use, their names `PLACE_TRAILER_*` in `i18n/kuronia.csv`), so a new project starts in Pueblo Farol. |
 | `dexnav` | `screens/dexnav/kuronia_dexnav_screen.tscn` | The DexNav (script `TBw2DexNavScreen`, the owner's two levels): a tab per kind of encounter of the place ("Cueva" on a cave map; no fishing tab, the water one holds the rods' species), inside the list of its species (seen ones as a pale silhouette) with search level, chain and chances. A on a seen species closes the menus and starts the search on the map (`TBw2DexNavSearch`): the Pokémon hides, shaking grass or bubbles mark it, the player walks into it; HUD `kuronia_dexnav_hud.tscn` (a silhouette named ??? until caught). Opened from the pause menu's DEXNAV row; see docs/dev/pokebw2/POKEDEX.md. |
 | (first title, unused) | `screens/title/kuronia_title_screen.tscn` | The forest clearing with the data key, made from the owner's pictures in `art/title/` (the owner's reference was `Kuronia Resources/Amber Data Key in Woodland.png`). Layout: the "Pokémon" and KURONIA titles at the top (`LogoGroup`, drawn at 0.56), the data key lying on the ground, Press Start at the bottom. Entrance `title_enter` (2.6 s): from black, then the titles, then Press Start; `title` loops Press Start between full and 82 %; a press fades to white and opens `title_menu`. |
@@ -236,16 +236,17 @@ Save, Options; a girl's Pokédex and Bag by `TBw2GenderIcons`; the pale one whil
 DexNav's and Town Map's drawn with PixelMath in their style, cut on the left as theirs
 (`art/start_menu/dexnav.png`, `town_map.png` and their `_selected`; the documents are
 `Kuronia Resources/pause-menu/dexnav.pxm.json` and `town_map.pxm.json`). Pokémon, PC Storage (the
-`box` screen), Link and the capture zones are not rows: they open with the `page_next` action (R),
-`box_mode` (Y), `multiplayer_menu` (−) and `page_previous` (L). The last three are touch buttons too,
-at the bottom left (`ShortcutButtons`: `ZonesButton`, `BoxButton`, `LinkButton`, icon and name with
-the key at their right, icons `art/start_menu/*_button.png` drawn with PixelMath); "[R] Pokémon" is
-the only hint written at the bottom right (the party is touched on the panel). A button whose entry
-is hidden by its `visible_when` hides: Link without a network, the zones without the Nuzlocke.
-Pokémon, Pokédex, DexNav, Town Map, PC Storage and Link also wait for a flag each (`entry_flags`):
+`box` screen) and the capture zones are not rows: they open with the `page_next` action (R),
+`box_mode` (Y) and `page_previous` (L). The last two are touch buttons too, at the bottom left
+(`ShortcutButtons`: `ZonesButton`, `BoxButton`, icon and name with the key at their right, icons
+`art/start_menu/*_button.png` drawn with PixelMath); "[R] Pokémon" is the only hint written at the
+bottom right (the party is touched on the panel). A button whose entry is hidden by its
+`visible_when` hides: the zones without the Nuzlocke. Link is not in the pause menu (removed on
+2026-12-07, the owner's request): the C-Gear opens from the field, with L or its button.
+Pokémon, Pokédex, DexNav, Town Map and PC Storage also wait for a flag each (`entry_flags`):
 `FLAG_SYS_POKEMON_GET` (R, the "[R] Pokémon" hint and the party plates, `TKuroniaPartyLink.hidden_without_entry`),
-`FLAG_SYS_POKEDEX_GET`, `FLAG_SYS_DEXNAV_GET`, `FLAG_SYS_TOWN_MAP_GET`, `FLAG_SYS_PC_GET` (Y and its
-button) and `FLAG_SYS_LINK_GET` (− and its button). They are the Pokémon module's flags, on by default,
+`FLAG_SYS_POKEDEX_GET`, `FLAG_SYS_DEXNAV_GET`, `FLAG_SYS_TOWN_MAP_GET` and `FLAG_SYS_PC_GET` (Y and its
+button). They are the Pokémon module's flags, on by default,
 so the template's menu, which does not name them, is as before; a project made from the Kuronia
 template starts with the six off (`app/module.gd`, `FLAGS`), and its scripts turn each on as the player
 gets it (`setflag(FLAG_SYS_POKEDEX_GET)`). With all of them off the menu lists Bag, Trainer Card,
@@ -522,8 +523,7 @@ the scene by hand and stop using it). Everything at 1:1, text power_clear 26 at 
   or the button (`art/cgear/field_button.png`, 32x32, drawn with PixelMath; its document is
   `Kuronia Resources/cgear/field_button.pxm.json`) open the C-Gear where the map has a Network. A
   press while walking opens it at the end of the step; walking into a wall counts as standing. The
-  button stays while the C-Gear is open and closes it. It asks no flag (the pause menu's Link button
-  still needs `FLAG_SYS_LINK_GET`).
+  button stays while the C-Gear is open and closes it. It asks no flag.
 - **Sounds** (pokebw2's, by `tools/pokebw2/import_ui_sounds.py`; each an exported property):
 
   | Action | Sound | Where pokebw2 plays it |

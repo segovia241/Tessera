@@ -30,6 +30,7 @@
 [ext_resource type="Texture2D" path="res://assets/bw2/characters/artist.png" id="28_0e2f6"]
 [ext_resource type="Texture2D" path="res://assets/bw2/characters/pokefan_m.png" id="29_33ddf"]
 [ext_resource type="Texture2D" path="res://assets/bw2/characters/backpacker_f.png" id="30_9a8d9"]
+[ext_resource type="Texture2D" path="res://assets/bw2/characters/backpacker_m.png" id="gifts_sheet"]
 [ext_resource type="AudioStream" path="res://assets/audio/music/t_01.ogg" id="31_0a5d1"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/effects/tessera_light.gd" id="32_f7135"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/effects/tessera_window_light.gd" id="33_04a4d"]
@@ -262,6 +263,17 @@ route = "R"
 [node name="Event" type="Node" parent="Night_guard"]
 script = ExtResource("17_77f4a")
 message = "KURONIA_NPC_TOWN_GUARD"
+
+[node name="Gifts" type="Node2D" parent="."]
+position = Vector2(312, 208)
+script = ExtResource("8_doaov")
+sheet = ExtResource("gifts_sheet")
+facing = 1
+movement = 0
+
+[node name="Event" type="Node" parent="Gifts"]
+script = ExtResource("17_77f4a")
+script_label = "res://maps/trailer_town.pks:TrailerTown_Gifts"
 
 [node name="Trainer_Mega" type="Node2D" parent="."]
 position = Vector2(248, 64)

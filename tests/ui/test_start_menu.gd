@@ -236,13 +236,13 @@ func _test_entry_flags() -> void:
 		return
 	var kuronia: TStartMenuScreen = (load(KURONIA) as PackedScene).instantiate() as TStartMenuScreen
 	var expected: Dictionary[StringName, StringName] = {&"party": &"FLAG_SYS_POKEMON_GET", &"pokedex": &"FLAG_SYS_POKEDEX_GET",
-			&"dexnav": &"FLAG_SYS_DEXNAV_GET", &"town_map": &"FLAG_SYS_TOWN_MAP_GET", &"box": &"FLAG_SYS_PC_GET", &"link": &"FLAG_SYS_LINK_GET"}
+			&"dexnav": &"FLAG_SYS_DEXNAV_GET", &"town_map": &"FLAG_SYS_TOWN_MAP_GET", &"box": &"FLAG_SYS_PC_GET"}
 	var same: bool = kuronia.entry_flags.size() == expected.size()
 	for id: StringName in expected:
 		same = same and kuronia.entry_flags.get(id, &"") == expected[id]
 		var definition: TGameFlags.Definition = TGameFlags.definition(expected[id])
 		same = same and definition != null and definition.base_default == true
-	check(same, "entry flags: Kuronia's pause menu hides Pokémon, Pokédex, DexNav, Map, PC boxes and Link behind their flags, on by default (%s)" % str(kuronia.entry_flags))
+	check(same, "entry flags: Kuronia's pause menu hides Pokémon, Pokédex, DexNav, Map and PC boxes behind their flags (Link is not in it: the C-Gear opens from the field), on by default (%s)" % str(kuronia.entry_flags))
 	kuronia.free()
 	var module: Script = load("res://addons/tessera_kuronia/app/module.gd") as Script
 	var flags: Dictionary = module.get_script_constant_map().get("FLAGS", {}) as Dictionary if module != null else {}

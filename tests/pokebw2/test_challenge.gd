@@ -721,7 +721,7 @@ func _test_zones_screen() -> void:
 	if kuronia_menu != null:
 		var menu: TStartMenuScreen = kuronia_menu.instantiate() as TStartMenuScreen
 		check(menu.shortcut_buttons.get(TBw2CaptureZones.SCREEN_ID) is BaseButton and menu.shortcuts.get(&"page_previous") == TBw2CaptureZones.SCREEN_ID and not menu.entry_ids.has(TBw2CaptureZones.SCREEN_ID), "zones: Kuronia's pause menu opens them with a button of its bottom bar and L, not a row")
-		check(menu.shortcut_buttons.get(&"box") is BaseButton and menu.shortcut_buttons.get(&"link") is BaseButton and menu.shortcut_button_keys.size() == 3, "zones: Kuronia's bottom bar also has touch buttons for PC Storage and Link, each with its key")
+		check(menu.shortcut_buttons.get(&"box") is BaseButton and not menu.shortcut_buttons.has(&"link") and menu.shortcut_button_keys.size() == 2, "zones: Kuronia's bottom bar also has a touch button for PC Storage with its key, and none for Link (the C-Gear opens from the field)")
 		menu.free()
 	var template_menu: PackedScene = load("res://addons/tessera_pokebw2/screens/start_menu/bw2_start_menu_screen.tscn") as PackedScene
 	var b2w2: TStartMenuScreen = template_menu.instantiate() as TStartMenuScreen

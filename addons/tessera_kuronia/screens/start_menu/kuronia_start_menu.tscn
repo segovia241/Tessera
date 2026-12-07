@@ -14,7 +14,6 @@
 [ext_resource type="Texture2D" uid="uid://cmmxoov6h7ihl" path="res://addons/tessera_kuronia/art/start_menu/dexnav.png" id="icon_dexnav"]
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/start_menu/capture_zones_button.png" id="icon_capture_zones"]
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/start_menu/box_button.png" id="icon_box_button"]
-[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/start_menu/link_button.png" id="icon_link_button"]
 [ext_resource type="Texture2D" uid="uid://bllsohdpetowo" path="res://addons/tessera_kuronia/art/start_menu/dexnav_selected.png" id="icon_dexnav_selected"]
 [ext_resource type="Texture2D" uid="uid://c844jyvxi85mk" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/icons/options.png" id="icon_options"]
 [ext_resource type="Texture2D" uid="uid://cqiwm1lqhx6ub" path="res://addons/tessera_pokebw2/art/bw2/ui/start_menu/icons/options_selected.png" id="icon_options_selected"]
@@ -471,7 +470,6 @@ entry_ids = Array[StringName]([&"pokedex", &"dexnav", &"bag", &"town_map", &"tra
 own_entries = Array[ExtResource("item")]([SubResource("item_pokedex"), SubResource("item_dexnav"), SubResource("item_trainer_card"), SubResource("item_box"), SubResource("item_town_map")])
 shortcuts = Dictionary[StringName, StringName]({
 &"box_mode": &"box",
-&"multiplayer_menu": &"link",
 &"page_next": &"party",
 &"page_previous": &"capture_zones"
 })
@@ -499,18 +497,15 @@ shortcut_label = NodePath("Shortcut")
 shortcut_key = "KURONIA_MENU_SHORTCUT"
 shortcut_buttons = Dictionary[StringName, NodePath]({
 &"box": NodePath("ShortcutButtons/BoxButton"),
-&"capture_zones": NodePath("ShortcutButtons/ZonesButton"),
-&"link": NodePath("ShortcutButtons/LinkButton")
+&"capture_zones": NodePath("ShortcutButtons/ZonesButton")
 })
 shortcut_button_keys = Dictionary[StringName, NodePath]({
 &"box": NodePath("ShortcutButtons/BoxButton/Key"),
-&"capture_zones": NodePath("ShortcutButtons/ZonesButton/Key"),
-&"link": NodePath("ShortcutButtons/LinkButton/Key")
+&"capture_zones": NodePath("ShortcutButtons/ZonesButton/Key")
 })
 entry_flags = Dictionary[StringName, StringName]({
 &"box": &"FLAG_SYS_PC_GET",
 &"dexnav": &"FLAG_SYS_DEXNAV_GET",
-&"link": &"FLAG_SYS_LINK_GET",
 &"party": &"FLAG_SYS_POKEMON_GET",
 &"pokedex": &"FLAG_SYS_POKEDEX_GET",
 &"town_map": &"FLAG_SYS_TOWN_MAP_GET"
@@ -743,43 +738,6 @@ theme_override_colors/font_color = Color(0.4, 0.55, 1, 1)
 theme_override_fonts/font = SubResource("text_font")
 theme_override_font_sizes/font_size = 13
 text = "Y"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="LinkButton" type="Button" parent="ShortcutButtons" unique_id=1730254140]
-custom_minimum_size = Vector2(0, 24)
-layout_mode = 2
-focus_mode = 0
-theme_override_colors/font_color = Color(0.86, 0.9, 0.96, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
-theme_override_constants/h_separation = 4
-theme_override_fonts/font = SubResource("text_font")
-theme_override_font_sizes/font_size = 13
-theme_override_styles/normal = SubResource("shortcut_normal")
-theme_override_styles/hover = SubResource("shortcut_pressed")
-theme_override_styles/pressed = SubResource("shortcut_pressed")
-theme_override_styles/hover_pressed = SubResource("shortcut_pressed")
-theme_override_styles/focus = SubResource("shortcut_focus")
-text = "LINK_MENU_TITLE"
-icon = ExtResource("icon_link_button")
-alignment = 0
-
-[node name="Key" type="Label" parent="ShortcutButtons/LinkButton" unique_id=1730254141]
-layout_mode = 1
-anchors_preset = 11
-anchor_left = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -20.0
-offset_right = -4.0
-grow_horizontal = 0
-grow_vertical = 2
-mouse_filter = 2
-theme_override_colors/font_color = Color(0.4, 0.55, 1, 1)
-theme_override_fonts/font = SubResource("text_font")
-theme_override_font_sizes/font_size = 13
-text = "-"
 horizontal_alignment = 1
 vertical_alignment = 1
 
