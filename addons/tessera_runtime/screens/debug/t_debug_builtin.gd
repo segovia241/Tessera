@@ -2,7 +2,7 @@ class_name TDebugBuiltin
 extends RefCounted
 ## The entries the debug menu always has: save and load a slot, change language, go to the test
 ## map or any map, open any registered screen, go back to the title, toggle fullscreen and show the
-## FPS counter.
+## FPS counter, force the touch pad shown or hidden.
 
 const SECTION_GAME: String = "DEBUG_SECTION_GAME"
 const SECTION_SCREENS: String = "DEBUG_SECTION_SCREENS"
@@ -15,6 +15,7 @@ const SCREENS: StringName = &"screens"
 const TITLE: StringName = &"title"
 const FULLSCREEN: StringName = &"fullscreen"
 const FPS: StringName = &"fps"
+const TOUCH_PAD: StringName = &"touch_pad"
 const TEST_MAP: StringName = &"test_map"
 const MAPS: StringName = &"maps"
 ## The scene "Go to the test map" looks for, beside the current map and in `MAPS_DIR`.
@@ -52,6 +53,8 @@ static func register() -> void:
 	fullscreen.visible_when = TSettings.has_window
 	var fps: TDebugMenu.Entry = TDebugMenu.register(FPS, "DEBUG_FPS", SECTION_DISPLAY, toggle_fps, 70)
 	fps.status = fps_status
+	var touch_pad: TDebugMenu.Entry = TDebugMenu.register(TOUCH_PAD, "DEBUG_TOUCH_PAD", SECTION_DISPLAY, cycle_touch_pad, 80)
+	touch_pad.status = touch_pad_status
 
 
 static func language_status() -> String:
@@ -68,6 +71,15 @@ static func fullscreen_status() -> String:
 
 static func fps_status() -> String:
 	return on_off(TDebugMenu.fps_visible())
+
+
+static func touch_pad_status() -> String:
+	match TTouchControls.forced_mode():
+		TTouchControls.MODE_SHOWN:
+			return text("DEBUG_TOUCH_PAD_SHOWN")
+		TTouchControls.MODE_HIDDEN:
+			return text("DEBUG_TOUCH_PAD_HIDDEN")
+	return text("DEBUG_TOUCH_PAD_AUTO")
 
 
 static func on_off(on: bool) -> String:
@@ -311,6 +323,12 @@ static func to_title() -> String:
 
 static func toggle_fullscreen() -> String:
 	TSettings.set_value(TSettings.DISPLAY_FULLSCREEN, not bool(TSettings.value(TSettings.DISPLAY_FULLSCREEN, false)))
+	return ""
+
+
+## Auto, then always shown, then always hidden, then auto again.
+static func cycle_touch_pad() -> String:
+	TTouchControls.set_forced_mode(TDebugMenu.tree(), (TTouchControls.forced_mode() + 1) % 3)
 	return ""
 
 

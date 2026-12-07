@@ -161,7 +161,7 @@ open.
 - **Layout** (Gamepad tab) switches between Nintendo (A on the right face button) and Xbox-style
   positions (A on the bottom face button).
 - The **Options** tab sets the **Language** (System follows the device), **Show on-screen controls**
-  (Auto: only on touch screens, Always, Never) and their **Size** (S, M, L). Which buttons the on-screen controller shows is your choice as the game
+  (Auto: only on touch screens, Always, Never) (the debug menu's **Touch pad** entry, under Display, changes the same choice: Auto, Always shown, Always hidden) and their **Size** (S, M, L). Which buttons the on-screen controller shows is your choice as the game
   maker, not the player's.
 
 Changes apply and save at once: bindings in `user://tessera_input.cfg`, touch options in

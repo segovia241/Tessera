@@ -635,6 +635,8 @@ func set_touch_mode(mode: int) -> void:
 	touch_mode = clampi(mode, 0, TOUCH_MODE_NAMES.size() - 1) as TouchMode
 	save_touch_settings()
 	apply_touch_settings()
+	if touch_config_path == TTouchControls.config_path and is_inside_tree():
+		TTouchControls.set_forced_mode(get_tree(), int(touch_mode))
 	refresh()
 
 
@@ -683,7 +685,10 @@ func save_touch_settings() -> Error:
 	cfg.load(touch_config_path)
 	cfg.set_value(TOUCH_SECTION, "mode", int(touch_mode))
 	cfg.set_value(TOUCH_SECTION, "size", touch_size)
-	return cfg.save(touch_config_path)
+	var err: Error = cfg.save(touch_config_path)
+	if touch_config_path == TTouchControls.config_path:
+		TTouchControls.forget_mode()
+	return err
 
 
 func apply_touch_settings() -> void:

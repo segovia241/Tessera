@@ -555,6 +555,18 @@ func _check_touch_global() -> void:
 	check(not layer.visible, "show_for: stays hidden while another reason lasts")
 	TTouchControls.show_for(self, &"other")
 	check_eq(layer.visible, was_visible, "show_for: back once no reason is left")
+	var touch_path: String = TTouchControls.config_path
+	TTouchControls.config_path = OS.get_user_data_dir().path_join("test_touch_pad_mode.cfg")
+	TTouchControls.forget_mode()
+	TTouchControls.set_forced_mode(self, TTouchControls.MODE_HIDDEN)
+	check(not TTouchControls.wanted() and not layer.visible, "forced hidden: the pad goes at once")
+	TTouchControls.set_forced_mode(self, TTouchControls.MODE_SHOWN)
+	check(TTouchControls.wanted() and layer.visible and pad.visible, "forced shown: the pad shows without a touch screen")
+	TTouchControls.set_forced_mode(self, TTouchControls.MODE_AUTO)
+	check_eq(layer.visible, was_visible, "forced mode back to auto: the device decides again")
+	DirAccess.remove_absolute(TTouchControls.config_path)
+	TTouchControls.config_path = touch_path
+	TTouchControls.forget_mode()
 	_touch(5, right, false)
 	var behind: Button = Button.new()
 	behind.position = Vector2.ZERO

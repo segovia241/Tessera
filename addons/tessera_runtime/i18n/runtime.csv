@@ -246,6 +246,10 @@ DEBUG_TITLE_SCREEN,Back to the title,Volver al título
 DEBUG_FULLSCREEN,Fullscreen,Pantalla completa
 DEBUG_FPS,Show FPS,Mostrar FPS
 DEBUG_FPS_VALUE,{fps} FPS,{fps} FPS
+DEBUG_TOUCH_PAD,Touch pad,Mando táctil
+DEBUG_TOUCH_PAD_AUTO,Auto,Auto
+DEBUG_TOUCH_PAD_SHOWN,Always shown,Siempre visible
+DEBUG_TOUCH_PAD_HIDDEN,Always hidden,Siempre oculto
 NAME_INPUT_PROMPT,What is your name?,¿Cómo te llamas?
 NAME_INPUT_EMPTY,Please enter a name.,Escribe un nombre.
 NAME_INPUT_DELETE,Delete,Borrar
