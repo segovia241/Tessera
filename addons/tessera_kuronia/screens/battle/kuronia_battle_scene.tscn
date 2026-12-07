@@ -42,6 +42,7 @@ z_scene = ExtResource("z_effect")
 tera_scene = ExtResource("tera_effect")
 dynamax_scene = ExtResource("dynamax_effect")
 dynamax_top_margin = 36.0
+ball_scale = 1.0
 species_scenes = Dictionary[String, PackedScene]({
 "groudon": ExtResource("primal_groudon_effect"),
 "kyogre": ExtResource("primal_kyogre_effect"),

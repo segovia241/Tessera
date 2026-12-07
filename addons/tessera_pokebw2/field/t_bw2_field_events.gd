@@ -89,6 +89,8 @@ static func wild_from(id: String, level: int) -> TPokemon:
 	return TPokemon.create(id, level)
 
 
+## Starts a scripted wild battle (`wildbattle`, `raidbattle`): the message box closes first, as
+## before a trainer's battle (`TBw2Trainers._start`), so the transition does not run under it.
 static func _play_wild(ctx: TScriptContext, command: String, wild: TPokemon, species: String, extra: Dictionary) -> Variant:
 	var player: TesseraPlayer = ctx.player()
 	if wild == null or player == null or ctx.map == null or TParty.current().first_able() < 0:
@@ -96,6 +98,8 @@ static func _play_wild(ctx: TScriptContext, command: String, wild: TPokemon, spe
 		TScript.set_var(TScript.RESULT, 0)
 		return null
 	TBw2WildBattle.last_outcome = &""
+	if TMessage.is_open():
+		TMessage.close()
 	var battle_context: Dictionary = {"terrain": TBw2WildBattle.TERRAIN_GRASS, "environment": &"ground"}
 	battle_context.merge(extra, true)
 	TBw2Encounters.play(ctx.map, player, [wild] as Array[TPokemon], battle_context, TBw2EncounterTransition.Effect.CAVE)

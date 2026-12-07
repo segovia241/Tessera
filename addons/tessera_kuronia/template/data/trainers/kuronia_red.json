@@ -1,0 +1,31 @@
+{
+ "name": "KURONIA_TRAINER_RED_NAME",
+ "class": "red",
+ "double": false,
+ "money": 0,
+ "messages": {
+  "BEFORE_BATTLE": "KURONIA_TRAINER_RED_INTRO",
+  "ON_DEFEAT": "KURONIA_TRAINER_RED_DEFEAT"
+ },
+ "party": [
+  {
+   "species": "Charizard",
+   "level": 80,
+   "item": "charizarditex",
+   "moves": [
+    "dragondance",
+    "flareblitz",
+    "dragonclaw",
+    "earthquake"
+   ],
+   "evs": {
+    "hp": 4,
+    "atk": 252,
+    "spe": 252
+   },
+   "nature": "Jolly",
+   "difficulty": 255
+  }
+ ],
+ "mechanic": "mega"
+}

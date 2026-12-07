@@ -7,7 +7,9 @@ Music (`TRACKS`, intro then one turn of the loop) goes to templates/pokebw2/asse
 with an .import that loops from where the loop starts; jingles (`JINGLES`, played once) to
 templates/pokebw2/assets/audio/me/<name>.ogg. Scripts name them MUS_<NAME> and ME_<NAME>
 (`playbgm(MUS_POKECEN)`, `playfanfare(ME_ASA)`), and maps set them as their music. `--only` renders
-just the tracks and jingles named.
+just the tracks and jingles named. `--to DIR` renders the sequences named after `--only` (any of
+pokebw2's, as `vs_gs_champ` for SEQ_BGM_VS_GS_CHAMP) into DIR instead, looping, for a game's own
+music: Kuronia's `addons/tessera_kuronia/template/assets/audio/battle_music` (Red's PWT battle).
 Tracks the Pokémon module itself plays (`MODULE_TRACKS`: the title's, which game screens name in their
 `music`) go to addons/tessera_pokebw2/audio/bgm/<name>.ogg, so they exist in every project and in the
 repository's tests. A sequence without a loop (SEQ_BGM_TITLE: the game plays it once over the title and
@@ -57,11 +59,22 @@ def main() -> None:
     if "--only" in args:
         only = set(args[args.index("--only") + 1:])
         args = args[:args.index("--only")]
+    to = None
+    if "--to" in args:
+        to = Path(args[args.index("--to") + 1])
+        args = args[:args.index("--to")] + args[args.index("--to") + 2:]
     pokebw2 = Path(args[0]) if len(args) > 0 else ROOT.parent / "pokebw2"
     noom = Path(args[1]) if len(args) > 1 else ROOT.parent / "NoomEngine"
     sys.path.insert(0, str(noom / "tools/rpg"))
     from nds_sseq import render
     snd = str(pokebw2 / "res/sound")
+    if to is not None:
+        to.mkdir(parents=True, exist_ok=True)
+        for name in sorted(only):
+            loop = render(snd, name, str(to / (name + ".ogg")))
+            (to / (name + ".ogg.import")).write_text(IMPORT.format(loop="true", offset=repr(loop or 0.0)))
+            print(name, "loop at", loop)
+        return
     music = ROOT / "templates/pokebw2/assets/audio/music"
     jingles = ROOT / "templates/pokebw2/assets/audio/me"
     music.mkdir(parents=True, exist_ok=True)

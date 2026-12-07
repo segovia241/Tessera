@@ -7,7 +7,9 @@ python3 tools/pokebw2/import_field_people.py <out folder> <name> [<name> ...] [-
 A pokebw2 person is a row of 7 frames: up stand, up step, down stand, down step, left stand, left
 step A, left step B (the up and down steps are mirrored for the other foot, the right side is the
 left mirrored, as the field's sprite controller draws them). People with more frames (a lady with a
-parasol, a swimmer) are not handled. Names are the folders of res/field/actors (`fisherman`,
+parasol, a swimmer) are not handled, except the 12-frame row of the PWT's visiting champions (sprite
+controller 3, Red's `375`: frame 3 stands facing down, 6 to 8 walk left, the others are blank or
+unused): it has no up frames, so the up row repeats the down one. Names are the folders of res/field/actors (`fisherman`,
 `preschooler_m`, `janitor`); generated/obj_codes.txt lists them with their object codes.
 """
 import argparse
@@ -38,6 +40,18 @@ def sheet_of(sprite: Image.Image) -> Image.Image:
     return out
 
 
+def sheet_of_champion(sprite: Image.Image) -> Image.Image:
+    img = sprite.convert("RGBA")
+    f = [img.crop((i * FRAME, 0, (i + 1) * FRAME, FRAME)) for i in range(12)]
+    mirror = ImageOps.mirror
+    rows = [[f[3], f[3], f[3]], [f[3], f[3], f[3]], [f[6], f[7], f[8]], [mirror(f[6]), mirror(f[7]), mirror(f[8])]]
+    out = Image.new("RGBA", (FRAME * 3, FRAME * 4), (0, 0, 0, 0))
+    for r, row in enumerate(rows):
+        for c, frame in enumerate(row):
+            out.alpha_composite(frame, (c * FRAME, r * FRAME))
+    return out
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("out")
@@ -53,6 +67,10 @@ def main() -> None:
             print("missing", path)
             continue
         sprite = Image.open(path)
+        if sprite.size == (FRAME * 12, FRAME):
+            sheet_of_champion(sprite).save(out / (name + ".png"))
+            print("made", out / (name + ".png"), "(12 frames, no up row)")
+            continue
         if sprite.size != (FRAME * FRAMES, FRAME):
             print("skipped", name, sprite.size, "(not 7 frames)")
             continue

@@ -143,6 +143,12 @@ func _test_on_map() -> void:
 	await _frames(2)
 	check(flier != null and flier.lift_pixels() >= TBw2WildActor.FLY_HEIGHT - 2 and flier._shadow.visible and flier.z_index >= TBw2WildActor.FLY_Z, "fly: high above its shadow, over the treetops")
 	check(flier != null and flier._sprite.material == null and (flier._ring == null or not flier._ring.visible), "fly: drawn as it is, not cut by water")
+	var beats: Dictionary[int, bool] = {}
+	for i: int in 120:
+		if flier != null and not flier.actor.is_moving():
+			beats[flier._step_column()] = true
+		await _frames(1)
+	check(flier != null and flier.flap_ticks > 0 and beats.size() >= 3, "fly: its wings keep beating while it stands (columns %s)" % [beats.keys()])
 	var blocked: Vector2i = Vector2i(-1, -1)
 	for y: int in range(map.grid.rect.position.y, map.grid.rect.end.y):
 		for x: int in range(map.grid.rect.position.x, map.grid.rect.end.x):

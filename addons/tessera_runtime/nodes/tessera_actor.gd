@@ -20,6 +20,8 @@ const SURF_MOUNT_RISE: int = 8
 const SURF_BOB_MIN: int = 4
 const SURF_BOB_MAX: int = 16
 const IDLE_TICKS: int = 16
+## The columns a never-ending cycle shows (`flap_ticks`).
+const FLAP_CYCLE: Array[int] = [0, 1, 0, 2]
 const SINK_SHADER: Shader = preload("res://addons/tessera_runtime/field/soft_ground/sink.gdshader")
 
 static var _shadows: Dictionary[int, ImageTexture] = {}
@@ -63,6 +65,9 @@ enum Movement { FACE, LOOK_AROUND, WANDER, BACK_AND_FORTH, ROTATE, ROUTE, SWING,
 ## While standing, alternate the standing frame and the first step frame every IDLE_TICKS ticks,
 ## like the Pokémon that follow the player in HeartGold and SoulSilver.
 @export var idle_animation: bool = false
+## Ticks per frame of a cycle that never stops (standing, step, standing, other step), moving or
+## not: a flier's wings keep beating (`TBw2WildActor` sets it while it flies). 0: off.
+@export_range(0, 60) var flap_ticks: int = 0
 
 @export_group("Movement")
 ## How the character moves on its own, after the BW2 move codes: Face stays, Look around turns at
@@ -258,6 +263,8 @@ func _validate_property(property: Dictionary) -> void:
 
 
 func _step_column() -> int:
+	if flap_ticks > 0 and map != null and map.world != null:
+		return FLAP_CYCLE[(map.world.frame / flap_ticks) % FLAP_CYCLE.size()]
 	if actor != null and idle_animation and not actor.is_moving() and map != null and map.world != null:
 		return (map.world.frame / IDLE_TICKS) % 2
 	if actor == null or not actor.is_moving() or actor.sliding:

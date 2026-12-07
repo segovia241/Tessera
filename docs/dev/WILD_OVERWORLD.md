@@ -36,7 +36,7 @@ float); otherwise it comes from the species' data:
 | Locomotion | Default for | Where it can be | Drawn with |
 |---|---|---|---|
 | Walk | everything else | encounter ground (not water) | its walking sheet, on the ground with its shadow |
-| Fly | Flying types on land | anywhere: over trees, walls and water, 5 cells from home | its `fly` sheet (else walking), 14 px up, bobbing, shadow on the ground, over the treetops |
+| Fly | Flying types on land | anywhere: over trees, walls and water, 5 cells from home | its `fly` sheet (else walking), 14 px up, bobbing, shadow on the ground, over the treetops; its wings never stop (`flap_ticks` 8: stand, step, stand, step, standing too) |
 | Float | the Levitate ability on land | encounter ground and water | its `fly` sheet (else walking), 5 px up, bobbing, with its shadow |
 | Surf | any Pokémon out on water, Flying and Levitate ones too | water | its `surf` sheet (else walking): the Pokémon itself in the water, no Surf mount and no shadow under it, sunk `TBw2WildActor.SINK` (5) px with the rows under the waterline not drawn and the row over it lightened (`wild_in_water.gdshader`; the lowest drawn row of the sheet is where it stands), rings of ripples around it (`TBw2WaterRing`), bobbing 1 px |
 

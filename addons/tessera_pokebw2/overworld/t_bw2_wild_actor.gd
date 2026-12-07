@@ -4,8 +4,8 @@ extends TesseraActor
 ## A wild Pokémon out on the map (`TBw2WildOverworld`): the Pokémon it is, the encounter kind it came
 ## from, how it moves (`TBw2WildProfile.Locomotion`) and the sheet state it draws with, and when it
 ## came out. How it is drawn follows how it moves: a flier high above its shadow, gently bobbing, over
-## the treetops; a floater a little above it; a surfer in the water with its own `surf` sheet (no Surf
-## mount under it, no shadow): sunk `SINK` pixels, the rows under the waterline not drawn
+## the treetops, its wings always beating (moving or not); a floater a little above it; a surfer in
+## the water with its own `surf` sheet (no Surf mount under it, no shadow): sunk `SINK` pixels, the rows under the waterline not drawn
 ## (`wild_in_water.gdshader`), a lighter line where the water laps at it and rings of ripples around
 ## it (`TBw2WaterRing`), bobbing. Marks over it
 ## (`TBw2WildEmote`): balloons from the emote sheet ("…" while asleep), and a shiny one's sparkle now
@@ -15,6 +15,8 @@ const FLY_HEIGHT: int = 14
 const FLOAT_HEIGHT: int = 5
 const BOB_MS: float = 900.0
 const FLY_Z: int = 2
+## Ticks per frame of a flier's wingbeat, which never stops while it flies (`flap_ticks`).
+const FLAP_TICKS: int = 8
 ## Pixels a Pokémon in the water sinks under the waterline.
 const SINK: int = 5
 const IN_WATER_SHADER: Shader = preload("res://addons/tessera_pokebw2/overworld/wild_in_water.gdshader")
@@ -72,6 +74,7 @@ func set_locomotion(value: TBw2WildProfile.Locomotion) -> void:
 	locomotion = value
 	state = TBw2WildProfile.art_state(pokemon.species, value) if pokemon != null else TBw2OverworldArt.State.WALK
 	shadow = value != TBw2WildProfile.Locomotion.SURF
+	flap_ticks = FLAP_TICKS if value == TBw2WildProfile.Locomotion.FLY else 0
 
 
 ## The pixels the Pokémon is drawn above its cell now (flying, floating, bobbing on water).

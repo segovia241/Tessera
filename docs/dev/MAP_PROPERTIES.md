@@ -154,7 +154,9 @@ made with `--no-modules` (the file keeps its old name so every map that pointed 
 does; made again on 2026-12-06, when it lacked `water_edge`, `shore`, `lava` and `lava_edge`:
 `tests/core/test_data_layer.gd` checks it has a tile for every built-in behavior); `tools/templates/make_base_template.gd` uses `TDataTiles.build` too. When the pokebw2 module
 registers behaviors, write its own copy to `templates/pokebw2/tilesets/collision_tiles.tres`, which
-the Pokémon template lays over the generic one.
+the Pokémon template lays over the generic one. It was written on 2026-12-07 (`dark_grass` and `encounter_floor`, which
+the generic set lacks): without it, Kuronia's snow route, the first map painted with
+`encounter_floor`, logged "no tile at (1, 8)" for each of its 181 cells and had no encounters there.
 
 ### Converted maps
 
