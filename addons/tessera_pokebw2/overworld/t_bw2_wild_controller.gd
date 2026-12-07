@@ -15,7 +15,8 @@ extends TController
 ## owner asked for shy Pokémon that can be reached); comes closer walking ("?"); or charges running
 ## (angry). A
 ## chaser next to the player starts the battle; one left `GIVE_UP_DISTANCE` behind wanders again
-## from there. Asleep (at night): it stays, "…" over it, until the player touches it.
+## from there. After calming down or giving up it does not notice the player again for
+## `CALM_TICKS`, so a shy Pokémon that cannot get away does not react over and over. Asleep (at night): it stays, "…" over it, until the player touches it.
 
 enum Mode { WANDER, CHASE, FLEE, ASLEEP }
 
@@ -31,6 +32,7 @@ const HEAR_RUN: int = 4
 const FLEE_TICKS: int = 90
 const FLEE_DISTANCE: int = 4
 const GIVE_UP_DISTANCE: int = 10
+const CALM_TICKS: int = 240
 
 var spawner: TBw2WildOverworld = null
 var node: TBw2WildActor = null
@@ -40,6 +42,7 @@ var mode: Mode = Mode.WANDER
 var _wait: int = 0
 var _ticks: int = 0
 var _fled_ticks: int = 0
+var _calm: int = 0
 
 
 func _init(p_spawner: TBw2WildOverworld = null, p_node: TBw2WildActor = null, p_seed: int = 0) -> void:
@@ -62,8 +65,10 @@ func update(world: TWorld, actor: TActor) -> void:
 	if paused or TBw2Encounters.is_busy() or TBw2WildBattle.is_running() or mode == Mode.ASLEEP:
 		return
 	_ticks += 1
+	if _calm > 0:
+		_calm -= 1
 	var player: TActor = _player()
-	if mode == Mode.WANDER and player != null and _ticks % LOOK_TICKS == 0 and notices(world, actor, player):
+	if mode == Mode.WANDER and _calm == 0 and player != null and _ticks % LOOK_TICKS == 0 and notices(world, actor, player):
 		react(world, actor, player)
 	if actor.is_moving():
 		return
@@ -162,6 +167,7 @@ func _flee(world: TWorld, actor: TActor, player: TActor) -> void:
 func _calm_down(actor: TActor) -> void:
 	mode = Mode.WANDER
 	actor.home_cell = actor.cell
+	_calm = CALM_TICKS
 	_wait = WAIT_MIN + rng.lc(WAIT_SPREAD)
 
 

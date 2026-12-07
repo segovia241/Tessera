@@ -256,6 +256,21 @@ func _test_behaviors() -> void:
 	check(marked, "flee: a worried balloon when it notices you")
 	var moved: int = absi(starly.actor.cell.x - start_cell.x) + absi(starly.actor.cell.y - start_cell.y)
 	check(fled and spawner.wild.has(starly) and starly_control.mode == TBw2WildController.Mode.WANDER and moved <= TBw2WildController.FLEE_DISTANCE + 1, "flee: it walks a few cells away (%d) and stays to be caught" % moved)
+	map.world.face(starly.actor, _toward_dir(starly.actor.cell, player.actor.cell))
+	var again: bool = false
+	for i: int in 120:
+		await physics_frame
+		if starly_control.mode == TBw2WildController.Mode.FLEE:
+			again = true
+	check(not again, "flee: once calm it does not react again at once (no balloon loop)")
+	starly.show_emote(TBw2WildEmote.Kind.WORRIED)
+	starly.show_emote(TBw2WildEmote.Kind.WORRIED)
+	await process_frame
+	var balloons: int = 0
+	for emote: Node in starly.find_children("*", "TBw2WildEmote", false, false):
+		if not emote.is_queued_for_deletion() and (emote as TBw2WildEmote).kind == TBw2WildEmote.Kind.WORRIED:
+			balloons += 1
+	check_eq(balloons, 1, "balloons: a new one takes the place of the one showing, never two stacked")
 	spawner.remove(starly)
 	var gible: TBw2WildActor = spawner.add(TPokemon.create("Gible", 5), open + Vector2i(4, 0), TBw2EncounterTable.GRASS, TBw2WildProfile.Locomotion.WALK)
 	map.world.face(gible.actor, TDir.LEFT)
@@ -381,3 +396,10 @@ func _water_row(map: TesseraMap) -> Vector2i:
 func _frames(n: int) -> void:
 	for i: int in n:
 		await process_frame
+
+
+func _toward_dir(from: Vector2i, to: Vector2i) -> int:
+	var offset: Vector2i = to - from
+	if absi(offset.x) >= absi(offset.y):
+		return TDir.RIGHT if offset.x > 0 else TDir.LEFT
+	return TDir.DOWN if offset.y > 0 else TDir.UP

@@ -27,6 +27,7 @@ var locomotion: TBw2WildProfile.Locomotion = TBw2WildProfile.Locomotion.WALK
 var state: TBw2OverworldArt.State = TBw2OverworldArt.State.WALK
 var born_tick: int = 0
 var _sleep_mark: TBw2WildEmote = null
+var _balloon: TBw2WildEmote = null
 var _sparkle_at: int = 0
 var _in_water: ShaderMaterial = null
 var _ring: TBw2WaterRing = null
@@ -39,11 +40,16 @@ const SPARKLE_MS: int = 2600
 
 
 ## Shows a balloon over the Pokémon (`TBw2WildEmote`: "!", angry, "?", worried, "…" while it
-## sleeps) or a shiny one's sparkle.
+## sleeps) or a shiny one's sparkle. A new balloon takes the place of the one still showing.
 func show_emote(p_kind: TBw2WildEmote.Kind) -> TBw2WildEmote:
 	if p_kind == TBw2WildEmote.Kind.SLEEP and is_instance_valid(_sleep_mark):
 		return _sleep_mark
+	var balloon: bool = p_kind != TBw2WildEmote.Kind.SLEEP and p_kind != TBw2WildEmote.Kind.SPARKLE
+	if balloon and is_instance_valid(_balloon):
+		_balloon.queue_free()
 	var emote: TBw2WildEmote = TBw2WildEmote.make(p_kind)
+	if balloon:
+		_balloon = emote
 	add_child(emote)
 	emote.position = Vector2(0, -_frame_height() * MARK_HEIGHT - lift_pixels())
 	if p_kind == TBw2WildEmote.Kind.SPARKLE:

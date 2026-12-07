@@ -65,7 +65,9 @@ touch pad shows Y for it. Then:
 - ignore: keeps wandering;
 - flee: a worried balloon, walks away (any direction but toward you) for 1.5 s or 4 cells, then calms
   down and wanders from there, still to be caught (2026-12-06, the owner: shy Pokémon ran too fast
-  and too far and were lost; before, they ran 9 cells and were gone in a puff);
+  and too far and were lost; before, they ran 9 cells and were gone in a puff). Once calm it does not
+  notice you again for 4 s (`CALM_TICKS`): one that could not get away reacted again at once, over and
+  over, its balloons stacking and jumping (2026-12-07, seen by the owner on the meadow);
 - approach: a "?" balloon, walks to you; aggressive: an angry balloon, runs at you. Next to you, the
   battle starts. Left 10 cells behind, it calms down and wanders from there.
 
@@ -80,7 +82,8 @@ until you touch them, a "…" balloon over them.
 - A shiny one sparkles when it comes out and every 2.6 s (`TBw2WildEmote.SPARKLE`).
 - Balloons (`TBw2WildEmote`) come from the emote sheet `art/emotes/emotes.png` (23 balloons of
   15×16, pairs that alternate: "…", note, smile, annoyed, "!", heart, happy, angry, "?", poison,
-  worried, and a small "!"). The shiny sparkle is drawn in code.
+  worried, and a small "!"). The shiny sparkle is drawn in code. A Pokémon shows one balloon at a time: a new one
+  takes the place of the one still showing (the sleep "…" and the sparkle apart).
 - Mixed mode: in tall grass the random encounters become rustling grass with a small "!" balloon
   (`TBw2WildRustle`, up to 2 at once, 2 to 6 cells from the player, 7 s): a Pokémon of the grass
   table hides in it, made when it starts rustling; stepping into it starts that battle. Water keeps
