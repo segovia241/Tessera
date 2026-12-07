@@ -18,9 +18,11 @@ func run() -> void:
 	await _test_box_list()
 	await _test_menu()
 	await _test_wallpaper()
+	await _test_release()
 	TGameScreens.close_all()
 	await _frames(2)
 	await _test_kuronia()
+	await _test_kuronia_touch()
 
 
 func _frames(count: int) -> void:
@@ -239,3 +241,174 @@ func _test_kuronia_wallpapers(kuronia: TBoxScreen, kuronia_boxes: TPokemonBoxes)
 	await _frames(2)
 	shown = kuronia.wallpaper.texture as AtlasTexture
 	check(kuronia_boxes.wallpaper(0) == 1 and shown.atlas.resource_path.ends_with("wallpaper_01.png"), "wallpapers: B puts the old one back")
+
+
+## Emerald's release: Yes, the icon shrinks to 1/16 over 120 frames and hides, then "was released."
+## and "Bye-bye!" each wait for A; the slot is empty and its icon back to its size.
+func _test_release() -> void:
+	screen.area = TBoxScreen.Area.BOX
+	screen.index = 27
+	screen.refresh()
+	var icon: Control = screen.box_slots[27].icon
+	await _press(TPad.A)
+	await _press(TPad.DPAD_DOWN, 2)
+	await _press(TPad.A)
+	await _frames(2)
+	check(screen.message_box.visible and screen.message_label.text == "Release Oshawott?" and screen.menu.is_open(), "release: asks first, with Yes and No")
+	await _press(TPad.A)
+	await _frames(59)
+	check(screen.busy and icon.visible and icon.scale.x > 0.4 and icon.scale.x < 0.65 and boxes.at(0, 27) != null, "release: half way the icon is about half its size (%.2f)" % icon.scale.x)
+	await _frames(70)
+	check(not icon.visible and boxes.at(0, 27) == null and screen.message_label.text == "Oshawott was released.", "release: after 120 frames the icon is gone and the message says so (%s)" % screen.message_label.text)
+	await _press(TPad.A)
+	check(screen.message_box.visible and screen.message_label.text == "Bye-bye, Oshawott!", "release: then bye-bye")
+	await _press(TPad.A)
+	await _frames(2)
+	check(not screen.busy and not screen.message_box.visible and icon.visible and icon.scale == Vector2.ONE and screen.box_slots[27].pokemon == null, "release: done, the slot empty and its icon back to its size")
+
+
+func _point_of(control: Control) -> Vector2:
+	return control.get_global_rect().get_center()
+
+
+func _push(target: Control, event: InputEvent) -> void:
+	target.get_viewport().push_input(event, true)
+
+
+func _mouse(target: Control, point: Vector2, pressed: bool) -> void:
+	if pressed:
+		target.get_viewport().notification(Node.NOTIFICATION_VP_MOUSE_ENTER)
+		var hover: InputEventMouseMotion = InputEventMouseMotion.new()
+		hover.position = point
+		hover.global_position = point
+		_push(target, hover)
+	var event: InputEventMouseButton = InputEventMouseButton.new()
+	event.button_index = MOUSE_BUTTON_LEFT
+	event.pressed = pressed
+	event.button_mask = MOUSE_BUTTON_MASK_LEFT if pressed else 0
+	event.position = point
+	event.global_position = point
+	_push(target, event)
+
+
+## A finger taps `point` of the screen (a press and a lift, as Godot turns a touch into the mouse).
+func _tap_at(target: Control, point: Vector2) -> void:
+	_mouse(target, point, true)
+	await _frames(1)
+	_mouse(target, point, false)
+	await _frames(2)
+
+
+## A tap on `control`; it is told the pointer is over it, as a button needs (the window has no real
+## pointer in a headless run).
+func _tap(target: Control, control: Control) -> void:
+	control.notification(Control.NOTIFICATION_MOUSE_ENTER)
+	await _tap_at(target, _point_of(control))
+	if is_instance_valid(control):
+		control.notification(Control.NOTIFICATION_MOUSE_EXIT)
+
+
+## A finger pressed on `from`, dragged to `to` and lifted there.
+func _drag(target: Control, from: Control, to: Control) -> void:
+	var start: Vector2 = _point_of(from)
+	var end: Vector2 = _point_of(to)
+	_mouse(target, start, true)
+	await _frames(1)
+	for step: int in range(1, 5):
+		var motion: InputEventMouseMotion = InputEventMouseMotion.new()
+		motion.position = start.lerp(end, float(step) / 4.0)
+		motion.global_position = motion.position
+		motion.relative = (end - start) / 4.0
+		motion.button_mask = MOUSE_BUTTON_MASK_LEFT
+		_push(target, motion)
+		await _frames(1)
+	_mouse(target, end, false)
+	await _frames(2)
+
+
+## Kuronia's scene by touch: the pad hidden, the hints (Y once, X in the bottom bar), the sounds of the
+## Options screen, and every path a finger takes: a slot's menu, the mode, dragging and tapping a
+## Pokémon to another slot and into the party, the green rectangle, the box arrows, the list, the
+## name's options, a release, and back.
+func _test_kuronia_touch() -> void:
+	var touch_boxes: TPokemonBoxes = TPokemonBoxes.new()
+	touch_boxes.put(0, 0, TPokemon.create("Eevee", 5))
+	touch_boxes.put(0, 1, TPokemon.create("Snivy", 5))
+	touch_boxes.put(0, 7, TPokemon.create("Tepig", 5))
+	var touch_party: TParty = TParty.new()
+	touch_party.add(TPokemon.create("Pikachu", 12))
+	var packed: PackedScene = load("res://addons/tessera_kuronia/screens/box/kuronia_box_screen.tscn") as PackedScene
+	var kuronia: TBoxScreen = packed.instantiate() as TBoxScreen
+	TGameScreens.push(get_root().get_tree(), kuronia, &"box", {"boxes": touch_boxes, "party": touch_party})
+	await _frames(3)
+	check(not kuronia.keeps_touch_pad and TTouchControls.hidden_by.has(kuronia._pad_reason()), "touch: the on-screen pad is hidden on the boxes")
+	var options: TOptionsScreen = (load("res://addons/tessera_pokebw2/screens/options/bw2_options_screen.tscn") as PackedScene).instantiate() as TOptionsScreen
+	check(kuronia.move_sound == options.move_sound and kuronia.choose_sound == options.choose_sound and kuronia.cancel_sound == options.close_sound and kuronia.close_sound == options.close_sound and kuronia.move_sound != null, "touch: the Options screen's sounds")
+	options.free()
+	var y_hints: int = 0
+	for label: Node in kuronia.find_children("*", "Label", true, false):
+		if (label as Label).text == "Y":
+			y_hints += 1
+	check(y_hints == 1 and kuronia.get_node_or_null(^"BottomBar/List") != null and kuronia.get_node_or_null(^"Box/ListButton") == null, "touch: Y is named once (the mode pill), X's box list is in the bottom bar")
+	await _tap(kuronia, kuronia.box_slots[1])
+	check(kuronia.index == 1 and kuronia.menu.is_open(), "touch: a tap on a Pokémon moves the cursor there and opens its menu")
+	await _tap_at(kuronia, Vector2(40, 20))
+	await _frames(2)
+	check(not kuronia.menu.is_open(), "touch: a tap outside the menu closes it")
+	await _tap(kuronia, kuronia.mode_button)
+	check(kuronia.mode == TBoxScreen.Mode.MOVE, "touch: the mode pill changes the mode")
+	await _drag(kuronia, kuronia.box_slots[0], kuronia.box_slots[2])
+	check(touch_boxes.at(0, 0) == null and touch_boxes.at(0, 2) != null and touch_boxes.at(0, 2).species == "Eevee" and kuronia.held.is_empty(), "touch: a Pokémon dragged to an empty slot is put there")
+	await _tap(kuronia, kuronia.box_slots[2])
+	check(kuronia.held.size() == 1, "touch: a tap lifts it")
+	await _tap(kuronia, kuronia.box_slots[1])
+	check(touch_boxes.at(0, 1).species == "Eevee" and touch_boxes.at(0, 2).species == "Snivy", "touch: a second tap on a Pokémon puts it down there, they change places")
+	await _drag(kuronia, kuronia.box_slots[7], kuronia.party_slots[1])
+	check(touch_party.size() == 2 and touch_party.at(1).species == "Tepig" and touch_boxes.at(0, 7) == null, "touch: dragged onto the party, it joins it")
+	await _tap(kuronia, kuronia.mode_button)
+	await _drag(kuronia, kuronia.box_slots[1], kuronia.box_slots[2])
+	check(kuronia.held.size() == 2 and kuronia.mode == TBoxScreen.Mode.MULTI, "touch: in the green mode a drag picks up the rectangle")
+	await _tap(kuronia, kuronia.box_slots[13])
+	check(touch_boxes.at(0, 13).species == "Eevee" and touch_boxes.at(0, 14).species == "Snivy" and kuronia.held.is_empty(), "touch: a tap puts the group down")
+	await _tap(kuronia, kuronia.mode_button)
+	check(kuronia.mode == TBoxScreen.Mode.SELECT, "touch: back to the red mode")
+	await _tap(kuronia, kuronia.next_button)
+	check(kuronia.box == 1, "touch: the right arrow goes to the next box")
+	await _tap(kuronia, kuronia.previous_button)
+	check(kuronia.box == 0, "touch: the left arrow to the one before")
+	await _tap(kuronia, kuronia.list_button)
+	check(kuronia.box_list.visible, "touch: X's button opens the box list")
+	await _tap(kuronia, kuronia.box_list_grid.get_child(3) as Control)
+	check(not kuronia.box_list.visible and kuronia.box == 3, "touch: a tap on a box goes there")
+	await _tap(kuronia, kuronia.list_button)
+	await _tap_at(kuronia, Vector2(620, 20))
+	check(not kuronia.box_list.visible and kuronia.box == 3, "touch: a tap outside the list closes it")
+	await _tap(kuronia, kuronia.previous_button)
+	await _tap(kuronia, kuronia.previous_button)
+	await _tap(kuronia, kuronia.previous_button)
+	await _tap(kuronia, kuronia.header_button)
+	check(kuronia.area == TBoxScreen.Area.HEADER and kuronia.menu.is_open() and kuronia.menu.entries.size() == 3, "touch: the box's name opens its options")
+	await _tap(kuronia, kuronia.menu.buttons[1])
+	await _frames(2)
+	check(kuronia.wallpaper_picker.visible, "touch: the Wallpaper entry opens the picker")
+	await _tap(kuronia, kuronia.wallpaper_picker_grid.get_child(5) as Control)
+	check(kuronia.wallpaper_picker.visible and kuronia.wallpaper_index == 5 and touch_boxes.wallpaper(0) == 0, "touch: a tap on a wallpaper shows it")
+	await _tap(kuronia, kuronia.wallpaper_picker_grid.get_child(5) as Control)
+	await _frames(2)
+	check(not kuronia.wallpaper_picker.visible and touch_boxes.wallpaper(0) == 5, "touch: a second tap keeps it")
+	await _tap(kuronia, kuronia.box_slots[13])
+	await _tap(kuronia, kuronia.menu.buttons[2])
+	await _frames(2)
+	check(kuronia.message_box.visible and kuronia.menu.is_open() and kuronia.menu.entries.size() == 2, "touch: Release asks Yes / No")
+	await _tap(kuronia, kuronia.menu.buttons[0])
+	await _frames(125)
+	check(kuronia.message_box.visible and touch_boxes.at(0, 13) == null, "touch: Yes releases it after the animation")
+	await _tap_at(kuronia, Vector2(300, 200))
+	await _tap_at(kuronia, Vector2(300, 200))
+	await _frames(2)
+	check(not kuronia.busy and not kuronia.message_box.visible, "touch: a tap closes each message")
+	await _tap(kuronia, kuronia.back_button)
+	await _frames(2)
+	check(not is_instance_valid(kuronia) or kuronia.is_closing or not kuronia.is_inside_tree(), "touch: Back closes the boxes")
+	TGameScreens.close_all()
+	await _frames(2)

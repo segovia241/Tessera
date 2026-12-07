@@ -8,6 +8,11 @@
 [ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/box/wallpaper_00.png" id="6"]
 [ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="7"]
 [ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_green_small.ttf" id="8"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/select1.ogg" id="se_select1"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/decide1.ogg" id="se_decide1"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/cancel1.ogg" id="se_cancel1"]
+
+[sub_resource type="StyleBoxEmpty" id="touch"]
 
 [sub_resource type="StyleBoxFlat" id="panel"]
 bg_color = Color(0.96, 0.96, 0.97, 1)
@@ -41,7 +46,7 @@ corner_detail = 1
 default_font = ExtResource("7")
 default_font_size = 26
 
-[node name="BoxScreen" type="Control" node_paths=PackedStringArray("party_slots", "box_slots", "wallpaper", "box_name_label", "box_header", "mode_label", "hint_label", "info_sprite", "info_name", "info_level", "info_types", "info_item", "info_ability", "info_nature", "held_layer", "menu", "box_list", "box_list_grid", "message_box", "message_label")]
+[node name="BoxScreen" type="Control" node_paths=PackedStringArray("party_slots", "box_slots", "wallpaper", "box_name_label", "box_header", "mode_label", "hint_label", "info_sprite", "info_name", "info_level", "info_types", "info_item", "info_ability", "info_nature", "held_layer", "menu", "box_list", "box_list_grid", "mode_button", "previous_button", "next_button", "header_button", "message_box", "message_label")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -69,6 +74,14 @@ menu = NodePath("Stage/Menu")
 box_list = NodePath("BoxList")
 box_list_grid = NodePath("BoxList/Grid")
 message_box = NodePath("Stage/Message")
+mode_button = NodePath("Stage/ModeTouch")
+previous_button = NodePath("Stage/Box/Header/PreviousTouch")
+next_button = NodePath("Stage/Box/Header/NextTouch")
+header_button = NodePath("Stage/Box/Header/NameTouch")
+move_sound = ExtResource("se_select1")
+choose_sound = ExtResource("se_decide1")
+cancel_sound = ExtResource("se_cancel1")
+close_sound = ExtResource("se_cancel1")
 message_label = NodePath("Stage/Message/Text")
 
 [node name="Stage" type="Control" parent="."]
@@ -103,6 +116,21 @@ theme_override_colors/font_shadow_color = Color(0.2, 0.2, 0.26, 1)
 theme_override_fonts/font = ExtResource("7")
 theme_override_font_sizes/font_size = 26
 text = "BOX_MODE_SELECT"
+
+[node name="ModeTouch" type="Button" parent="Stage"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 84.0
+offset_bottom = 18.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("touch")
+theme_override_styles/hover = SubResource("touch")
+theme_override_styles/pressed = SubResource("touch")
+theme_override_styles/hover_pressed = SubResource("touch")
+theme_override_styles/focus = SubResource("touch")
+theme_override_styles/disabled = SubResource("touch")
+flat = true
 
 [node name="Hint" type="Label" parent="Stage"]
 layout_mode = 0
@@ -229,6 +257,51 @@ theme_override_colors/font_shadow_color = Color(0.78, 0.78, 0.8, 1)
 theme_override_fonts/font = ExtResource("7")
 theme_override_font_sizes/font_size = 26
 text = ">"
+
+[node name="PreviousTouch" type="Button" parent="Stage/Box/Header"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 14.0
+offset_bottom = 19.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("touch")
+theme_override_styles/hover = SubResource("touch")
+theme_override_styles/pressed = SubResource("touch")
+theme_override_styles/hover_pressed = SubResource("touch")
+theme_override_styles/focus = SubResource("touch")
+theme_override_styles/disabled = SubResource("touch")
+flat = true
+
+[node name="NameTouch" type="Button" parent="Stage/Box/Header"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 0.0
+offset_right = 154.0
+offset_bottom = 19.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("touch")
+theme_override_styles/hover = SubResource("touch")
+theme_override_styles/pressed = SubResource("touch")
+theme_override_styles/hover_pressed = SubResource("touch")
+theme_override_styles/focus = SubResource("touch")
+theme_override_styles/disabled = SubResource("touch")
+flat = true
+
+[node name="NextTouch" type="Button" parent="Stage/Box/Header"]
+layout_mode = 0
+offset_left = 154.0
+offset_top = 0.0
+offset_right = 168.0
+offset_bottom = 19.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("touch")
+theme_override_styles/hover = SubResource("touch")
+theme_override_styles/pressed = SubResource("touch")
+theme_override_styles/hover_pressed = SubResource("touch")
+theme_override_styles/focus = SubResource("touch")
+theme_override_styles/disabled = SubResource("touch")
+flat = true
 
 [node name="Grid" type="GridContainer" parent="Stage/Box"]
 layout_mode = 0

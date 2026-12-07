@@ -3,8 +3,10 @@ extends TGameScreen
 ## The capture zones of the run (`TBw2CaptureZones`) and their state: not visited, pending, caught
 ## (with the Pokémon) or failed (the first encounter defeated, fled or lost). Screen id
 ## `capture_zones`; the pause menu lists it while the Nuzlocke is on. One row (`row_scene`) per zone,
-## `visible_rows` at a time; up and down scroll, cancel or `back_button` (touch) closes. The design is the scene's; the script
-## fills the nodes it is given and skips the ones left empty.
+## `visible_rows` at a time; up and down scroll, cancel or `back_button` (touch) closes. By touch a
+## finger dragged on the rows scrolls them (a row for every `drag_step` pixels, the list following
+## the finger) and the mouse wheel scrolls too. The design is the scene's; the script fills the nodes
+## it is given and skips the ones left empty.
 
 ## Where the rows go; what it holds in the scene (sample rows) is removed when the screen opens.
 @export var rows: Container
@@ -18,14 +20,18 @@ extends TGameScreen
 @export var more_below: CanvasItem
 ## Closes the screen when pressed: the way back on a touch screen, where the pad is hidden.
 @export var back_button: BaseButton
+## Pixels a finger drags on the rows to scroll one row; 0 takes a row's height.
+@export var drag_step: float = 0.0
 @export_group("Sounds")
+## Played when the list scrolls (the pad, a drag or the wheel); closing plays `close_sound`.
 @export var move_sound: AudioStream
 @export_group("")
 
 var zones: PackedStringArray = PackedStringArray()
 var first: int = 0
 var row_nodes: Array[TBw2ZoneRow] = []
-var _player: AudioStreamPlayer = null
+var _dragging: bool = false
+var _drag_rest: float = 0.0
 
 
 func _opened() -> void:
@@ -91,10 +97,49 @@ func show_from(index: int) -> void:
 func scroll(step: int) -> void:
 	var before: int = first
 	show_from(first + step)
-	if first != before and move_sound != null:
-		if _player == null:
-			_player = AudioStreamPlayer.new()
-			_player.bus = &"SFX" if AudioServer.get_bus_index(&"SFX") >= 0 else &"Master"
-			add_child(_player)
-		_player.stream = move_sound
-		_player.play()
+	if first != before:
+		TAudio.play_ui(move_sound)
+
+
+func _input(event: InputEvent) -> void:
+	if is_closing or not is_top() or rows == null:
+		return
+	var button: InputEventMouseButton = event as InputEventMouseButton
+	if button != null:
+		if not button.pressed or not rows.get_global_rect().has_point(button.position):
+			_dragging = false
+			return
+		match button.button_index:
+			MOUSE_BUTTON_LEFT:
+				_dragging = true
+				_drag_rest = 0.0
+			MOUSE_BUTTON_WHEEL_UP:
+				scroll(-1)
+				get_viewport().set_input_as_handled()
+			MOUSE_BUTTON_WHEEL_DOWN:
+				scroll(1)
+				get_viewport().set_input_as_handled()
+		return
+	var motion: InputEventMouseMotion = event as InputEventMouseMotion
+	if motion != null and _dragging:
+		drag(motion.relative.y)
+		get_viewport().set_input_as_handled()
+
+
+## A finger dragged `pixels` down (negative: up) on the rows: the list follows it a row at a time.
+func drag(pixels: float) -> void:
+	var step: float = drag_step if drag_step > 0.0 else _row_height()
+	_drag_rest += pixels
+	while _drag_rest >= step:
+		_drag_rest -= step
+		scroll(-1)
+	while _drag_rest <= -step:
+		_drag_rest += step
+		scroll(1)
+
+
+func _row_height() -> float:
+	if row_nodes.is_empty():
+		return 24.0
+	var gap: float = float(rows.get_theme_constant(&"separation")) if rows is BoxContainer else 0.0
+	return maxf(1.0, row_nodes[0].size.y + gap)

@@ -4,6 +4,8 @@
 [ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear_bold.ttf" id="bold"]
 [ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/zones/kuronia_zone_row.tscn" id="row"]
 [ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/capture_zones/t_bw2_zones_screen.gd" id="script"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/select1.ogg" id="se_select1"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/cancel1.ogg" id="se_cancel1"]
 
 [sub_resource type="StyleBoxEmpty" id="touch_empty"]
 
@@ -29,6 +31,8 @@ count_label = NodePath("TopBar/Count")
 more_above = NodePath("MoreAbove")
 more_below = NodePath("MoreBelow")
 back_button = NodePath("BottomBar/Back")
+move_sound = ExtResource("se_select1")
+close_sound = ExtResource("se_cancel1")
 
 [node name="Background" type="ColorRect" parent="."]
 layout_mode = 0

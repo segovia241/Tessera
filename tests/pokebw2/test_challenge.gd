@@ -679,7 +679,62 @@ func _test_zones_screen() -> void:
 	check(screen.first == 1 and screen.more_above.visible, "zones: down scrolls")
 	screen.queue_free()
 	await process_frame
+	await _test_zones_touch(SCENE)
 	TSave.new_game()
+
+
+## The zones by touch, opened as the game opens them: the pad hidden, the Options screen's sounds, a
+## finger dragged up and down on the rows scrolls them, the wheel too, and the back button closes.
+func _test_zones_touch(scene: String) -> void:
+	var screen: TBw2ZonesScreen = (load(scene) as PackedScene).instantiate() as TBw2ZonesScreen
+	TGameScreens.push(root.get_tree(), screen, TBw2CaptureZones.SCREEN_ID, {})
+	await process_frame
+	await process_frame
+	check(TTouchControls.hidden_by.has(screen._pad_reason()), "zones touch: the on-screen pad is hidden")
+	var options: TOptionsScreen = (load("res://addons/tessera_pokebw2/screens/options/bw2_options_screen.tscn") as PackedScene).instantiate() as TOptionsScreen
+	check(screen.move_sound != null and screen.move_sound == options.move_sound and screen.close_sound == options.close_sound, "zones touch: the Options screen's sounds")
+	options.free()
+	var viewport: Viewport = screen.get_viewport()
+	viewport.notification(Node.NOTIFICATION_VP_MOUSE_ENTER)
+	var start: Vector2 = screen.rows.get_global_rect().get_center()
+	var step: float = screen.row_nodes[0].size.y + float(screen.rows.get_theme_constant(&"separation"))
+	_zones_mouse(viewport, start, true)
+	for i: int in 4:
+		var motion: InputEventMouseMotion = InputEventMouseMotion.new()
+		motion.position = start - Vector2(0, step * 0.5 * float(i + 1))
+		motion.global_position = motion.position
+		motion.relative = Vector2(0, -step * 0.5)
+		motion.button_mask = MOUSE_BUTTON_MASK_LEFT
+		viewport.push_input(motion, true)
+		await process_frame
+	_zones_mouse(viewport, start - Vector2(0, step * 2.0), false)
+	check(screen.first == 2, "zones touch: a finger dragged up two rows shows two rows further (%d)" % screen.first)
+	var wheel: InputEventMouseButton = InputEventMouseButton.new()
+	wheel.button_index = MOUSE_BUTTON_WHEEL_UP
+	wheel.pressed = true
+	wheel.position = start
+	wheel.global_position = start
+	viewport.push_input(wheel, true)
+	check(screen.first == 1, "zones touch: the wheel scrolls back")
+	screen.back_button.notification(Control.NOTIFICATION_MOUSE_ENTER)
+	var back: Vector2 = screen.back_button.get_global_rect().get_center()
+	_zones_mouse(viewport, back, true)
+	await process_frame
+	_zones_mouse(viewport, back, false)
+	await process_frame
+	check(not is_instance_valid(screen) or screen.is_closing or not screen.is_inside_tree(), "zones touch: a tap on Back closes the screen")
+	TGameScreens.close_all()
+	await process_frame
+
+
+func _zones_mouse(viewport: Viewport, point: Vector2, pressed: bool) -> void:
+	var event: InputEventMouseButton = InputEventMouseButton.new()
+	event.button_index = MOUSE_BUTTON_LEFT
+	event.pressed = pressed
+	event.button_mask = MOUSE_BUTTON_MASK_LEFT if pressed else 0
+	event.position = point
+	event.global_position = point
+	viewport.push_input(event, true)
 
 
 func _with_seed(value: int, species: String, area: String) -> String:

@@ -109,7 +109,12 @@ drawn with PixelMath, 24x24, its key written in the button by `shortcut_button_k
 hides without the Nuzlocke and L does nothing then. The template's B2W2 pause menu has the same: L
 and a pill "Zonas" with its key in the bottom band, between the description and Back
 (`Stage/Info/Zones`, text `BW2_ZONES_SHORT`). Up and down
-scroll the zones, B closes.
+scroll the zones, B closes. By touch (the pad is hidden there, as on every screen) a finger dragged
+on the rows scrolls them a row for every row's height it travels (`drag_step`, 0 takes the row's
+height plus the gap), the list following the finger; the mouse wheel scrolls a row; the bottom bar's
+Volver is a button (`back_button`). Kuronia's scene plays the Options screen's sounds: `select1` when
+the list scrolls (`move_sound`, on the UI bus through `TAudio.play_ui`) and `cancel1` on closing
+(`close_sound`). Test: `tests/pokebw2/test_challenge.gd` (`_test_zones_touch`).
 
 ### The rules
 
