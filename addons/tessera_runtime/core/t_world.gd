@@ -20,6 +20,9 @@ var motion_table: TMotion
 var seed: int = 0
 var frame: int = 0
 var players_pass_through: bool = true
+## While on, only the players' actors are updated: the others (people, wild Pokémon) do not decide
+## anything new, a step already started ends. Set by the map from `TGameScreens.field_paused`.
+var others_paused: bool = false
 
 var _actors: Array[TActor] = []
 var _by_id: Dictionary[int, TActor] = {}
@@ -380,10 +383,12 @@ func tick() -> void:
 		i += 1
 		if actor.removed:
 			continue
-		if actor.controller != null and not actor.controller.paused:
+		var frozen: bool = others_paused and not actor.is_player
+		if actor.controller != null and not actor.controller.paused and not frozen:
 			actor.controller.update(self, actor)
-		for c: TActorComponent in actor.components:
-			c.tick(self, actor)
+		if not frozen:
+			for c: TActorComponent in actor.components:
+				c.tick(self, actor)
 		if actor.motion >= 0:
 			_advance(actor)
 	_ticking = false

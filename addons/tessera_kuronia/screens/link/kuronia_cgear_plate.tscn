@@ -6,9 +6,9 @@
 [ext_resource type="LabelSettings" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_text_light.tres" id="text"]
 
 [node name="KuroniaCGearPlate" type="Button" node_paths=PackedStringArray("name_label", "detail_label", "selected_frame", "disabled_frame")]
-custom_minimum_size = Vector2(360, 144)
-offset_right = 360.0
-offset_bottom = 144.0
+custom_minimum_size = Vector2(180, 72)
+offset_right = 180.0
+offset_bottom = 72.0
 focus_mode = 0
 flat = true
 script = ExtResource("row")
@@ -22,7 +22,6 @@ texture_filter = 1
 layout_mode = 0
 offset_right = 180.0
 offset_bottom = 72.0
-scale = Vector2(2, 2)
 mouse_filter = 2
 texture = ExtResource("plate")
 
@@ -32,16 +31,16 @@ texture_filter = 1
 layout_mode = 0
 offset_right = 180.0
 offset_bottom = 72.0
-scale = Vector2(2, 2)
 mouse_filter = 2
 texture = ExtResource("plate_selected")
 
 [node name="Name" type="Label" parent="."]
 layout_mode = 0
-offset_left = 32.0
-offset_top = 42.0
-offset_right = 328.0
-offset_bottom = 102.0
+offset_left = 16.0
+offset_top = 24.0
+offset_right = 312.0
+offset_bottom = 72.0
+scale = Vector2(0.5, 0.5)
 mouse_filter = 2
 text = "LINK_MENU_HOST"
 label_settings = ExtResource("text")
@@ -52,10 +51,11 @@ uppercase = true
 [node name="Detail" type="Label" parent="."]
 auto_translate_mode = 2
 layout_mode = 0
-offset_left = 32.0
-offset_top = 92.0
-offset_right = 328.0
-offset_bottom = 116.0
+offset_left = 16.0
+offset_top = 46.0
+offset_right = 312.0
+offset_bottom = 74.0
+scale = Vector2(0.5, 0.5)
 mouse_filter = 2
 label_settings = ExtResource("text")
 horizontal_alignment = 1
@@ -68,6 +68,5 @@ texture_filter = 1
 layout_mode = 0
 offset_right = 180.0
 offset_bottom = 72.0
-scale = Vector2(2, 2)
 mouse_filter = 2
 texture = ExtResource("plate")

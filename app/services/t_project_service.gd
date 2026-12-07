@@ -12,6 +12,12 @@ const BASE_TEMPLATE: String = "res://templates/game_base"
 const RUNTIME_ADDON: String = "res://addons/tessera_runtime"
 const RUNTIME_DEST: String = "addons/tessera_runtime"
 const BUNDLES_DIR: String = "res://app/bundles"
+## The WebRTC plugin (webrtc-native), copied into the games of a template with `webrtc: true`. The
+## app has it once `tools/build/fetch_webrtc_native.sh` has put it in the repository (ignored by
+## git); without it such a project is made without internet rooms, as before.
+const WEBRTC_SOURCE: String = "res://addons/webrtc_native"
+const WEBRTC_DEST: String = "addons/webrtc_native"
+const WEBRTC_EXTENSION: String = "webrtc_native.gdextension"
 const SKIPPED_DIRS: Array[String] = [".godot", ".import", ".git"]
 const TEMPLATE_MARKERS: Array[String] = [".gdignore"]
 ## The templates packed for builds without the source tree (`write_bundle`).
@@ -148,12 +154,26 @@ func create_project(project_name: String, parent_dir: String, overlays: Array = 
 	if err == OK:
 		err = write_draw_mode(dest.path_join("project.godot"), draw_mode)
 	if err == OK:
+		err = register_extensions(dest)
+	if err == OK:
 		TScreenEject.eject(dest, TScreenEject.screens_for(screens), art)
 	if err != OK:
 		last_error = tr("APP_ERR_WRITE_PROJECT").format({"error": error_string(err)})
 		_discard_partial(dest, created)
 		return {}
 	return register(dest, project_name.strip_edges())
+
+
+## Lists the project's GDExtensions (the WebRTC plugin) in `.godot/extension_list.cfg`, as the Godot
+## editor does on its first import, so the game loads them without being opened in it first.
+static func register_extensions(dest: String) -> Error:
+	var extension: String = WEBRTC_DEST.path_join(WEBRTC_EXTENSION)
+	if not FileAccess.file_exists(dest.path_join(extension)):
+		return OK
+	var err: Error = DirAccess.make_dir_recursive_absolute(dest.path_join(".godot"))
+	if err != OK:
+		return err
+	return _write_text(dest.path_join(".godot/extension_list.cfg"), "res://%s\n" % extension)
 
 
 static func _discard_partial(dest: String, created: bool) -> void:

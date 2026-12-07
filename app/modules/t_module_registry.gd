@@ -142,6 +142,10 @@ func project_templates() -> Array[Dictionary]:
 		for t: Dictionary in m.project_templates():
 			var entry: Dictionary = t.duplicate()
 			entry["module"] = m.id
+			if bool(entry.get("webrtc", false)):
+				var overlays: Array = (entry.get("overlays", []) as Array).duplicate()
+				overlays.append([TProjectService.WEBRTC_SOURCE, TProjectService.WEBRTC_DEST])
+				entry["overlays"] = overlays
 			result.append(entry)
 	return result
 

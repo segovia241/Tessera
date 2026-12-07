@@ -511,6 +511,14 @@ is: closing in two steps would delay every session's end.
 
 #### Adding webrtc-native to a game
 
+A module's project template with `webrtc: true` (Kuronia's) does it when the project is made:
+`TModuleRegistry.project_templates` adds `TProjectService.WEBRTC_SOURCE` (`res://addons/webrtc_native`,
+put in the repository by `tools/build/fetch_webrtc_native.sh`, ignored by git) to the template's
+overlays, and `TProjectService.register_extensions` writes `.godot/extension_list.cfg`, so the game
+loads it without being opened in the editor first. Without the plugin in the repository the project
+is made without it. `tools/build/build_bundles.gd` packs every overlay, so an exported app with the
+plugin fetched carries it in `app/bundles` (about 88 MB, every platform's library). By hand:
+
 1. Download the official `webrtc-native` release (tested with 1.2.2-stable, the
    `godot-extension-webrtc` archive) from the godot-webrtc-native GitHub releases or the Asset
    Library, and copy its `webrtc_native/` folder (the one holding `webrtc_native.gdextension` and

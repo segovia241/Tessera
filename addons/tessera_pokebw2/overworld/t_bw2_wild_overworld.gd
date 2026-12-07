@@ -176,6 +176,8 @@ func _warm_step() -> void:
 
 ## One tick: Pokémon that went too far or stayed too long go, and every `SPAWN_TICKS` one may come.
 func tick() -> void:
+	if TGameScreens.field_paused():
+		return
 	ticks += 1
 	var player: TesseraPlayer = TBw2Encounters.local_player(map)
 	if player == null or player.actor == null:
@@ -347,7 +349,7 @@ func _drop_rustle(rustle: TBw2WildRustle) -> void:
 ## Starts the battle of the Pokémon hidden in rustling grass the local player stepped into.
 func encounter_rustle(rustle: TBw2WildRustle) -> bool:
 	var player: TesseraPlayer = TBw2Encounters.local_player(map)
-	if rustle == null or player == null or TBw2Encounters.is_busy() or TBw2WildBattle.is_running():
+	if rustle == null or player == null or TBw2Encounters.is_busy() or TBw2WildBattle.is_running() or TGameScreens.field_paused():
 		return false
 	var behavior: int = map.grid.behavior_at(rustle.cell)
 	var context: Dictionary = TBw2Encounters.make_context(map, behavior, rustle.kind, false, TBw2Encounters.table_id(map))
@@ -387,7 +389,7 @@ func wild_at(cell: Vector2i) -> TBw2WildActor:
 ## Starts the battle of `one` with the local player; it leaves the map.
 func encounter(one: TBw2WildActor) -> bool:
 	var player: TesseraPlayer = TBw2Encounters.local_player(map)
-	if one == null or player == null or TBw2Encounters.is_busy() or TBw2WildBattle.is_running():
+	if one == null or player == null or TBw2Encounters.is_busy() or TBw2WildBattle.is_running() or TGameScreens.field_paused():
 		return false
 	var behavior: int = map.grid.behavior_at(one.actor.cell)
 	var context: Dictionary = TBw2Encounters.make_context(map, behavior, one.kind, false, TBw2Encounters.table_id(map))

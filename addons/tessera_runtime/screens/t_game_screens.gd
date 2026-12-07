@@ -143,6 +143,15 @@ static func any_open() -> bool:
 	return not _stack.is_empty()
 
 
+## Whether an open screen freezes the field (`TGameScreen.pauses_field`).
+static func field_paused() -> bool:
+	_prune()
+	for screen: TGameScreen in _stack:
+		if screen.pauses_field:
+			return true
+	return false
+
+
 ## True for a couple of frames after the last screen closed, so the press that closed it does not
 ## also act on the map (reopen the menu, start a talk).
 static func just_closed() -> bool:

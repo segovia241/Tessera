@@ -119,25 +119,7 @@ KURONIA_CGEAR_LAN,Local,Red local
 KURONIA_CGEAR_HINT_JOIN,Join a room by typing its address.,Únete a una sala escribiendo su dirección.
 KURONIA_CGEAR_HINT_INTERNET,Open a room on the internet or join one with its code.,Crea una sala en internet o únete a una con su código.
 KURONIA_CGEAR_HINT_LAN,Open a room or join one on this network.,Crea una sala o únete a una de esta red.
-KURONIA_CGEAR_HINT_CLOSE,Turn the C-Gear off.,Apaga el C-Gear.
 KURONIA_CGEAR_LAN_TITLE,Local network,Red local
 KURONIA_CGEAR_INTERNET_TITLE,Internet,Internet
 KURONIA_CGEAR_ENTER_CODE,Enter a code,Poner un código
-KURONIA_CGEAR_HINT_SKIN,Change the C-Gear's background.,Cambia el fondo del C-Gear.
-KURONIA_CGEAR_SKIN_CLASSIC,Classic,Clásico
-KURONIA_CGEAR_SKIN_PIKACHU,Pikachu,Pikachu
-KURONIA_CGEAR_SKIN_MINCCINO,Minccino,Minccino
-KURONIA_CGEAR_SKIN_MUNNA,Munna,Munna
-KURONIA_CGEAR_SKIN_PURRLOIN,Purrloin,Purrloin
-KURONIA_CGEAR_SKIN_AUDINO_CENTER,Audino,Audino
-KURONIA_CGEAR_SKIN_CROAGUNK,Croagunk,Croagunk
-KURONIA_CGEAR_SKIN_PIPLUP,Piplup,Piplup
-KURONIA_CGEAR_SKIN_VENUSAUR,Venusaur,Venusaur
-KURONIA_CGEAR_SKIN_CHARIZARD,Charizard,Charizard
-KURONIA_CGEAR_SKIN_BLASTOISE,Blastoise,Blastoise
-KURONIA_CGEAR_SKIN_VICTINI,Victini,Victini
-KURONIA_CGEAR_SKIN_PORYGON_Z,Porygon-Z,Porygon-Z
-KURONIA_CGEAR_SKIN_POKEMON_CAFE,Pokémon Café,Pokémon Café
-KURONIA_CGEAR_SKIN_RESHIRAM,Reshiram,Reshiram
-KURONIA_CGEAR_SKIN_ZEKROM,Zekrom,Zekrom
-KURONIA_CGEAR_SKIN_WORLDS_2011,Worlds 2011,Mundial 2011
+KURONIA_CGEAR_NO_INTERNET,Internet is not available in this version.,Internet no disponible en esta versión.

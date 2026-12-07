@@ -1,4 +1,4 @@
-[gd_scene load_steps=40 format=3]
+[gd_scene load_steps=41 format=3]
 
 [ext_resource type="Script" path="res://addons/tessera_runtime/screens/name_input/t_name_input_screen.gd" id="1"]
 [ext_resource type="Theme" path="res://addons/tessera_pokebw2/screens/name_input/bw2_name_input_theme.tres" id="2"]
@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/name_input/name_bar.png" id="13"]
 [ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/name_input/cursor_left.png" id="14"]
 [ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/name_input/cursor_right.png" id="15"]
+[ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/art/bw2/ui/name_input/button.png" id="16"]
 [ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/art/bw2/ui/name_input/select.ogg" id="s0"]
 [ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/art/bw2/ui/name_input/decide.ogg" id="s1"]
 [ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/art/bw2/ui/name_input/delete.ogg" id="s2"]
@@ -128,7 +129,7 @@ animations = [{
 "speed": 60.0
 }]
 
-[node name="Bw2NameInputScreen" type="Control" node_paths=PackedStringArray("prompt_label", "counter_label", "slots", "field", "field_label", "field_caret", "picture_rect", "picture_holder", "picture_button", "board_holder", "tabs", "sound_player", "cursor")]
+[node name="Bw2NameInputScreen" type="Control" node_paths=PackedStringArray("prompt_label", "counter_label", "slots", "field", "field_label", "field_caret", "picture_rect", "picture_holder", "picture_button", "cancel_button", "board_holder", "tabs", "sound_player", "cursor")]
 custom_minimum_size = Vector2(640, 360)
 layout_mode = 3
 anchors_preset = 15
@@ -149,6 +150,7 @@ field_caret = NodePath("Field/Caret")
 picture_rect = NodePath("PictureHolder/Picture")
 picture_holder = NodePath("PictureHolder")
 picture_button = NodePath("PictureHolder/Button")
+cancel_button = NodePath("Cancel")
 pages = Array[ExtResource("11")]([ExtResource("7"), ExtResource("8"), ExtResource("9"), ExtResource("10")])
 board_holder = NodePath("Boards")
 boards = Dictionary[StringName, PackedScene]({
@@ -289,6 +291,37 @@ offset_right = 304.0
 offset_bottom = 360.0
 mouse_filter = 2
 theme_override_constants/separation = 0
+
+[node name="Cancel" type="TextureButton" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 6.0
+offset_top = 312.0
+offset_right = 78.0
+offset_bottom = 360.0
+focus_mode = 0
+
+[node name="Frame" type="NinePatchRect" parent="Cancel"]
+layout_mode = 1
+anchor_right = 0.5
+anchor_bottom = 0.5
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("16")
+patch_margin_left = 4
+patch_margin_right = 4
+
+[node name="Label" type="Label" parent="Cancel"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -2.0
+offset_bottom = -2.0
+theme_type_variation = &"Bw2NameInputButtonLabel"
+text = "NAME_INPUT_CANCEL"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
 
 [node name="Cursor" type="Control" parent="."]
 layout_mode = 0

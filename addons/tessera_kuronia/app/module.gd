@@ -88,6 +88,7 @@ func project_templates() -> Array[Dictionary]:
 	template["id"] = TEMPLATE_ID
 	template["name"] = "Pokémon Kuronia"
 	template["description"] = description
+	template["webrtc"] = true
 	var overlays: Array = template.get("overlays", []) as Array
 	overlays.append([FOLDER, "addons/tessera_kuronia"])
 	overlays.append([FOLDER.path_join("template"), "."])

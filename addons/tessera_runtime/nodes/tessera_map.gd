@@ -439,6 +439,7 @@ func local_to_cell(point: Vector2) -> Vector2i:
 func tick() -> void:
 	for player: TesseraPlayer in _players:
 		player.poll_input()
+	world.others_paused = TGameScreens.field_paused()
 	world.tick()
 	for node: TesseraActor in _actor_nodes:
 		node.sync_view()

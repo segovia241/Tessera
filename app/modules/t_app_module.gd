@@ -78,6 +78,10 @@ func create_event_panel(_map: TEditorMap, _event: TMapEvent, _edit: Callable, _p
 	return null
 
 
+## The project templates this module offers: {`id`, `name`, `description`, `overlays` ([source,
+## folder] pairs), `screens`, `art`, `settings`, `remove`, `webrtc`}. `webrtc: true` gives the game
+## the WebRTC plugin (internet rooms and codes): `TModuleRegistry` adds `TProjectService.WEBRTC_SOURCE`
+## to its overlays when the app has it.
 func project_templates() -> Array[Dictionary]:
 	return []
 
