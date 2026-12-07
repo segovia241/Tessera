@@ -177,6 +177,26 @@ Exports: `previews`, `message_label`, `choices`, `yes_button`, `no_button`, `yes
 `no_selected_frame`, `busy_mark`, `slot`, `saving_seconds`, `done_seconds`,
 `always_ask_overwrite`, and the message keys. `TStartMenu` entry `save` at order 80.
 
+A look with more on screen (Sword / Shield's save screen, Kuronia's) fills these too, each skipped
+when left empty:
+
+- `save_previews`: nodes placed by hand in the scene that are shown the game being played with
+  `show_save(slot_info)`, as the registered previews are (a row of six party slots). They are
+  shown besides the previews built into `previews`; a scene without `previews` shows only these.
+- `date_label`, `clock_label`: today's date and the time of day, refreshed each minute while the
+  screen is open; `play_time_label`: the play time (`H:MM`, as `TStateSavePreview.time_text`);
+  `place_label`: the map's place name (hidden when the map has none).
+- `last_saved_group`, `last_saved_date_label`, `last_saved_clock_label`: the slot's save, hidden on
+  a first save, set to now once the game is saved.
+- `yes_labels`, `no_labels` with `ask_yes_key`, `ask_no_key`, `overwrite_yes_key`,
+  `overwrite_no_key`: the answers' texts by question (one label for each look of a button, normal
+  and selected); an empty key leaves the scene's text.
+- `date_key` (`SAVE_DATE`: `{month}/{day}/{year}` in English, `{day}/{month}/{year}` in Spanish) and
+  `clock_key` (`SAVE_CLOCK`: `{hour}:{minute}`, 24 hours). `TSaveScreen.date_text(unix, key)` formats
+  a time in the player's time zone.
+
+B2W2 has none of these: its save screen shows the "Saved Game" panel with the previews only.
+
 B2W2 version: not opaque (the map stays visible), the "Saved Game" panel of the user's sheet
 (text removed) with the previews, the message in the Emerald message frame (the module's message
 box uses Emerald's frame and the Power Green font) and a yes/no box with Emerald's cursor.

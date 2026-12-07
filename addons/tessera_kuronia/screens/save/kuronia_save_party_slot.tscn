@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/save/ball_slot.png" id="r1"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/common/kuronia_pokemon_picture.tscn" id="r2"]
+
+[node name="KuroniaSavePartySlot" type="Control"]
+custom_minimum_size = Vector2(44, 48)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 44.0
+offset_bottom = 48.0
+mouse_filter = 2
+
+[node name="Ball" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 32.0
+offset_right = 38.0
+offset_bottom = 48.0
+mouse_filter = 2
+texture = ExtResource("r1")
+
+[node name="Picture" parent="." instance=ExtResource("r2")]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 10.0
+offset_right = 38.0
+offset_bottom = 42.0

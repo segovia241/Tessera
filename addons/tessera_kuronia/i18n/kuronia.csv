@@ -96,3 +96,17 @@ KURONIA_NPC_SNOW_HIKER,"That little cave keeps the wind off. Rest a while before
 KURONIA_NPC_SNOW_FISHER,"I cut a hole in the ice at dawn. Nothing bites yet, but the quiet is worth it.","Abrí un agujero en el hielo al amanecer. Aún no pica nada, pero esta calma lo vale."
 KURONIA_NPC_SNOW_BACKPACKER,"This old fir has stood here longer than anyone remembers. I always stop to greet it.","Este abeto viejo lleva aquí más de lo que nadie recuerda. Siempre paro a saludarlo."
 KURONIA_NPC_SNOW_WALKER,"Watch your step on the ledges. The snow hides the edge!","Cuidado en las cornisas. ¡La nieve esconde el borde!"
+KURONIA_SAVE_TITLE,Save,Guardar
+KURONIA_SAVE_CURRENT_TIME,Current time,Hora actual
+KURONIA_SAVE_CURRENT_PLACE,Current location,Ubicación actual
+KURONIA_SAVE_PLAY_TIME,Play time,Tiempo de juego
+KURONIA_SAVE_LAST_SAVED,Last saved,Último guardado
+KURONIA_SAVE_YES,Save your progress,Guardar tu progreso
+KURONIA_SAVE_NO,Back to your adventure,Volver a la aventura
+KURONIA_SAVE_OVERWRITE_YES,Save over it,Guardar encima
+KURONIA_SAVE_OVERWRITE_NO,Keep the old save,Conservar la anterior
+KURONIA_SAVE_ASK,Save your adventure so far?,¿Guardar tu aventura hasta aquí?
+KURONIA_SAVE_OVERWRITE,There is already a saved adventure. Save over it?,Ya hay una aventura guardada. ¿Guardar encima?
+KURONIA_SAVE_SAVING,Saving... Don't turn off the game.,Guardando... No apagues el juego.
+KURONIA_SAVE_DONE,{player} saved the adventure!,¡{player} ha guardado la aventura!
+KURONIA_SAVE_FAILED,The adventure could not be saved.,No se ha podido guardar la aventura.

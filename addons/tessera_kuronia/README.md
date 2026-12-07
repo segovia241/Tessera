@@ -72,12 +72,13 @@ alone by deleting it.
 | `pokedex` | `screens/pokedex/kuronia_pokedex_screen.tscn` | The National Pokédex (script `TBw2PokedexScreen`, row `kuronia_dex_row.tscn`, the owner's Sword / Shield icons): filters All, Seen, Caught, the entry of the selected species; X plays the cry, A asks for the details (`details_requested`, nothing yet). Opened from the pause menu's POKÉDEX row. Approved and wired; see docs/dev/pokebw2/POKEDEX.md. |
 | `bag` | `screens/bag/kuronia_bag_screen.tscn` | The bag in Sword / Shield's layout with Kuronia's look (below), the runtime's `TBagScreen`. Opened from the pause menu's MOCHILA row and by the party's Give. Approved and wired. |
 | `box` | `screens/box/kuronia_box_screen.tscn` | The PC boxes in Sword / Shield's layout with Kuronia's look and Emerald's font (below), the module's `TBoxScreen`. Opened by the PC. Approved and wired. |
+| `save` | `screens/save/kuronia_save_screen.tscn` | The save screen in Sword / Shield's layout with Kuronia's look (below), the runtime's `TSaveScreen`. Opened by the pause menu's Save row. Made 2026-12-07, wired, not yet seen by the owner. |
 | `bw2_intro` | `screens/intro/kuronia_intro_screen.tscn` | The template's Professor Juniper intro (an instance of the module's scene) ending in Pueblo Farol (`start_map` `res://maps/trailer_town.tscn`, the player in the square where the map places it) instead of the truck; `fallback_map` is the truck while the game has no Pueblo Farol. The four trailer maps ship in `template/` (`maps/trailer_{town,meadow,coast,crags}.tscn`, the tile set `tilesets/kuronia_last.tres` with its sheets in `assets/tiles/atlases/`, the wild tables `assets/encounters/trailer_*.tres`, the people and the Pokémon they use, their names `PLACE_TRAILER_*` in `i18n/kuronia.csv`), so a new project starts in Pueblo Farol. |
 | `dexnav` | `screens/dexnav/kuronia_dexnav_screen.tscn` | The DexNav (script `TBw2DexNavScreen`, the owner's two levels): a tab per kind of encounter of the place ("Cueva" on a cave map; no fishing tab, the water one holds the rods' species), inside the list of its species (seen ones as a pale silhouette) with search level, chain and chances. A on a seen species closes the menus and starts the search on the map (`TBw2DexNavSearch`): the Pokémon hides, shaking grass or bubbles mark it, the player walks into it; HUD `kuronia_dexnav_hud.tscn` (a silhouette named ??? until caught). Opened from the pause menu's DEXNAV row; see docs/dev/pokebw2/POKEDEX.md. |
 | (first title, unused) | `screens/title/kuronia_title_screen.tscn` | The forest clearing with the data key, made from the owner's pictures in `art/title/` (the owner's reference was `Kuronia Resources/Amber Data Key in Woodland.png`). Layout: the "Pokémon" and KURONIA titles at the top (`LogoGroup`, drawn at 0.56), the data key lying on the ground, Press Start at the bottom. Entrance `title_enter` (2.6 s): from black, then the titles, then Press Start; `title` loops Press Start between full and 82 %; a press fades to white and opens `title_menu`. |
 
-Every Kuronia screen that shows a Pokémon (pause menu plates, bag cards, title party, Pokédex,
-DexNav, capture zones) instances `screens/common/kuronia_pokemon_picture.tscn`: the template's
+Every Kuronia screen that shows a Pokémon (pause menu plates, bag cards, title party, save screen,
+Pokédex, DexNav, capture zones) instances `screens/common/kuronia_pokemon_picture.tscn`: the template's
 `pokemon_picture.tscn` with Kuronia's sprites (`art/pokemon/kuronia_sprite_provider.tres`), so all of
 them show the same icon and sprite. The PC boxes give the same provider to their slots.
 
@@ -437,6 +438,39 @@ it writes to; by default the main repository's).
 Not yet: Sword / Shield's stats and moves in the panel, and a hand that lifts the carried Pokémon (they
 are drawn over the cursor's slot).
 
+### Save screen
+
+`screens/save/kuronia_save_screen.tscn` (the runtime's `TSaveScreen`, the same flow and timings as
+Black 2: ask, overwrite warning with No selected, saving, done after 150 frames, error) follows Sword /
+Shield's save screen (the owner's `pokemon_sword_save_functions_4.webp`) at 640x360, 1:1:
+
+- the background is one picture, `art/save/background.png`: on the left a pale pastel gradient (pink
+  at the bottom left to the bag's grey at the top right, six diagonal bands) with the Pokédex's 8 px
+  grid in each band's darker tone; Kuronia's white and blue edge; a darker pale blue diagonal band; the
+  bag's pale blue panel on the right. Over it the save icon as a faint watermark
+  (`art/save/watermark.png` in the accent blue at 16 %, as the bag's Poké Ball);
+- top left the notebook and pen icon (`art/save/icon.png`, 32x32) and GUARDAR;
+- on the right the party on six slots (`kuronia_save_party_slot.tscn`: the flat Poké Ball
+  `art/save/ball_slot.png` and Kuronia's picture standing on it), filled by `TPartySavePreview`'s
+  `slot_pictures` from the game being played (`save_previews`); an empty place shows only the Ball;
+- Hora actual (date and time), Ubicación actual, Tiempo de juego; the message in the white pop-up
+  with the blue border of the bag and the boxes (the question, the warning, saving, done);
+- the two answers as pills (`kuronia_save_button.tscn`: `art/save/pill.png` white with the bag's
+  grey rim; selected `pill_selected.png` black with an accent rim, light text and the chevron cursor
+  `art/save/cursor.png` at its left). "Guardar tu progreso" / "Volver a la aventura"; over a save of
+  another game "Guardar encima" / "Conservar la anterior";
+- bottom right "Último guardado" with the date and time of the save in the slot, hidden on a first save;
+- every text in Emerald's font through `fonts/emerald_text_dark`, `_muted` and `_light`, at 26 by 0.5.
+  The title is small (13 px) where Sword / Shield's is big: the font is kept at its native size;
+- pad: up and down between the two pills, A chooses, B is No; by touch each pill is a `Button`;
+  sounds `select1` moving and `decide1` choosing (the Options screen's).
+
+The art was drawn with PixelMath (documents in `Kuronia Resources/ui/save/`: `background`,
+`save_icon`, `watermark`, `pill`, `pill_selected`, `cursor`, `ball_slot`). The screen used to be the
+module's `bw2_save_screen.tscn`, whose party preview (`party_save_preview.tscn`) draws Black 2's icons
+with the battle's provider: a Kuronia project ships only the Black 2 icons of a few species, so the
+owner's Charizard showed as "?" there.
+
 ## Left in Tessera
 
 General features added to Tessera while making Kuronia (they stay after removing it):
@@ -482,6 +516,12 @@ General features added to Tessera while making Kuronia (they stay after removing
   `selected_frame`. Docs: `docs/dev/INVENTORY.md`, `docs/dev/GAME_SHELL.md`,
   `docs/dev/pokebw2/PARTY.md`; tests: `tests/ui/test_bag.gd`,
   `tests/pokebw2/party/test_party_screens.gd`.
+- Save screen (2026-12-07): `TSaveScreen.save_previews`, `date_label`, `clock_label`, `place_label`,
+  `play_time_label`, `last_saved_group`, `last_saved_date_label`, `last_saved_clock_label`,
+  `yes_labels`, `no_labels`, `ask_yes_key`, `ask_no_key`, `overwrite_yes_key`, `overwrite_no_key`,
+  `date_key`, `clock_key`, `date_text` (texts `SAVE_DATE`, `SAVE_CLOCK`);
+  `TPartySavePreview.slot_pictures`. Docs: `docs/dev/TITLE.md`, `docs/dev/pokebw2/PARTY.md`,
+  `docs/user/TITLE.md`; tests: `tests/ui/test_save_screen.gd`, `tests/pokebw2/party/test_party_screens.gd`.
 - PC boxes (2026-12-06): `TBoxSlot.provider`, `name_label`, `level_label`, `level_format` and icons
   cut by `TBattleSpriteProvider.icon_frame_count` (not as squares); `TBoxScreen.sprites`,
   `wallpaper_region`, `wallpaper_header`, `wallpaper_header_region`, `wallpaper_picker`, `wallpaper_picker_grid`, `wallpaper_entry`,

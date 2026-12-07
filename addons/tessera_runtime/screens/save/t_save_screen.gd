@@ -11,6 +11,41 @@ const SCREEN_ID: StringName = &"save"
 
 ## Where the previews of the game being played are added.
 @export var previews: Container
+## Nodes of the scene, placed by hand, that show the game being played the way a preview of
+## `TSavePreviews` does (`show_save(slot_info)`): a row of party slots. They are shown besides the
+## registered previews put in `previews`; leave `previews` empty to show only these.
+@export var save_previews: Array[Node] = []
+## Shows today's date (`date_key`), refreshed while the screen is open.
+@export var date_label: Label
+## Shows the time of day (`clock_key`), refreshed while the screen is open.
+@export var clock_label: Label
+## Shows the name of the place the player is in (the map's place name).
+@export var place_label: Label
+## Shows the play time as hours and minutes, refreshed while the screen is open.
+@export var play_time_label: Label
+## Shown only while the slot holds a save: the group of the last save's date and time.
+@export var last_saved_group: CanvasItem
+## Shows the date of the save in the slot (`date_key`), today's after saving.
+@export var last_saved_date_label: Label
+## Shows the time of the save in the slot (`clock_key`), now after saving.
+@export var last_saved_clock_label: Label
+## Show the text of the yes answer, `ask_yes_key` or `overwrite_yes_key` by the question (one
+## label for each look of the button: normal and selected).
+@export var yes_labels: Array[Label] = []
+## Show the text of the no answer, `ask_no_key` or `overwrite_no_key` by the question.
+@export var no_labels: Array[Label] = []
+## The yes answer to the question. Empty leaves `yes_labels` as the scene has them.
+@export var ask_yes_key: String = ""
+## The no answer to the question. Empty leaves `no_labels` as the scene has them.
+@export var ask_no_key: String = ""
+## The yes answer to the overwrite warning. Empty uses `ask_yes_key`.
+@export var overwrite_yes_key: String = ""
+## The no answer to the overwrite warning. Empty uses `ask_no_key`.
+@export var overwrite_no_key: String = ""
+## A date: `{day}`, `{month}` (two digits) and `{year}`.
+@export var date_key: String = "SAVE_DATE"
+## A time of day: `{hour}` (two digits, 24 hours) and `{minute}`.
+@export var clock_key: String = "SAVE_CLOCK"
 ## Shows the question, the progress and the result.
 @export var message_label: Label
 ## Holds the answers; hidden when there is nothing to answer.
@@ -54,6 +89,7 @@ var preview_nodes: Array[Node] = []
 
 var _elapsed: float = 0.0
 var _shown_key: String = ""
+var _shown_minute: int = -1
 
 
 func _opened() -> void:
@@ -66,12 +102,35 @@ func _opened() -> void:
 	if map == null:
 		map = find_map(get_tree())
 	TSave.state().capture_preview(map)
+	var info: Dictionary = current_info()
 	if previews != null:
-		for node: Node in TSavePreviews.build(current_info()):
+		for node: Node in TSavePreviews.build(info):
 			previews.add_child(node)
 			preview_nodes.append(node)
+	for node: Node in save_previews:
+		if node != null and node.has_method(&"show_save"):
+			node.call(&"show_save", info)
+	if place_label != null:
+		var place: String = TSave.state().place_key
+		place_label.text = place
+		place_label.visible = not place.is_empty()
+	_show_last_saved(int(TSave.slot_info(slot).get(TSave.KEY_SAVED_AT, 0)) if TSave.has_save(slot) else 0)
+	_refresh_clock()
 	_enter(State.ASK)
 
+
+## `unix_seconds` (UTC) as the player's local date and time, formatted by the translation key `key`
+## (`{day}`, `{month}`, `{year}`, `{hour}`, `{minute}`).
+static func date_text(unix_seconds: int, key: String) -> String:
+	var bias_minutes: int = int(Time.get_time_zone_from_system().get("bias", 0))
+	var at: Dictionary = Time.get_datetime_dict_from_unix_time(unix_seconds + bias_minutes * 60)
+	return TranslationServer.translate(key).format({
+		"day": "%02d" % int(at.get("day", 1)),
+		"month": "%02d" % int(at.get("month", 1)),
+		"year": str(int(at.get("year", 1970))),
+		"hour": "%02d" % int(at.get("hour", 0)),
+		"minute": "%02d" % int(at.get("minute", 0)),
+	})
 
 ## What the game being played would show as a save: the summaries of the registered sections, in
 ## the shape of `TSave.slot_info()`.
@@ -124,10 +183,54 @@ func finish() -> void:
 		close(false)
 
 
+func _show_last_saved(unix_seconds: int) -> void:
+	if last_saved_group != null:
+		last_saved_group.visible = unix_seconds > 0
+	if unix_seconds <= 0:
+		return
+	_set_untranslated(last_saved_date_label, date_text(unix_seconds, date_key))
+	_set_untranslated(last_saved_clock_label, date_text(unix_seconds, clock_key))
+
+
+func _refresh_clock() -> void:
+	var now: int = int(Time.get_unix_time_from_system())
+	@warning_ignore("integer_division")
+	var minute: int = now / 60
+	if minute == _shown_minute:
+		return
+	_shown_minute = minute
+	_set_untranslated(date_label, date_text(now, date_key))
+	_set_untranslated(clock_label, date_text(now, clock_key))
+	_set_untranslated(play_time_label, TStateSavePreview.time_text(TSave.state().playtime_ms()))
+
+
+static func _set_untranslated(label: Label, text: String) -> void:
+	if label == null:
+		return
+	label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	label.text = text
+
+
+func _show_answers(next: State) -> void:
+	var yes_key: String = ask_yes_key
+	var no_key: String = ask_no_key
+	if next == State.OVERWRITE:
+		yes_key = overwrite_yes_key if not overwrite_yes_key.is_empty() else ask_yes_key
+		no_key = overwrite_no_key if not overwrite_no_key.is_empty() else ask_no_key
+	for label: Label in yes_labels:
+		if label != null and not yes_key.is_empty():
+			label.text = yes_key
+	for label: Label in no_labels:
+		if label != null and not no_key.is_empty():
+			label.text = no_key
+
+
 func _enter(next: State) -> void:
 	state = next
 	_elapsed = 0.0
 	var asking: bool = next == State.ASK or next == State.OVERWRITE
+	if asking:
+		_show_answers(next)
 	if choices != null:
 		choices.visible = asking
 	if busy_mark != null:
@@ -160,6 +263,7 @@ func _save() -> void:
 	last_error = TSave.save_game(map, slot) if map != null else TSave.save_slot(slot)
 	if last_error == OK:
 		TSave.state().from_save = true
+		_show_last_saved(int(TSave.slot_info(slot).get(TSave.KEY_SAVED_AT, 0)))
 		_enter(State.DONE)
 	else:
 		_enter(State.FAILED)
@@ -179,12 +283,14 @@ func _show(key: String) -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_TRANSLATION_CHANGED and not _shown_key.is_empty():
 		_show(_shown_key)
+		_shown_minute = -1
 
 
 func _process(delta: float) -> void:
 	super._process(delta)
 	if is_closing:
 		return
+	_refresh_clock()
 	_elapsed += delta
 	if state == State.SAVING and _elapsed >= saving_seconds:
 		_save()

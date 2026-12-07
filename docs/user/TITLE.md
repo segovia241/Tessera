@@ -65,6 +65,14 @@ game (a new game started over an old save) it warns before overwriting. While sa
 do nothing; then it says who saved the game. There is one save slot by default
 (`tessera/save/slots`).
 
+The save screen's scene can show more than the question: in its root's inspector, point **Date
+Label** and **Clock Label** at labels for today's date and time, **Place Label** for where the player
+is, **Play Time Label**, **Last Saved Group** with its date and clock labels for the save it will
+replace, **Save Previews** at nodes of the scene that show the party (a party preview with its
+**Slot Pictures**, one per party place), and **Yes Labels** / **No Labels** with their keys to give
+the buttons their own words for the question and for the overwrite warning. Anything left empty is
+not shown. The Kuronia template's save screen uses all of them.
+
 ## Screens of your own
 
 Each of these screens is a scene in your project's `screens/` folder: open it in the editor and
