@@ -91,7 +91,12 @@ Each agent saved its work as local commits (no push) on its own branch, worktree
 |---|---|---|---|
 | `fix-box` | `Tessera-wt/box` | 10, 11, 12 | done, tests clean (`9be5c3bf`, `21ba68af`) |
 | `fix-world` | `Tessera-wt/world` | 5, 8, 9, 14, 15 | done, ends at `9aa8fbe8`; shipping the 4 trailer maps in `template/` not started (see below) |
-| `fix-menus` | `Tessera-wt/menus` | 1, 2, 3, 4, 6, 7, 13 | stopped half way (WIP commits) |
+| `fix-menus` | `Tessera-wt/menus` | 1, 2, 3, 4, 6, 7, 13 | done, tests clean (`bb01a721`, `e5349f7d`, `9d671782`) |
+
+Open questions from fix-menus for the owner: new mode / confirm / card designs were wired before the
+owner saw them (captures in agent_menus/shots); pause menu still uses La Base de Sky sounds; flag
+names `FLAG_SYS_*_GET` (PC, LINK); confirm cursor starts on Begin; B2W2 title track (45 s) has no
+loop point and restarts from 0. `test_debug_screens` already failed before.
 
 Next: read `git log trailer-2026-12-06..<branch>` of each, finish the WIP parts, then merge the
 three into a new branch made from `trailer-2026-12-06` (the owner asked for it), run the tests of
