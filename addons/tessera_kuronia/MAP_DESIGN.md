@@ -24,6 +24,44 @@ them); the same rules hold for a map drawn by hand in the map editor.
   show a large patch of plain ground. Fill it with something that has a reason to be there (next
   rule), not with scattered decoration.
 
+### Layers and shadows
+
+- **Shadows are see-through.** A shadow darkens the ground under it; it is never a flat grey
+  patch. The source sheet (`LastTilesets.png`) lost its shadows' transparency: every shadow there is
+  one opaque colour (palette index 4). The kit takes those pixels out of the tiles and draws them
+  again, semi-transparent, from a shadow sheet of its own (`shadows.py`, `tiles.SHADOW_RGBA`).
+- **Each thing on its layer**, bottom to top:
+  1. `Ground`: the base fill (grass, sand, water);
+  2. `Ground2`, `Ground3`: terrain over it (paths, sand on grass, the plaza's paving);
+  3. `Shadow`: every shadow, over the ground and under everything else, so a shadow never darkens
+     a character or an object standing in it;
+  4. `Cover`, `Cover2`...: the parts of objects a character stands in front of (a tree's trunk, a
+     house's front wall, a lamp's foot), drawn under the characters;
+  5. `Over`, `Over2`...: the parts a character walks behind (tree tops, roofs, lamp heads), drawn
+     over the characters.
+  A group gets one more layer wherever things overlap, so a piece placed later never erases one
+  placed before; a tile hidden under an opaque one is dropped.
+- **Overlapping trees**: back trees first, front trees over them; each tree is whole.
+
+### Whole objects, clear routes
+
+- **Nothing is cut.** Every object (tree, house, lamp) is whole inside its map: an edge of the map,
+  where another map or the border picture starts, never cuts one. A lamp with no head or the
+  bottom half of a tree at a map's edge is a bug.
+- **Nothing overlaps.** Props never stand on each other or on a tree; only trees overlap trees.
+- **Seamless joins.** Across a connection the two maps show the same ground: the same grass, the
+  path going on with the same tiles and the same width, no object cut by the line between them.
+- **Doors stay free.** Nothing stands on a door, in front of it or on the path to it: lanterns and
+  planters go beside the door's path, not on the porch.
+- **Collisions follow the picture.** An object blocks where its base stands on the ground (a
+  tree's trunk, a house's walls, a lamp's foot, a bench's legs); what is only drawn above it (a
+  roof's top, a lamp's head, a crown) is walked behind. Paths are always walkable.
+- **Routes.** Every entrance, door, person and connection is reached on foot from the player's
+  start, by ways at least 2 tiles wide on the main paths (`check_maps.py`).
+- **Lamps along ways, not in woods**: by the path, at a crossing or a door, never in a row
+  hugging a plaza or among trees.
+- **Benches face something** (the fountain, the view), with room in front of them.
+
 ### Every element has a reason
 
 - **No decoration for its own sake.** Before placing a thing, say why it is there. Things that
@@ -152,3 +190,7 @@ Each remark of the owner, with its date, in their words where they were given.
 | 2026-12-06 | "Ya estás mejorando, documenta cómo hacer mapas así de buenos". | This page. |
 | 2026-12-06 | Smoke on the 4 houses and the chimney piece OK; smoke "más visible de noche". | Lighter smoke (no dark shades, a white edge); rule "details must read at night too". |
 | 2026-12-06 | No light on the smoke; lighter smoke only. The puff looked detached from the chimney. | `SMOKE_LIGHT = None`; a wisp at the chimney's mouth in every frame and puffs closer together. |
+| 2026-12-06 | Shadows drawn as an opaque grey (under a house's front, along its wall) must be real shadows, see-through. | Shadows taken out of the tiles and drawn on a `Shadow` layer, semi-transparent (`shadows.py`); rule "shadows are see-through". |
+| 2026-12-06 | Check that ground, details, objects, what the player walks behind and shadows are each on a sensible layer, in the right order. | The layer scheme above; layers grow instead of overwriting; hidden tiles dropped. |
+| 2026-12-06 | Trees and big objects broken (cut pieces, wrong overlaps); a seam where two maps join with different ground and a tree cut on it; a lamp with no head; trees cut by a straight line at a map's edge. | Objects only whole inside the map, never on each other (`Map.obj` refuses); joins checked by `check_maps.py`. |
+| 2026-12-06 | Collisions that make no sense; props with no reason (the fountain, a bench facing nothing, lamps in a row by the plaza and in the woods, a lamp in front of a porch, the log pile on a tree); hard to get around. | Rules "collisions follow the picture", "doors stay free", "lamps along ways", "benches face something", "routes" (2 tiles wide). |
