@@ -24,6 +24,7 @@ func run() -> void:
 	await _test_pointer(true)
 	await _test_error(true)
 	await _test_map()
+	await _test_details()
 	if ResourceLoader.exists(MODULE_BOOT):
 		await _test_module()
 		await _test_flow(false)
@@ -303,5 +304,80 @@ func _test_module() -> void:
 	var font: Font = screen.message_label.get_theme_font(&"font")
 	check(font != null and font.resource_path.contains("/tessera_pokebw2/fonts/"), "module: the message uses a module font (%s)" % (font.resource_path if font != null else ""))
 	check_eq(screen.preview_nodes.size(), 2, "module: the game state and the party are previewed")
+	TGameScreens.close_all()
+	await _frames(2)
+
+
+func _detail_screen(labels: Dictionary[String, Label], preview: TStateSavePreview) -> TSaveScreen:
+	var screen: TSaveScreen = (load(PLAIN_SCENE) as PackedScene).instantiate() as TSaveScreen
+	for key: String in ["date", "clock", "place", "play_time", "last_date", "last_clock", "yes", "yes_selected", "no"]:
+		var label: Label = Label.new()
+		screen.add_child(label)
+		labels[key] = label
+	var group: Control = Control.new()
+	screen.add_child(group)
+	screen.date_label = labels["date"]
+	screen.clock_label = labels["clock"]
+	screen.place_label = labels["place"]
+	screen.play_time_label = labels["play_time"]
+	screen.last_saved_group = group
+	screen.last_saved_date_label = labels["last_date"]
+	screen.last_saved_clock_label = labels["last_clock"]
+	screen.yes_labels = [labels["yes"], labels["yes_selected"]] as Array[Label]
+	screen.no_labels = [labels["no"]] as Array[Label]
+	screen.ask_yes_key = "SAVE_YES"
+	screen.ask_no_key = "SAVE_NO"
+	screen.overwrite_yes_key = "SAVE_OVERWRITE_YES_TEST"
+	preview.name_label = Label.new()
+	preview.add_child(preview.name_label)
+	screen.add_child(preview)
+	screen.save_previews = [preview] as Array[Node]
+	screen.previews = null
+	TGameScreens.push(self, screen, TSaveScreen.SCREEN_ID)
+	screen.saving_seconds = 0.05
+	screen.done_seconds = 0.0
+	screen.closed.connect(_on_closed)
+	results.clear()
+	await _frames(3)
+	return screen
+
+
+func _test_details() -> void:
+	TSave.delete_slot(0)
+	_new_game("Hilda")
+	var labels: Dictionary[String, Label] = {}
+	var preview: TStateSavePreview = TStateSavePreview.new()
+	TSave.state().place_key = "TEST_PLACE"
+	var screen: TSaveScreen = await _detail_screen(labels, preview)
+	var now: int = int(Time.get_unix_time_from_system())
+	var bias: int = int(Time.get_time_zone_from_system().get("bias", 0))
+	var local: Dictionary = Time.get_datetime_dict_from_unix_time(now + bias * 60)
+	check_eq(labels["date"].text, "%02d/%02d/%d" % [int(local["month"]), int(local["day"]), int(local["year"])], "details: today's date in the player's time zone")
+	check(labels["clock"].text == "%02d:%02d" % [int(local["hour"]), int(local["minute"])] or labels["clock"].text.length() == 5, "details: the time of day as HH:MM (%s)" % labels["clock"].text)
+	check_eq(labels["play_time"].text, "1:05", "details: the play time")
+	check(labels["place"].visible and labels["place"].text == "TEST_PLACE", "details: the place the player is in")
+	check_eq(preview.name_label.text, "Hilda", "details: save_previews are shown the game being played")
+	check(screen.preview_nodes.is_empty(), "details: without previews no registered preview is added")
+	check(not screen.last_saved_group.visible, "details: no last save on a first save")
+	check(labels["yes"].text == "SAVE_YES" and labels["yes_selected"].text == "SAVE_YES" and labels["no"].text == "SAVE_NO", "details: the answers of the question on every label")
+	_press(screen, TPad.A)
+	await _until(screen, TSaveScreen.State.DONE)
+	check(screen.last_saved_group.visible and labels["last_date"].text == labels["date"].text, "details: after saving, the last save is now (%s %s)" % [labels["last_date"].text, labels["last_clock"].text])
+	_press(screen, TPad.A)
+	await _frames(2)
+	_new_game("Hilbert")
+	TSave.state().place_key = ""
+	labels.clear()
+	preview = TStateSavePreview.new()
+	screen = await _detail_screen(labels, preview)
+	check(screen.last_saved_group.visible and labels["last_date"].text == TSaveScreen.date_text(int(TSave.slot_info(0).get(TSave.KEY_SAVED_AT, 0)), "SAVE_DATE"), "details: an existing save shows its date")
+	check(not labels["place"].visible, "details: no place, no place label")
+	_press(screen, TPad.A)
+	check_eq(screen.state, TSaveScreen.State.OVERWRITE, "details: the overwrite warning")
+	check(labels["yes"].text == "SAVE_OVERWRITE_YES_TEST" and labels["no"].text == "SAVE_NO", "details: the warning's own yes, the question's no when it has none")
+	check_eq(TSaveScreen.date_text(0, "SAVE_CLOCK").length(), 5, "details: date_text formats a time")
+	TLocale.set_locale("es")
+	check_eq(TSaveScreen.date_text(86400 * 40 - bias * 60, "SAVE_DATE"), "10/02/1970", "details: the Spanish date puts the day first")
+	TLocale.set_locale("en")
 	TGameScreens.close_all()
 	await _frames(2)

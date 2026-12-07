@@ -107,7 +107,11 @@ the game actions `page_previous` (L) and `page_next` (R).
   `sprite_provider.tres`). `show_pokemon(p)`, `show_species(name, shiny, female)`, `clear()`,
   signal `pressed` when `clickable`. `pixel_scale` is 1 inside a part drawn at 2x.
 - `TPartySavePreview` (`party_save_preview.tscn`): `show_save(slot_info)` adds one picture per
-  member of the party summary.
+  member of the party summary. With `slot_pictures` (pictures placed by hand in a scene, one per
+  party place, as Kuronia's save screen has six on Poké Ball slots) it shows the members on them in
+  order and clears the rest instead of adding pictures. The pictures' scene decides the provider:
+  `party_save_preview.tscn` uses the battle's `sprite_provider.tres`, so a game with its own icons
+  (Kuronia) gives the screen its own preview scene or slots.
 - `TPokemonBadge` (`type_badge.tscn`, `category_badge.tscn`): a texture by key from a
   `TPartyTextureSet`, or a coloured box with the name for a key without art (Fairy, Stellar).
 - `TPartyTextureSet` (`type_icons.tres`, `category_icons.tres`, `ball_icons.tres`,

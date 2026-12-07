@@ -714,6 +714,26 @@ func _test_save_preview() -> void:
 	preview.show_save({})
 	await _frames(1)
 	check(preview.shown.is_empty() and preview.empty_label.visible, "preview: a save without Pokémon says so")
+	var picture_scene: PackedScene = load("res://addons/tessera_pokebw2/party/ui/pokemon_picture.tscn") as PackedScene
+	var slots: Array[TPokemonPicture] = []
+	for i: int in 6:
+		var slot: TPokemonPicture = picture_scene.instantiate() as TPokemonPicture
+		preview.add_child(slot)
+		slots.append(slot)
+	preview.slot_pictures = slots
+	var three: Array = (info["sections"][TPartySection.ID]["members"] as Array).slice(0, 3)
+	preview.show_save({"saved_at": 0, "sections": {TPartySection.ID: {"members": three}}})
+	await _frames(1)
+	var slot_species: Array[String] = []
+	for slot: TPokemonPicture in slots:
+		slot_species.append(slot.species)
+	check_eq(slot_species, [str(three[0]["species"]).to_lower(), "pikachu", str(three[2]["species"]).to_lower(), "", "", ""] as Array[String], "preview: slot_pictures shows the party on the scene's own slots, in order (%s)" % [slot_species])
+	check(slots[0].icon_rect.visible and slots[0].icon_rect.texture != null and not slots[3].icon_rect.visible, "preview: the filled slots show their icon, the empty ones nothing")
+	check(preview.shown.is_empty() and left.get_child_count() == 0 and not preview.empty_label.visible, "preview: with slot_pictures no picture is added to the rows")
+	preview.show_save({})
+	await _frames(1)
+	check(slots[0].species.is_empty() and preview.empty_label.visible, "preview: an empty save clears every slot")
+	preview.slot_pictures = [] as Array[TPokemonPicture]
 	for node: Node in nodes:
 		node.queue_free()
 	await _frames(1)

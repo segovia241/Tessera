@@ -290,6 +290,8 @@ SAVE_PREVIEW_UNNAMED,Player,Jugador
 SAVE_PREVIEW_TIME,Time,Tiempo
 SAVE_PREVIEW_MONEY,Money,Dinero
 SAVE_PREVIEW_TITLE,Saved Game,Partida guardada
+SAVE_DATE,{month}/{day}/{year},{day}/{month}/{year}
+SAVE_CLOCK,{hour}:{minute},{hour}:{minute}
 BAG_TITLE,Bag,Mochila
 START_MENU_PROMPT,What would you like to do?,¿Qué quieres hacer?
 START_MENU_SHORTCUT,{button} {entry},{button} {entry}

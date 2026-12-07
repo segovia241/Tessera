@@ -1,0 +1,82 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/save/pill.png" id="r1"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/save/pill_selected.png" id="r2"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/save/cursor.png" id="r3"]
+[ext_resource type="LabelSettings" path="res://addons/tessera_kuronia/fonts/emerald_text_dark.tres" id="r4"]
+[ext_resource type="LabelSettings" path="res://addons/tessera_kuronia/fonts/emerald_text_light.tres" id="r5"]
+
+[sub_resource type="StyleBoxEmpty" id="s1"]
+
+[node name="KuroniaSaveButton" type="Button"]
+custom_minimum_size = Vector2(264, 24)
+offset_right = 264.0
+offset_bottom = 24.0
+focus_mode = 0
+theme_override_styles/focus = SubResource("s1")
+theme_override_styles/disabled = SubResource("s1")
+theme_override_styles/hover_pressed = SubResource("s1")
+theme_override_styles/hover = SubResource("s1")
+theme_override_styles/pressed = SubResource("s1")
+theme_override_styles/normal = SubResource("s1")
+
+[node name="Normal" type="Control" parent="."]
+layout_mode = 0
+offset_right = 264.0
+offset_bottom = 24.0
+mouse_filter = 2
+
+[node name="Pill" type="TextureRect" parent="Normal"]
+layout_mode = 0
+offset_right = 264.0
+offset_bottom = 24.0
+mouse_filter = 2
+texture = ExtResource("r1")
+
+[node name="Text" type="Label" parent="Normal"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 504.0
+offset_bottom = 36.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+text = "KURONIA_SAVE_YES"
+label_settings = ExtResource("r4")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Selected" type="Control" parent="."]
+visible = false
+layout_mode = 0
+offset_right = 264.0
+offset_bottom = 24.0
+mouse_filter = 2
+
+[node name="Pill" type="TextureRect" parent="Selected"]
+layout_mode = 0
+offset_right = 264.0
+offset_bottom = 24.0
+mouse_filter = 2
+texture = ExtResource("r2")
+
+[node name="Text" type="Label" parent="Selected"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 504.0
+offset_bottom = 36.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+text = "KURONIA_SAVE_YES"
+label_settings = ExtResource("r5")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Cursor" type="TextureRect" parent="Selected"]
+layout_mode = 0
+offset_left = -14.0
+offset_right = 2.0
+offset_bottom = 24.0
+mouse_filter = 2
+texture = ExtResource("r3")

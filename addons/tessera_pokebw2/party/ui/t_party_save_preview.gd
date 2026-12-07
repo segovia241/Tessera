@@ -27,6 +27,9 @@ extends Control
 @export var inner_previews: Array[Node] = []
 ## Shown when the save has no Pokémon.
 @export var empty_label: Label
+## Pictures placed by hand, one per party place (a row of six slots): the first members show on
+## them in order and the rest are cleared. When set, `picture_scene` and the rows are not used.
+@export var slot_pictures: Array[TPokemonPicture] = []
 ## The widest each row may be, in order (`row`, then `more_rows`), counted from the player's side:
 ## a row that would be wider draws its Pokémon nearer each other, the one beside the player staying
 ## in its place. Each gap closes by its share of the room it has, every Pokémon keeping
@@ -56,6 +59,9 @@ func show_save(slot_info: Dictionary) -> void:
 		picture.queue_free()
 	shown.clear()
 	var members: Array[Dictionary] = members_of(slot_info)
+	if not slot_pictures.is_empty():
+		_show_slots(members)
+		return
 	_row_size = per_row
 	if balance_rows and not more_rows.is_empty():
 		_row_size = maxi(1, ceili(float(members.size()) / float(more_rows.size() + 1)))
@@ -74,6 +80,20 @@ func show_save(slot_info: Dictionary) -> void:
 	if empty_label != null:
 		empty_label.visible = shown.is_empty()
 	fit_rows()
+
+
+func _show_slots(members: Array[Dictionary]) -> void:
+	for index: int in slot_pictures.size():
+		var picture: TPokemonPicture = slot_pictures[index]
+		if picture == null:
+			continue
+		if index < members.size():
+			var member: Dictionary = members[index]
+			picture.show_species(species_name_of(member), member.get("shiny", false) == true, member.get("female", false) == true)
+		else:
+			picture.clear()
+	if empty_label != null:
+		empty_label.visible = members.is_empty()
 
 
 ## Places the Pokémon of each row: `overlap_share` over their neighbours, then within `row_widths`.

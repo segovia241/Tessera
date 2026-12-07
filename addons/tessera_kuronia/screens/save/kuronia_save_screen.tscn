@@ -1,0 +1,349 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_runtime/screens/save/t_save_screen.gd" id="r1"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/party/ui/t_party_save_preview.gd" id="r2"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/save/background.png" id="r3"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/save/watermark.png" id="r4"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/save/icon.png" id="r5"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/save/kuronia_save_party_slot.tscn" id="r6"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/save/kuronia_save_button.tscn" id="r7"]
+[ext_resource type="LabelSettings" path="res://addons/tessera_kuronia/fonts/emerald_text_dark.tres" id="dark"]
+[ext_resource type="LabelSettings" path="res://addons/tessera_kuronia/fonts/emerald_text_muted.tres" id="muted"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/pokemon/icons/charizard.png" id="sample_icon"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/select1.ogg" id="snd_select1"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/decide1.ogg" id="snd_decide1"]
+
+[sub_resource type="StyleBoxFlat" id="s1"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.133, 0.655, 0.992, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="KuroniaSaveScreen" type="Control" node_paths=PackedStringArray("message_label", "choices", "yes_button", "no_button", "yes_selected_frame", "no_selected_frame", "save_previews", "date_label", "clock_label", "place_label", "play_time_label", "last_saved_group", "last_saved_date_label", "last_saved_clock_label", "yes_labels", "no_labels")]
+custom_minimum_size = Vector2(640, 360)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+script = ExtResource("r1")
+move_sound = ExtResource("snd_select1")
+choose_sound = ExtResource("snd_decide1")
+close_on_cancel = false
+message_label = NodePath("Message/Text")
+choices = NodePath("Choices")
+yes_button = NodePath("Choices/Yes")
+no_button = NodePath("Choices/No")
+yes_selected_frame = NodePath("Choices/Yes/Selected")
+no_selected_frame = NodePath("Choices/No/Selected")
+ask_key = "KURONIA_SAVE_ASK"
+overwrite_key = "KURONIA_SAVE_OVERWRITE"
+saving_key = "KURONIA_SAVE_SAVING"
+done_key = "KURONIA_SAVE_DONE"
+failed_key = "KURONIA_SAVE_FAILED"
+save_previews = [NodePath("Party")]
+date_label = NodePath("Details/TimeDate")
+clock_label = NodePath("Details/TimeClock")
+place_label = NodePath("Details/PlaceValue")
+play_time_label = NodePath("Details/PlayTimeValue")
+last_saved_group = NodePath("LastSaved")
+last_saved_date_label = NodePath("LastSaved/Date")
+last_saved_clock_label = NodePath("LastSaved/Clock")
+yes_labels = [NodePath("Choices/Yes/Normal/Text"), NodePath("Choices/Yes/Selected/Text")]
+no_labels = [NodePath("Choices/No/Normal/Text"), NodePath("Choices/No/Selected/Text")]
+ask_yes_key = "KURONIA_SAVE_YES"
+ask_no_key = "KURONIA_SAVE_NO"
+overwrite_yes_key = "KURONIA_SAVE_OVERWRITE_YES"
+overwrite_no_key = "KURONIA_SAVE_OVERWRITE_NO"
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+texture = ExtResource("r3")
+
+[node name="Watermark" type="TextureRect" parent="."]
+modulate = Color(1, 1, 1, 0.16)
+layout_mode = 0
+offset_left = 448.0
+offset_top = 136.0
+offset_right = 704.0
+offset_bottom = 392.0
+mouse_filter = 2
+texture = ExtResource("r4")
+
+[node name="Title" type="Control" parent="."]
+layout_mode = 0
+offset_right = 240.0
+offset_bottom = 48.0
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Title"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 6.0
+offset_right = 42.0
+offset_bottom = 38.0
+mouse_filter = 2
+texture = ExtResource("r5")
+
+[node name="Name" type="Label" parent="Title"]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 14.0
+offset_right = 406.0
+offset_bottom = 46.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+text = "KURONIA_SAVE_TITLE"
+label_settings = ExtResource("dark")
+vertical_alignment = 1
+uppercase = true
+
+[node name="Party" type="Control" parent="." node_paths=PackedStringArray("slot_pictures")]
+layout_mode = 0
+offset_left = 348.0
+offset_top = 56.0
+offset_right = 612.0
+offset_bottom = 104.0
+mouse_filter = 2
+script = ExtResource("r2")
+slot_pictures = [NodePath("Slot1/Picture"), NodePath("Slot2/Picture"), NodePath("Slot3/Picture"), NodePath("Slot4/Picture"), NodePath("Slot5/Picture"), NodePath("Slot6/Picture")]
+
+[node name="Slot1" parent="Party" instance=ExtResource("r6")]
+layout_mode = 0
+offset_left = 0.0
+offset_right = 44.0
+offset_bottom = 48.0
+
+[node name="Slot2" parent="Party" instance=ExtResource("r6")]
+layout_mode = 0
+offset_left = 44.0
+offset_right = 88.0
+offset_bottom = 48.0
+
+[node name="Slot3" parent="Party" instance=ExtResource("r6")]
+layout_mode = 0
+offset_left = 88.0
+offset_right = 132.0
+offset_bottom = 48.0
+
+[node name="Slot4" parent="Party" instance=ExtResource("r6")]
+layout_mode = 0
+offset_left = 132.0
+offset_right = 176.0
+offset_bottom = 48.0
+
+[node name="Slot5" parent="Party" instance=ExtResource("r6")]
+layout_mode = 0
+offset_left = 176.0
+offset_right = 220.0
+offset_bottom = 48.0
+
+[node name="Slot6" parent="Party" instance=ExtResource("r6")]
+layout_mode = 0
+offset_left = 220.0
+offset_right = 264.0
+offset_bottom = 48.0
+
+[node name="Icon" parent="Party/Slot1/Picture"]
+texture = ExtResource("sample_icon")
+
+[node name="Details" type="Control" parent="."]
+layout_mode = 0
+offset_left = 348.0
+offset_top = 112.0
+offset_right = 612.0
+offset_bottom = 176.0
+mouse_filter = 2
+
+[node name="TimeCaption" type="Label" parent="Details"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 0.0
+offset_right = 212.0
+offset_bottom = 32.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+text = "KURONIA_SAVE_CURRENT_TIME"
+label_settings = ExtResource("dark")
+vertical_alignment = 1
+
+[node name="PlaceCaption" type="Label" parent="Details"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 20.0
+offset_right = 212.0
+offset_bottom = 52.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+text = "KURONIA_SAVE_CURRENT_PLACE"
+label_settings = ExtResource("dark")
+vertical_alignment = 1
+
+[node name="PlayTimeCaption" type="Label" parent="Details"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 40.0
+offset_right = 212.0
+offset_bottom = 72.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+text = "KURONIA_SAVE_PLAY_TIME"
+label_settings = ExtResource("dark")
+vertical_alignment = 1
+
+[node name="TimeDate" type="Label" parent="Details"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 116.0
+offset_top = 0.0
+offset_right = 276.0
+offset_bottom = 32.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+text = "12/07/2026"
+label_settings = ExtResource("dark")
+vertical_alignment = 1
+
+[node name="TimeClock" type="Label" parent="Details"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 216.0
+offset_top = 0.0
+offset_right = 304.0
+offset_bottom = 32.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+text = "15:40"
+label_settings = ExtResource("dark")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="PlaceValue" type="Label" parent="Details"]
+layout_mode = 0
+offset_left = 116.0
+offset_top = 20.0
+offset_right = 404.0
+offset_bottom = 52.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+text = "PLACE_TRAILER_TOWN"
+label_settings = ExtResource("dark")
+vertical_alignment = 1
+
+[node name="PlayTimeValue" type="Label" parent="Details"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 116.0
+offset_top = 40.0
+offset_right = 276.0
+offset_bottom = 72.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+text = "0:29"
+label_settings = ExtResource("dark")
+vertical_alignment = 1
+
+[node name="Message" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 348.0
+offset_top = 186.0
+offset_right = 612.0
+offset_bottom = 224.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("s1")
+
+[node name="Text" type="Label" parent="Message"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 10.0
+offset_top = 4.0
+offset_right = 498.0
+offset_bottom = 64.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+text = "Save your adventure so far?"
+label_settings = ExtResource("dark")
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Choices" type="Control" parent="."]
+layout_mode = 0
+offset_left = 348.0
+offset_top = 248.0
+offset_right = 612.0
+offset_bottom = 308.0
+mouse_filter = 2
+
+[node name="Yes" parent="Choices" instance=ExtResource("r7")]
+layout_mode = 0
+
+[node name="Selected" parent="Choices/Yes"]
+visible = true
+
+[node name="No" parent="Choices" instance=ExtResource("r7")]
+layout_mode = 0
+offset_top = 30.0
+offset_bottom = 54.0
+
+[node name="Text" parent="Choices/No/Normal"]
+text = "KURONIA_SAVE_NO"
+
+[node name="Text" parent="Choices/No/Selected"]
+text = "KURONIA_SAVE_NO"
+
+[node name="LastSaved" type="Control" parent="."]
+layout_mode = 0
+offset_left = 348.0
+offset_top = 336.0
+offset_right = 612.0
+offset_bottom = 352.0
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="LastSaved"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 280.0
+offset_bottom = 32.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+text = "KURONIA_SAVE_LAST_SAVED"
+label_settings = ExtResource("muted")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Date" type="Label" parent="LastSaved"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 150.0
+offset_top = 0.0
+offset_right = 278.0
+offset_bottom = 32.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+text = "12/07/2026"
+label_settings = ExtResource("muted")
+vertical_alignment = 1
+
+[node name="Clock" type="Label" parent="LastSaved"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 224.0
+offset_top = 0.0
+offset_right = 304.0
+offset_bottom = 32.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+text = "15:37"
+label_settings = ExtResource("muted")
+horizontal_alignment = 2
+vertical_alignment = 1
