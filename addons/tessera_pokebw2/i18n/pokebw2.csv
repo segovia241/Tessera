@@ -874,6 +874,8 @@ BW2_WATERFALL,A wall of water is crashing down with a mighty roar.,Una pared de 
 BW2_WATERFALL_ASK,It's a large waterfall. Would you like to use {move}?,Es una gran cascada. ¿Quieres usar {move}?
 BW2_FLAG_FIELD_MOVES_WITHOUT_LEARNING,Field moves without learning them,Movimientos de campo sin aprenderlos
 BW2_FLAG_FIELD_MOVES_WITHOUT_LEARNING_INFO,"FLAG_FIELD_MOVES_WITHOUT_LEARNING: Cut, Surf, Strength... can be used on the map by a party Pokémon that can learn the move, without knowing it. Off by default (B2W2 asks for one that knows it).","FLAG_FIELD_MOVES_WITHOUT_LEARNING: Cut, Surf, Strength... se pueden usar en el mapa con un Pokémon del equipo que pueda aprender el movimiento, sin saberlo. Desactivado por defecto (B2W2 pide uno que lo sepa)."
+BW2_FLAG_SURF_RUN,Faster surfing with the run button,Surf más rápido con el botón de correr
+BW2_FLAG_SURF_RUN_INFO,"FLAG_SURF_RUN: holding the run button while surfing goes twice as fast. Off by default (B2W2 surfs at one speed).","FLAG_SURF_RUN: mantener el botón de correr mientras se hace surf va el doble de rápido. Desactivado por defecto (B2W2 hace surf a una sola velocidad)."
 BW2BAG_MSG_EXP_GAINED,{name} gained {amount} Exp. Points!,¡{name} ha ganado {amount} puntos de experiencia!
 BW2_LEVEL_CAP_ITEM_REFUSED,{name} can't grow past Lv. {level} for now.,{name} no puede pasar del nivel {level} por ahora.
 BW2_FLAGS_SECTION_LEVEL_CAP,Level cap,Nivel máximo

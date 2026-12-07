@@ -16,6 +16,11 @@ var locked: bool = false
 var walk_speed: int = TMotion.WALK
 var run_speed: int = TMotion.RUN
 var swim_speed: int = TMotion.FAST
+## The surfing speed while the run button is held, when `swim_run_allowed` says so.
+var swim_run_speed: int = TMotion.FASTER
+## Whether holding the run button speeds up surfing: `func() -> bool`. Empty: never, as in B2W2
+## (`FieldPlayerGrid_UpdateSurfMove`: always `ACMD_WALK_4F`) and pokeemerald (surfing walks fast).
+static var swim_run_allowed: Callable = Callable()
 var slide_speed: int = TMotion.FAST
 var turn_speed: int = TMotion.IN_PLACE_FAST
 var bump_speed: int = TMotion.IN_PLACE_SLOW
@@ -112,11 +117,16 @@ func _moving(world: TWorld, actor: TActor, direction: int) -> void:
 	actor.sliding = false
 	slide_stopped = false
 	if actor.swimming:
-		world.force_step(actor, direction, swim_speed)
+		world.force_step(actor, direction, swim_run_speed if run_held and swims_faster() else swim_speed)
 	elif run_held and _can_run_here(world, actor):
 		world.force_step(actor, direction, run_speed)
 	else:
 		world.force_step(actor, direction, walk_speed)
+
+
+## Whether the run button makes surfing faster now (`swim_run_allowed`).
+static func swims_faster() -> bool:
+	return swim_run_allowed.is_valid() and bool(swim_run_allowed.call())
 
 
 func _try_forced_movement(world: TWorld, actor: TActor) -> bool:

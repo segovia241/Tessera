@@ -215,13 +215,19 @@ func _test_rule_leave_water_blocked_by_actor() -> void:
 
 
 func _test_rule_swim_speed() -> void:
-	var world: TWorld = _world(["~~~~"])
+	var world: TWorld = _world(["~~~~~~~~~~~~~~~~"])
 	var pc: TPlayerController = _player(world, Vector2i(0, 0), TDir.RIGHT)
 	var p: TActor = world.get_actors()[0]
 	p.swimming = true
 	pc.set_input(TDir.RIGHT, true)
 	world.tick()
 	check_eq(p.motion, TMotion.FAST, "surfing moves at the fast speed, run ignored (PlayerWalkFast / ACMD_WALK_4F)")
+	var before: Callable = TPlayerController.swim_run_allowed
+	TPlayerController.swim_run_allowed = func() -> bool: return true
+	for i: int in 20:
+		world.tick()
+	check_eq(p.motion, TMotion.FASTER, "with swim_run_allowed (FLAG_SURF_RUN) the run button surfs faster")
+	TPlayerController.swim_run_allowed = before
 
 
 func _test_rule_slide_stops_at_ledge() -> void:

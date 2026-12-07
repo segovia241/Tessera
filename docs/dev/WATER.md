@@ -44,7 +44,10 @@ is drawn with its tiles as before.
   `TWaterView.surface_material`.
 - **Surfing shadow**: a character on the water (`TActor.swimming`, or riding) gets a dark oval on
   the water under what it rides (`TWaterView.surf_shadow_of`; the character's own shadow is hidden
-  while it surfs).
+  while it surfs), as wide as its shadow on land (`TWaterView.surf_shadow_scale`, 1.0: pokebw2 keeps
+  the actor's own 16x16 shadow under the surfing Pokémon, `fldeff_shadow.c`, never hidden for Surf). It
+  was 2.4 times that (a 33x20 oval under a 32-pixel character, wider than the mount); now 14x8, mostly
+  under the mount.
 - **Foam lines** keep one thickness (`foam_width`, the distance to the field's contour divided by
   its slope) and thin out where the foam ends instead of breaking.
 - **Lava** (`lava_surface.gdshader`): the same play with the behaviors `lava` (`TBehavior.LAVA`,

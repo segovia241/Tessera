@@ -51,7 +51,8 @@ card per effect (playing preview, behavior, frames, seconds per frame, In front,
 copies a sprite sheet into `res://assets/step_effects/` with its frames guessed; every change is
 written at once. The game side is the runtime's `TStepEffects` / `TStepEffectSprite`
 (`addons/tessera_runtime/field/`): when a character enters a cell whose behavior has an effect, a
-sprite plays on the cell, y-sorted just in front of or behind the character, and with Hold keeps
+sprite plays on the cell, y-sorted just in front of or behind the character (one behind is sorted a
+cell higher, drawn on its cell, so a character still stepping down into the cell, a surfer, stays over it), and with Hold keeps
 its last frame while the character stays (Emerald's tall grass). Two more fields of the file, not
 shown in the Effects tab yet: `linger` (seconds the last frame stays, fading out, footprints) and
 `turn` (the sprite is centred on the cell and turned the way the character walks, the sheet drawn

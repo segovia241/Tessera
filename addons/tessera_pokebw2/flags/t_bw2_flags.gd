@@ -11,7 +11,9 @@ extends RefCounted
 ## battles, once a side and battle, and `FLAG_BATTLE_TERA` (off): they may Terastallize, with the
 ## same limit (Gen 5 has neither), and `FLAG_FIELD_MOVES_WITHOUT_LEARNING` (off): a field move
 ## (Cut, Surf...) can be used when a party Pokémon can learn it, without knowing it (La Base de Sky's
-## `USE_HM_WITHOUT_LEARNING_THEM`; B2W2 asks for one that knows it). The special
+## `USE_HM_WITHOUT_LEARNING_THEM`; B2W2 asks for one that knows it), and `FLAG_SURF_RUN` (off):
+## holding the run button while surfing goes twice as fast (`TPlayerController.swim_run_speed`; B2W2
+## and Emerald surf at one speed, the run button does nothing). The special
 ## `GetBadgeCount` counts the badges. A game turns a default around with the project setting
 ## `tessera/flags/<name>` and changes the values from scripts (`setflag`, `clearflag`).
 
@@ -32,6 +34,7 @@ const CAPTURE_EXP: StringName = &"FLAG_CAPTURE_EXP"
 const BATTLE_DYNAMAX: StringName = &"FLAG_BATTLE_DYNAMAX"
 const BATTLE_TERA: StringName = &"FLAG_BATTLE_TERA"
 const FIELD_MOVES_WITHOUT_LEARNING: StringName = &"FLAG_FIELD_MOVES_WITHOUT_LEARNING"
+const SURF_RUN: StringName = &"FLAG_SURF_RUN"
 
 
 static func register() -> void:
@@ -57,6 +60,9 @@ static func register() -> void:
 	tera.description_key = "BW2_FLAG_BATTLE_TERA_INFO"
 	var unlearned: TGameFlags.Definition = TGameFlags.define_switch(FIELD_MOVES_WITHOUT_LEARNING, false, "BW2_FLAG_FIELD_MOVES_WITHOUT_LEARNING", SECTION_FIELD, OWNER)
 	unlearned.description_key = "BW2_FLAG_FIELD_MOVES_WITHOUT_LEARNING_INFO"
+	var surf_run: TGameFlags.Definition = TGameFlags.define_switch(SURF_RUN, false, "BW2_FLAG_SURF_RUN", SECTION_FIELD, OWNER)
+	surf_run.description_key = "BW2_FLAG_SURF_RUN_INFO"
+	TPlayerController.swim_run_allowed = surf_runs
 	TScript.register_special("GetBadgeCount", badge_count_special)
 
 
@@ -89,6 +95,11 @@ static func can_surf() -> bool:
 ## Whether a field move may be used by a party Pokémon that can learn it without knowing it.
 static func field_moves_without_learning() -> bool:
 	return TGameFlags.flag(FIELD_MOVES_WITHOUT_LEARNING)
+
+
+## Whether the run button makes surfing faster (`FLAG_SURF_RUN`).
+static func surf_runs() -> bool:
+	return TGameFlags.flag(SURF_RUN)
 
 
 ## Whether walking never meets wild Pokémon (`FLAG_NO_ENCOUNTERS`, the debug menu's switch).

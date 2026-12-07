@@ -29,6 +29,11 @@ const SURF_SHADOW_COLOR: Color = Color(0.02, 0.1, 0.35, 0.45)
 const CUT_META: StringName = &"cut_of"
 ## How many cells under a character its reflection can reach.
 const REFLECTION_CELLS: int = 2
+
+## How much wider than the character's own shadow on land its shadow on the water is while it surfs.
+## B2W2 keeps the actor's own shadow under the surfing Pokémon (`fldeff_shadow.c`: a 16x16
+## billboard, not hidden while surfing): 1.0. It was 2.4, an oval wider than the mount.
+static var surf_shadow_scale: float = 1.0
 ## How many of an open water tile's colours the surface knows (`water_surface.gdshader`).
 const MAX_TILE_COLORS: int = 8
 
@@ -474,7 +479,7 @@ func _shade(node: TesseraActor, body: Sprite2D) -> void:
 		shadow.modulate = SURF_SHADOW_COLOR
 		_holder.add_child(shadow)
 		_surf_shadows[node] = shadow
-	var width: int = int(float(body.texture.get_width()) / float(maxi(1, body.hframes)) * 2.4)
+	var width: int = int(float(body.texture.get_width()) / float(maxi(1, body.hframes)) * surf_shadow_scale)
 	shadow.texture = TesseraActor.shadow_texture(width)
 	shadow.self_modulate = Color(1, 1, 1, 1.0 / maxf(0.01, TesseraActor.SHADOW_ALPHA))
 	shadow.visible = true

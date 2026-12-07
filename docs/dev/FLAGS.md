@@ -78,6 +78,7 @@ before.
 | `FLAG_BADGE01_GET`..`FLAG_BADGE08_GET` | pokebw2 | `BW2_FLAGS_SECTION_BADGES` | off | `TBw2Flags.has_badge(n)`, `badge_count()`, the special `GetBadgeCount` |
 | `FLAG_CAN_SURF` (`TBw2Flags.CAN_SURF`) | pokebw2 | `BW2_FLAGS_SECTION_FIELD` | on | `TBw2Surf.allowed` (with `required_flag`, still supported) |
 | `FLAG_FIELD_MOVES_WITHOUT_LEARNING` (`TBw2Flags.FIELD_MOVES_WITHOUT_LEARNING`) | pokebw2 | `BW2_FLAGS_SECTION_FIELD` | off (on in the Kuronia template) | `TBw2FieldMoves.user`: a party Pokémon that can learn a field move uses it without knowing it (`FIELD_MOVES.md`) |
+| `FLAG_SURF_RUN` (`TBw2Flags.SURF_RUN`) | pokebw2 | `BW2_FLAGS_SECTION_FIELD` | off (on in the Kuronia template) | `TPlayerController.swim_run_allowed`: the run button held while surfing goes at `swim_run_speed` (`FASTER`), twice the surfing speed; B2W2 and Emerald surf at one speed (`SURF.md`) |
 | `FLAG_NO_ENCOUNTERS` (`TBw2Flags.NO_ENCOUNTERS`) | pokebw2 | `BW2_FLAGS_SECTION_FIELD` | off | `TBw2Encounters.is_active`: on, walking never meets wild Pokémon (the debug menu's Wild encounters switch) |
 | `VAR_REPEL_STEP_COUNT` (`TBw2Flags.REPEL_STEPS`, number 0..255) | pokebw2 | `BW2_FLAGS_SECTION_FIELD` | 0 | `TBw2Encounters`: Repel's steps, one less each step (`WILD_ENCOUNTERS.md`) |
 | `VAR_LEVEL_CAP` (`TBw2LevelCap.CAP`, number 0..100), `FLAG_LEVEL_CAPS`, `VAR_LEVEL_CAP_EXP` (choice) | pokebw2 | `BW2_FLAGS_SECTION_LEVEL_CAP` | 0, on, none | `TBw2LevelCap`: the level cap (`pokebw2/CHALLENGE.md`) |

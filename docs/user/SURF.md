@@ -14,8 +14,10 @@ To make Surf wait for a badge or an event, turn its default off with the project
 `tessera/flags/FLAG_CAN_SURF` and `setflag(FLAG_CAN_SURF)` from the script that gives it (example
 in `FLAGS.md`).
 
-While surfing the player moves at running speed, cannot run or jump ledges, and the Pokémon that
-follow the player hide until it lands.
+While surfing the player moves at running speed, cannot jump ledges, and the Pokémon that follow
+the player hide until it lands. Holding the run button does nothing, as in Black 2 and White 2,
+unless the game flag `FLAG_SURF_RUN` is on (`tessera/flags/FLAG_SURF_RUN`, on in Kuronia projects):
+then it surfs twice as fast while the button is held.
 
 Saving while surfing keeps it, as in Black 2 and White 2: **Continue** puts the player back on the
 same water, surfing, with the followers still hidden.

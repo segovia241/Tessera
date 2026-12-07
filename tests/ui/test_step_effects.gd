@@ -44,6 +44,14 @@ func run() -> void:
 		actor.cell = cell + Vector2i.RIGHT
 		await _wait(0.1)
 		check(not is_instance_valid(sprite), "hold: gone when the character leaves")
+	var ripple: TStepEffects.Effect = TStepEffects.Effect.new()
+	ripple.front = false
+	ripple.frame_size = Vector2i(16, 16)
+	var under: TStepEffectSprite = TStepEffectSprite.new()
+	under.setup(ripple, actor, cell, map)
+	check(under.position.y < map.cell_to_local(cell).y and is_equal_approx(under.position.y + under.offset.y, map.cell_to_local(cell).y - TStepEffectSprite.FRONT_NUDGE),
+		"behind: sorted a cell higher, so a character stepping down into the cell stays over it, drawn on the cell")
+	under.free()
 	actor.facing = TDir.LEFT
 	map.world.cell_entered.emit(actor, cell, TBehavior.SAND)
 	var marks: Array[Node] = map.find_children("*", "TStepEffectSprite", false, false)
