@@ -44,7 +44,8 @@ Sources from 2026-12-06 (owner): missing logic comes from La Base de Sky
 
 ## F. Interfaces and multiplayer
 16. Screens that do not exist: Pokédex, DexNav, region map, trainer card.
-17. Template screens to restyle for Kuronia: bag, PC, summary, options, mart, multiplayer.
+17. Template screens to restyle for Kuronia: summary, options, mart, multiplayer (bag and PC
+    boxes done).
 18. Full multiplayer: the new rooms screen, trades, quick emotes or chat, battle rules.
 
 ## Trailer scenes

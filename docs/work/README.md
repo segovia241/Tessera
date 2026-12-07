@@ -10,4 +10,4 @@ owner has asked to be written here goes in this folder.
 - [CODE.md](CODE.md): how code is written: explicit types, zero warnings, texts, scenes, git.
 - [SESSION.md](SESSION.md): how the owner's instructions are read, measured, tested without the
   owner, verified and reported; how the owner works and the lessons of 2026-12-01 and 2026-12-02;
-  the release; where the last work stands (read "Where the work stands (2026-12-02...)" first).
+  the release; where the last work stands (read "Where the work stands (2026-12-06...)" first).

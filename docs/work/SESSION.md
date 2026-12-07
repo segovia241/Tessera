@@ -209,7 +209,65 @@ The owner asked for this to be checked and written for the next session. It adds
 - **`cd` into `~/.cache`** in a command leaves the shell outside the repository: start each command
   with `cd /home/noom/Documents/GitHub/Tessera`.
 
-## Where the work stands (2026-12-02, branch `water-shader`)
+## Where the work stands (2026-12-06, branch `trailer-2026-12-06`)
+
+Read this first. The main folder `~/Documents/GitHub/Tessera` is on `trailer-2026-12-06`; `trailer`
+and `kuronia-pc-boxes` point at the same commit (`20c76eca`). Nothing of the 6 newest commits is
+pushed (`origin/trailer` is at `bde954af`); ask before pushing. Every other branch is inside it
+except `bw-map-tiles` and `battle-anim-reimport`, left out on purpose. All the worktrees of
+`Tessera-wt/` were closed on the owner's request: work in the main folder, without subagents
+(the owner asks for them when wanted).
+
+What the next work is: the Kuronia trailer, `addons/tessera_kuronia/TRAILER.md` (blocks A to F,
+agreed with the owner). Missing logic comes from La Base de Sky, art from pokebw2. Kuronia lives
+only in `addons/tessera_kuronia/`; the templates stay untouched.
+
+### Done on 2026-12-06: Kuronia's PC boxes
+
+The `box` screen in Kuronia's style, laid out after Sword / Shield (pictures the owner sent):
+party on the left, the box in the middle, the Pokémon's panel on the right. All of it is described
+in `addons/tessera_kuronia/README.md` ("PC boxes") and `docs/user/pokebw2/POKEMON_STORAGE.md`.
+
+- Scenes: `addons/tessera_kuronia/screens/box/` (screen, slot, party slot, list entry, wallpaper
+  entry), registered in `addons/tessera_kuronia/app/module.gd`. They were written by a generator,
+  `~/Documents/GitHub/TesseraTestKit/kuronia/make_box_scenes.py`, which reproduces the committed
+  scenes exactly: change the generator and run it, or edit the scenes by hand and stop using it.
+- Font: Emerald's (`fonts/power_red_and_blue_intl.ttf`) through `fonts/emerald_text_*.tres`
+  (LabelSettings at 26 with 3 stacked shadows, 1 pixel right, down and diagonal, as Emerald). A
+  coloured text gets its own LabelSettings: `self_modulate` would tint the shadow too.
+- Wallpapers: Black 2's 24 wallpapers. The body fills the whole pale blue side at x4 under a 4 %
+  veil (the owner's choice, an exception to 1:1); the banner at 1:1 behind the box's name.
+- Wallpaper picker: A on the box's name, Fondo: 24 thumbnails, the one under the cursor shown at
+  once, A keeps, B puts the old one back. Generic in `TBoxScreen` (`wallpaper_picker`,
+  `TBoxWallpaperEntry`); without a picker the option goes to the next wallpaper, as before.
+- Runtime additions in `addons/tessera_pokebw2/screens/box/`: icons from any provider (Kuronia's
+  72x56, one frame), party names and levels, info panel fields, `TBoxListEntry`,
+  `TBoxWallpaperEntry`. Test: `tests/run.sh test_box_screen` (51 checks).
+- Pictures: `TesseraTestKit/kuronia/box_shots.gd` in a Kuronia project made from this branch
+  (`~/.cache/tessera_tests/kuronia_boxes/proj/Kuronia`, made with
+  `~/.cache/tessera_tests/unified/create.gd`; copy changed files into it, the screen also into its
+  `screens/box/`). Arguments: `-- <out> <name>=registered`.
+
+Pending on the boxes, known to the owner:
+
+- The picker was reached in tests and pictures by calling it, not through the box's menu.
+- Not tried on the phone nor with the touch pad.
+- The slots look grey over dark wallpapers (Black Kyurem's).
+- The panel shows "?" for species without a battle sprite in the test game (53 ship), and
+  B2W2 icons for species above #251; no stats or moves in the panel; no hand lifting a Pokémon.
+
+### Lessons of 2026-12-06
+
+- Screens asleep (DPMS off) make captures hang or come out black: `kscreen-doctor --dpms on` before
+  each capture.
+- Godot runs muted: `--audio-driver Dummy` in every command.
+- Godot makes `.import` and `.uid` files for pictures and scripts that were added without them:
+  commit them with their file, or they show as changes in every folder.
+- Two folders cannot have the same branch checked out; check `git worktree list` before switching.
+- The owner shows a look by rounds ("dale más color", "baja el velo más"): change one value,
+  capture, send, say what still differs.
+
+## Where the work stood (2026-12-02, branch `water-shader`)
 
 `water-shader` was made from `integration` at `25bd214f` and is at `250470bd`; nothing after
 `3b750231` is pushed (16 commits on `integration`, 4 more on `water-shader`). `main` stays at
