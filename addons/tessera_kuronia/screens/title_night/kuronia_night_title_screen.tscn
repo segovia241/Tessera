@@ -25,6 +25,8 @@
 [ext_resource type="FontFile" path="res://addons/tessera_kuronia/fonts/m5x7.ttf" id="pixel_font"]
 [ext_resource type="Shader" path="res://addons/tessera_kuronia/screens/title/shaders/glow_pulse.gdshader" id="sh_glow"]
 [ext_resource type="Shader" path="res://addons/tessera_kuronia/screens/title/shaders/vignette.gdshader" id="sh_vignette"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/decide1.ogg" id="snd_decide1"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/bgm/title.ogg" id="snd_title"]
 [sub_resource type="FontVariation" id="press_font"]
 base_font = ExtResource("pixel_font")
 spacing_glyph = 4
@@ -522,6 +524,8 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1")
+press_sound = ExtResource("snd_decide1")
+music = ExtResource("snd_title")
 animations = NodePath("Animations")
 intro_animation = &""
 return_animation = &"title_return"

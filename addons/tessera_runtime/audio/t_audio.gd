@@ -66,6 +66,11 @@ static func play_sfx(stream: AudioStream) -> void:
 		_sfx_player.play()
 
 
+## The stream `play_ui` played last (null before any).
+static func last_ui() -> AudioStream:
+	return _ui_player.stream if _ui_player != null and is_instance_valid(_ui_player) else null
+
+
 ## The stream `play_sfx` played last (null before any).
 static func last_sfx() -> AudioStream:
 	return _sfx_player.stream if _sfx_player != null and is_instance_valid(_sfx_player) else null

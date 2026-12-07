@@ -2,7 +2,10 @@ class_name TTitleMenuScreen
 extends TCursorScreen
 ## The menu after the title (screen id `title_menu`): a row per entry of `TTitleMenu`, and what
 ## the save holds, built by `TSavePreviews`, next to Continue. Cancel goes back to the title.
-## Starting a new game while a save exists asks first, in `warning`.
+## Starting a new game while a save exists asks first, in `warning`. A row or a button of the warning
+## touched or clicked sounds as A does (`choose_sound`); the warning has its own sounds for opening
+## and for going back. The screen's `music` stops when Continue or New Game leaves for a map (a map
+## without music would keep it); a New Game that opens a screen first (the rules) keeps it playing.
 
 ## Where the rows are added.
 @export var rows: Container
@@ -29,6 +32,11 @@ extends TCursorScreen
 @export var warning_confirm_frame: CanvasItem
 ## Shown only while the back button of the warning is the selected item.
 @export var warning_back_frame: CanvasItem
+@export_group("Sounds")
+## Played when the warning opens and when it is left without starting (its back button, B).
+@export var warning_open_sound: AudioStream
+@export var warning_back_sound: AudioStream
+@export_group("")
 
 var menu_rows: Array[TTitleMenuRow] = []
 var preview_nodes: Array[Node] = []
@@ -40,7 +48,7 @@ func _opened() -> void:
 	if warning_confirm_button != null:
 		warning_confirm_button.pressed.connect(confirm_new_game)
 	if warning_back_button != null:
-		warning_back_button.pressed.connect(close_warning)
+		warning_back_button.pressed.connect(_on_warning_back)
 	if warning != null:
 		warning.visible = false
 	rebuild()
@@ -116,6 +124,7 @@ func ask_new_game() -> bool:
 		return false
 	warning_open = true
 	warning.visible = true
+	TAudio.play_ui(warning_open_sound)
 	var list: Array[Control] = [warning_confirm_button]
 	if warning_back_button != null:
 		list.append(warning_back_button)
@@ -147,6 +156,7 @@ func close_warning() -> void:
 
 func _action(action_name: StringName) -> bool:
 	if warning_open and action_name == &"cancel":
+		TAudio.play_ui(warning_back_sound)
 		close_warning()
 		return true
 	return super._action(action_name)
@@ -182,10 +192,29 @@ func _item_activate(item: Control) -> void:
 
 
 func _on_row_pressed(row: TTitleMenuRow) -> void:
-	if warning_open:
+	if warning_open or is_closing or not is_top():
 		return
 	select_item(row, false)
+	TAudio.play_ui(choose_sound)
 	run(row.entry)
+
+
+## The back button of the warning, pressed by touch or by A: its sound is played after the press's own
+## (`choose_sound`), so going back always sounds as going back.
+func _on_warning_back() -> void:
+	if warning_open:
+		_play_back_sound.call_deferred()
+	close_warning()
+
+
+func _play_back_sound() -> void:
+	TAudio.play_ui(warning_back_sound)
+
+
+## Stops the screen's `music` when it is still the one playing (the game is leaving for a map).
+func stop_music() -> void:
+	if music != null and TMapMusic.current() == music:
+		TMapMusic.stop()
 
 
 func _clear(holder: Node) -> void:

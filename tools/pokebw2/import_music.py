@@ -8,6 +8,10 @@ with an .import that loops from where the loop starts; jingles (`JINGLES`, playe
 templates/pokebw2/assets/audio/me/<name>.ogg. Scripts name them MUS_<NAME> and ME_<NAME>
 (`playbgm(MUS_POKECEN)`, `playfanfare(ME_ASA)`), and maps set them as their music. `--only` renders
 just the tracks and jingles named.
+Tracks the Pokémon module itself plays (`MODULE_TRACKS`: the title's, which game screens name in their
+`music`) go to addons/tessera_pokebw2/audio/bgm/<name>.ogg, so they exist in every project and in the
+repository's tests. A sequence without a loop (SEQ_BGM_TITLE: the game plays it once over the title and
+goes back to the opening) is rendered whole and loops from its start.
 """
 import os
 import sys
@@ -22,6 +26,9 @@ TRACKS = {
     "labo": "the professor's lab",
     "pokecen": "Pokémon Centers",
     "d_01": "forests (Pinwheel Forest's inner part, pinwheel_forest_2 zone)",
+}
+MODULE_TRACKS = {
+    "title": "the title screen (SEQ_BGM_TITLE, cdemo_main.c); no loop in the sequence",
 }
 JINGLES = {
     "asa": "healing (Pokémon Center, bed)",
@@ -59,17 +66,20 @@ def main() -> None:
     jingles = ROOT / "templates/pokebw2/assets/audio/me"
     music.mkdir(parents=True, exist_ok=True)
     jingles.mkdir(parents=True, exist_ok=True)
-    for name in TRACKS:
-        if only and name not in only:
-            continue
-        out = music / (name + ".ogg")
-        try:
-            loop = render(snd, name, str(out))
-        except SystemExit:
-            loop = None
-            render(snd, name, str(out), one_shot=True)
-        (music / (name + ".ogg.import")).write_text(IMPORT.format(loop="true", offset=repr(loop or 0.0)))
-        print(name, "loop at", loop)
+    module_music = ROOT / "addons/tessera_pokebw2/audio/bgm"
+    module_music.mkdir(parents=True, exist_ok=True)
+    for folder, names in ((music, TRACKS), (module_music, MODULE_TRACKS)):
+        for name in names:
+            if only and name not in only:
+                continue
+            out = folder / (name + ".ogg")
+            try:
+                loop = render(snd, name, str(out))
+            except SystemExit:
+                loop = None
+                render(snd, name, str(out), one_shot=True)
+            (folder / (name + ".ogg.import")).write_text(IMPORT.format(loop="true", offset=repr(loop or 0.0)))
+            print(name, "loop at", loop)
     for name in JINGLES:
         if only and name not in only:
             continue

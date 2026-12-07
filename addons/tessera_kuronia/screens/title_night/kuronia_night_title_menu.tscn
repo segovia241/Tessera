@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://addons/tessera_runtime/screens/title_menu/t_title_menu_screen.gd" id="1"]
 [ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/title_night/kuronia_night_title_menu_row.tscn" id="row"]
@@ -6,6 +6,11 @@
 [ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="space_font"]
 [ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/title_night/kuronia_night_save_preview.tscn" id="state_preview"]
 [ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/title_night/kuronia_night_party_preview.tscn" id="party_preview"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/cancel1.ogg" id="snd_cancel1"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/decide1.ogg" id="snd_decide1"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/open1.ogg" id="snd_open1"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/select1.ogg" id="snd_select1"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/bgm/title.ogg" id="snd_title"]
 
 [sub_resource type="FontVariation" id="menu_font"]
 fallbacks = Array[Font]([ExtResource("space_font")])
@@ -140,6 +145,12 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1")
+move_sound = ExtResource("snd_select1")
+choose_sound = ExtResource("snd_decide1")
+close_sound = ExtResource("snd_cancel1")
+warning_open_sound = ExtResource("snd_open1")
+warning_back_sound = ExtResource("snd_cancel1")
+music = ExtResource("snd_title")
 rows = NodePath("Rows")
 row_scene = ExtResource("row")
 previews = NodePath("SavePanel/Previews")

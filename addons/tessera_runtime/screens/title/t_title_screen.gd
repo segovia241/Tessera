@@ -36,6 +36,8 @@ const RESET_ANIMATION: StringName = &"RESET"
 @export var skip_actions: Array[StringName] = [&"interact", &"cancel", &"pause", &"menu"]
 ## The game actions that leave the title.
 @export var press_actions: Array[StringName] = [&"interact", &"pause"]
+## Played when a press leaves the title (a button, a click or a tap), on the UI bus.
+@export var press_sound: AudioStream
 
 var phase: Phase = Phase.NONE
 var idle_time: float = 0.0
@@ -120,6 +122,7 @@ func loop_title() -> void:
 
 func leave() -> void:
 	_set_phase(Phase.LEAVE)
+	TAudio.play_ui(press_sound)
 	if not _play(leave_animation):
 		_open_next()
 

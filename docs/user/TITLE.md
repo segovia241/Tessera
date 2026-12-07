@@ -38,6 +38,26 @@ The menu lists Continue, New Game and Options. Continue shows what the save hold
 name, the place, the play time and the player's sprite (and the party in Pokémon projects).
 Starting a new game while a save exists asks first. B goes back to the title.
 
+Every screen has an **Open Sound** and a **Close Sound**, and a **Music** that starts when it opens
+(the same track already playing goes on, so a title and its menu can share one). The menu also has
+the sounds of its cursor and of a choice (A, a click or a tap), and **Warning Open Sound** and
+**Warning Back Sound** for the question before a new game; the title has a **Press Sound**. In a
+Kuronia project the title, its menu and the New Game rules play Black 2 / White 2's title music,
+looping, with the Options screen's sounds. The music stops when Continue loads the game.
+
+## New Game in Kuronia projects
+
+New Game opens the rules screen (`screens/challenge/`). First the player chooses how to play:
+Normal, Nuzlocke or Randomlocke (one card each, `kuronia_challenge_modes.tscn`, a card is
+`kuronia_challenge_mode_card.tscn`). Then the rules of that mode show, a tab each: Normal only the
+level cap, Nuzlocke its clauses and the level cap, Randomlocke the Nuzlocke's, the randomizer's and
+the level cap. B goes back to the modes. Start asks "Begin the adventure?" with the mode and the
+rules chosen (`kuronia_challenge_confirm.tscn`); Begin starts the opening, Back returns to the
+rules. Everything works by touch: the cards, the tabs, the rows (a touch selects a row, a second
+changes it), the A, B and Start hints at the bottom and the question's buttons. The modes are
+resources on the screen's root (**Modes**): each names its sections and the switches it turns on
+and off (`FLAG_NUZLOCKE`, `FLAG_RANDOMIZER`).
+
 ## Saving
 
 Save in the menu on X asks "Would you like to save the game?". When the save belongs to another

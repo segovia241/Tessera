@@ -117,6 +117,7 @@ static func _continue_now(menu: TTitleMenuScreen) -> void:
 	if err != OK:
 		menu.fail("TITLE_MENU_CONTINUE_FAILED")
 		return
+	menu.stop_music()
 	TGameScreens.close_all()
 
 
@@ -144,6 +145,7 @@ static func _new_game_now(menu: TTitleMenuScreen) -> void:
 	TSave.new_game()
 	TGameScreens.close_all()
 	if is_scene(target):
+		menu.stop_music()
 		tree.change_scene_to_file(target)
 	else:
 		TGameScreens.open(tree, StringName(target))

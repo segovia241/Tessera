@@ -44,7 +44,10 @@ exported properties of that part.
   `is_top()`, signal `closed(result)`. Exports: `opaque` (hides the screens under it),
   `close_on_cancel`, `own_screens` (screen id to a scene that `open` uses instead of the registered
   one, for screens opened from this one only: Kuronia's bag picks a Pokémon on its own party cards
-  when Use or Give asks for the `party` screen). Everything a pad can do must also work by click or tap: use `Button`s (or
+  when Use or Give asks for the `party` screen), `open_sound`, `close_sound` (played on the UI bus,
+  `TAudio.play_ui`) and `music` (started by `TGameScreens.push` on the maps' music player,
+  `TMapMusic.play`: the same track already playing goes on, so the title, its menu and the New Game
+  rules share one; `TAudio.last_ui()` gives the last interface sound, for tests). Everything a pad can do must also work by click or tap: use `Button`s (or
   controls with `gui_input`) for anything selectable and move focus with the pad.
 - `TGameScreens` (static): `register(id, scene_path)` sets the default scene of an id (a later
   call replaces it: a module's version), the project setting `tessera/screens/<id>` overrides

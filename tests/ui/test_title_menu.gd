@@ -8,6 +8,7 @@ const MODULE_PREVIEW: String = "res://addons/tessera_pokebw2/screens/title_menu/
 const START_SCENE: String = "res://tests/ui/scene_lib/title_start_scene.tscn"
 const HERO_SHEET: String = "res://tests/ui/scene_lib/title_test_sheet.png"
 const STORY_FLAG: StringName = &"test_story"
+const KURONIA_SCENE: String = "res://addons/tessera_kuronia/screens/title_night/kuronia_night_title_menu.tscn"
 
 static var extra_runs: int = 0
 static var extra_visible: bool = true
@@ -53,6 +54,8 @@ func run() -> void:
 		await _test_without_save(false)
 		await _test_with_save(false)
 		await _test_pointer(false)
+	if ResourceLoader.exists(KURONIA_SCENE):
+		await _test_kuronia_sounds()
 	TGameScreens.close_all()
 	TSave.delete_slot(0)
 	TSave.new_game()
@@ -440,3 +443,54 @@ func _check_preview_scenes(screen: TTitleMenuScreen, tag: String) -> void:
 	screen.rebuild()
 	first = screen.preview_nodes[0] if not screen.preview_nodes.is_empty() else null
 	check(first != null and first.scene_file_path == registered, "%s: without it the registered scene again" % tag)
+
+
+## Kuronia's menu: its music, a click sounding as A, the warning's own sounds, the music stopping when
+## Continue leaves for a map. Prints the order of the sounds, which cannot be heard here.
+func _test_kuronia_sounds() -> void:
+	_write_save()
+	ProjectSettings.set_setting(TTitleMenu.START_SETTING, START_SCENE)
+	TMapMusic.stop()
+	var screen: TTitleMenuScreen = (load(KURONIA_SCENE) as PackedScene).instantiate() as TTitleMenuScreen
+	TGameScreens.push(self, screen, TTitleMenu.SCREEN_ID)
+	await _frames(3)
+	var start_ms: int = Time.get_ticks_msec()
+	var music: AudioStream = screen.music
+	check(music != null and TMapMusic.current() == music, "kuronia: the menu starts its music")
+	var ogg: AudioStreamOggVorbis = music as AudioStreamOggVorbis
+	check(ogg != null and ogg.loop, "kuronia: an OGG that loops")
+	print("[sound] %d ms music %s" % [Time.get_ticks_msec() - start_ms, music.resource_path.get_file() if music != null else "none"])
+	_click_on(screen.row_of(TTitleMenu.OPTIONS))
+	await _frames(2)
+	check(TAudio.last_ui() == screen.choose_sound and screen.choose_sound != null, "kuronia: a click on a row plays the choose sound")
+	print("[sound] %d ms click Options: %s" % [Time.get_ticks_msec() - start_ms, _ui_name()])
+	var options: TGameScreen = TGameScreens.top()
+	if options != null and options != screen:
+		options.close()
+	await _frames(3)
+	_click_on(screen.row_of(TTitleMenu.NEW_GAME))
+	check(screen.warning_open and TAudio.last_ui() == screen.warning_open_sound and screen.warning_open_sound != null, "kuronia: the warning opens with its sound")
+	print("[sound] %d ms click New Game, warning: %s" % [Time.get_ticks_msec() - start_ms, _ui_name()])
+	await _frames(2)
+	_press(screen, TPad.DPAD_UP)
+	check(TAudio.last_ui() == screen.move_sound, "kuronia: moving in the warning sounds")
+	_press(screen, TPad.B)
+	check(not screen.warning_open and TAudio.last_ui() == screen.warning_back_sound and screen.warning_back_sound != null, "kuronia: B leaves the warning with its sound")
+	print("[sound] %d ms B in the warning: %s" % [Time.get_ticks_msec() - start_ms, _ui_name()])
+	_click_on(screen.row_of(TTitleMenu.NEW_GAME))
+	await _frames(2)
+	_click_on(screen.warning_back_button)
+	await _frames(2)
+	check(not screen.warning_open and TAudio.last_ui() == screen.warning_back_sound, "kuronia: a click on going back sounds as going back")
+	print("[sound] %d ms click Back in the warning: %s" % [Time.get_ticks_msec() - start_ms, _ui_name()])
+	_click_on(screen.row_of(TTitleMenu.CONTINUE).title_label)
+	await _until_loaded()
+	check(_scene_name() == "TitleTestStart" and TMapMusic.current() != music, "kuronia: Continue stops the menu's music on a map without music")
+	print("[sound] %d ms Continue: music %s" % [Time.get_ticks_msec() - start_ms, TMapMusic.current()])
+	await _leave_scene()
+	TSave.delete_slot(0)
+
+
+func _ui_name() -> String:
+	var stream: AudioStream = TAudio.last_ui()
+	return stream.resource_path.get_file() if stream != null else "none"
