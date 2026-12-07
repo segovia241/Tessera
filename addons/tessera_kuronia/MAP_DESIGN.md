@@ -88,6 +88,29 @@ them); the same rules hold for a map drawn by hand in the map editor.
 - **Kuronia's night is darker** than the template's: `effects/kuronia_screen_effects.tscn`, set by
   the module as `tessera/effects/scene`. Check every map at night: the lamps and windows must carry
   the picture.
+- **Noon looks like the art as drawn.** The effects light the map; they do not repaint it. At noon
+  in clear weather the colours stay those of the tiles (mean saturation within a few percent of the
+  effects off, nothing clipping that the art does not clip). Mornings and afternoons are only gently
+  warm, dusk warm but not orange, weathers change the mood without neon colours. Kuronia's values,
+  in `effects/kuronia_screen_effects.tscn` (2026-12-06):
+
+  | What | Value | Tessera's |
+  |---|---|---|
+  | saturation / contrast / brightness | 1.03 / 1.02 / 1.02 | 1.1 / 1.0 / 1.0 |
+  | bloom strength / threshold | 0.45 / 0.84 | 1.2 / 0.66 |
+  | vignette | 0.16 | 0.32 |
+  | cloud shadows | 0.32 | 0.5 |
+  | harsh sun lift / rays | 0.25 / 0.07 | 0.42 / 0.1 |
+  | tint 7:00, 8:24, 10:05 | (0.98, 0.92, 0.89), (1, 0.97, 0.93), (1, 0.99, 0.97) | (1, 0.93, 0.89), white, white |
+  | tint 12:00 | white | white |
+  | tint 14:24, 16:48, 18:14 | (1, 0.99, 0.97), (1, 0.96, 0.91), (0.98, 0.88, 0.79) | white, white, (1, 0.93, 0.84) |
+  | night, dawn 6:00, 19:26 | unchanged (the owner's darker night) | |
+  | weather moods | own set: milder tints for sandstorm, rain, downpour, storm; snow bloom 0.7 (was 1.3), harsh sun bloom 0.6, saturation 0.92 | |
+
+  The bloom was the main cause of the glare: it adds what passes the threshold channel by channel,
+  so at 0.66 the red of a light path or a roof crossed it and the path turned orange. Measured on the
+  four trailer maps against the effects off: noon went from +20 to +31 % mean saturation and 7 to
+  56 % of pixels with a channel at 255, to +2 to +3 % and the art's own clipping.
 - **Art 1:1, nothing invented.** Every tile is from Kuronia's sheets or drawn in PixelMath with a
   palette taken from them. Never a cave's inside or a volcano that the sheets do not have.
 
@@ -152,3 +175,4 @@ Each remark of the owner, with its date, in their words where they were given.
 | 2026-12-06 | "Ya estás mejorando, documenta cómo hacer mapas así de buenos". | This page. |
 | 2026-12-06 | Smoke on the 4 houses and the chimney piece OK; smoke "más visible de noche". | Lighter smoke (no dark shades, a white edge); rule "details must read at night too". |
 | 2026-12-06 | No light on the smoke; lighter smoke only. The puff looked detached from the chimney. | `SMOKE_LIGHT = None`; a wisp at the chimney's mouth in every frame and puffs closer together. |
+| 2026-12-06 | "Recalibra los shaders por clima y por hora para que se vean bien... en el mapa a las 12:00 los colores están demasiado fuertes, daña la vista". | Rule "noon looks like the art as drawn"; Kuronia's own colour, bloom, clouds, day tints and weather moods. |

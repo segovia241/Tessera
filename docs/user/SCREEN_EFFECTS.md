@@ -59,8 +59,14 @@ layer is number 1: over the map, under everything else.
 
 A game can keep its own look without touching that file: make a scene that inherits it (in the
 editor, New Inherited Scene), change the values there, and name it in the project setting
-`tessera/effects/scene`. A missing or empty setting uses Tessera's. Kuronia does this for a darker
-night (`addons/tessera_kuronia/effects/kuronia_screen_effects.tscn`, set by its project template).
+`tessera/effects/scene`. A missing or empty setting uses Tessera's. Kuronia does this
+(`addons/tessera_kuronia/effects/kuronia_screen_effects.tscn`, set by its project template): a darker
+night, and a calmer day that keeps its bright art as drawn. Tessera's glow (strength 1.2 from 0.66)
+and saturation 1.1 suit darker art; on art as light as Kuronia's they turn light paths and roofs
+orange and push about a fifth of the screen to a full channel at noon. Kuronia's scene uses
+saturation 1.03, contrast and brightness 1.02, a glow of 0.45 from 0.84, vignette 0.16, cloud shadows
+0.32, gently warm mornings and afternoons, a dusk of (0.98, 0.88, 0.79), its own weather moods and a
+smaller harsh sun lift (0.25). A game whose art is light can start from those values.
 
 ## Limits
 
