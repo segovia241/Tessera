@@ -90,7 +90,7 @@ Each agent saved its work as local commits (no push) on its own branch, worktree
 | Branch | Worktree | Tasks | State |
 |---|---|---|---|
 | `fix-box` | `Tessera-wt/box` | 10, 11, 12 | done, tests clean (`9be5c3bf`, `21ba68af`) |
-| `fix-world` | `Tessera-wt/world` | 5, 8, 9, 14, 15 | done; shipping the 4 trailer maps in `template/` stopped half way (WIP commit) |
+| `fix-world` | `Tessera-wt/world` | 5, 8, 9, 14, 15 | done, ends at `9aa8fbe8`; shipping the 4 trailer maps in `template/` not started (see below) |
 | `fix-menus` | `Tessera-wt/menus` | 1, 2, 3, 4, 6, 7, 13 | stopped half way (WIP commits) |
 
 Next: read `git log trailer-2026-12-06..<branch>` of each, finish the WIP parts, then merge the
@@ -99,3 +99,11 @@ the systems touched and the warnings check, `--import` once. Open points from th
 games made before keep old copies of the box/zones scenes in `screens/`; the template box screen
 has no visible Back for touch; pokebw2 also plays a lower cry (0.92) when a Pokémon in yellow HP
 comes in (not done). Captures: `~/.cache/tessera_tests/agent_{box,world,menus}/shots/`.
+
+Shipping the trailer maps (owner said yes): copy from `~/.cache/tessera_tests/trailer_maps/Kuronia`
+into `addons/tessera_kuronia/template/` at the same paths: the 4 `maps/trailer_*.tscn`,
+`tilesets/kuronia_last.tres`, `assets/tiles/atlases/` (borders, chimney_smoke, fountain_jet),
+`assets/encounters/trailer_{meadow,coast,crags}`, the 4 `PLACE_TRAILER_*` rows of `i18n/game.csv`,
+19 people sprites (`assets/bw2/characters/`), 23 overworld sprites, 21 icons and 20 animated folders
+(13 MB, ask the owner whether to ship them) and their cries. Then import, commit `.import`/`.uid`,
+fix the Kuronia README's `bw2_intro` row, and check a fresh project lands in trailer_town.
