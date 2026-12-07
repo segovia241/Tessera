@@ -45,6 +45,7 @@ order and handles input. Missing animations are skipped.
 | `next_screen` | `title_menu` | Opened after `title_leave` |
 | `idle_seconds` | 0 | Seconds on the title before the intro plays again (0 = never) |
 | `skip_actions`, `press_actions` | interact, cancel, pause, menu / interact, pause | Game actions that skip or leave |
+| `press_sound` | none | Played (UI bus) when a press leaves the title |
 
 `RESET` is applied before each animation, so each animation keys only what it changes. Phases:
 `NONE, INTRO, ENTER, TITLE, LEAVE`, signal `phase_changed`. Clicks and taps do what a press does.
@@ -128,7 +129,13 @@ save, `TSave.continue_game(tree, 0)`), New Game (20; asks first when a save exis
 (`continue_row_scene` for Continue when set) and places `TSavePreviews.build(slot_info)` inside
 the Continue row (`previews` of the row) or in the screen's `previews`. Exports: `rows`,
 `row_scene`, `continue_row_scene`, `previews`, `preview_panel`, `preview_scenes` (the menu's own scene for a registered preview id, so a game's menu shows the save its own way; an id that is not registered is not shown), `message_label`, `warning`,
-`warning_confirm_button`, `warning_back_button`, `warning_confirm_frame`, `warning_back_frame`.
+`warning_confirm_button`, `warning_back_button`, `warning_confirm_frame`, `warning_back_frame`,
+`warning_open_sound` (the warning opens), `warning_back_sound` (B in the warning, or its back
+button: played after the press's own sound, so going back always sounds as going back). A row
+clicked or touched plays `choose_sound` as A does. The screen's `music` (`TGameScreen`) stops when
+Continue, or a New Game whose start target is a scene, leaves for a map (`stop_music`: a map
+without music would keep it); a New Game that opens a screen first (Kuronia's rules) keeps it, and
+the opening (`bw2_intro`) plays its own.
 `TTitleMenuRow`: `title_label`, `selected_frame`, `idle_frame`, `new_mark`, `previews`.
 
 The game-state preview (`TStateSavePreview`, id `tessera.state`, order 0): player name, place,
@@ -146,6 +153,15 @@ B2W2 version: the user's sheet `61282.png` cut into the background, the rows (cy
 selected), the large Continue panel that holds the previews, and the "NEW" mark. Rows are 416x48
 (208x24 at 2x), Continue 416x224. Capitals use `power_green_narrow` at 24, other text
 `power_clear` at 26.
+
+Kuronia's title, its menu and its New Game rules play `addons/tessera_pokebw2/audio/bgm/title.ogg`:
+B2W2's `SEQ_BGM_TITLE` (the title screen's track, `cdemo_main.c`), rendered from pokebw2's sound
+data by `tools/pokebw2/import_music.py --only title` (`MODULE_TRACKS`). The sequence has no loop
+point (the game plays it once over the title and goes back to the opening), so the OGG (45 s) loops
+whole, from 0; its first note is at 0 s and it fades out by 44.6 s. What B2W2 plays on its own
+Continue / New Game menu was not found in the decompiled source. Their sounds are the Options
+screen's: `select1` (cursor), `decide1` (a choice, the press on the title), `cancel1` (back, the
+menu closing), `open1` (the warning opening).
 
 ## Save screen (`TSaveScreen`)
 

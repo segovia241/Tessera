@@ -91,6 +91,13 @@ of Kuronia's pause menu (white background, dark plates, blue accents), Kuronia's
   (`unknown_icon_material`) named "???"; a caught one in its colours with its name (`hud_scene` of
   the screen; it lives on the map overlay layer 52, under the game screens).
 
+Sounds (UI bus, Kuronia sets the Options screen's `select1`, `decide1`, `cancel1`): the Pokédex
+plays `move_sound` when the cursor or the filter moves (keys, a row or a tab touched),
+`choose_sound` on A (the details) and `close_sound` on closing; the DexNav `move_sound` when the
+section or the cursor moves, `choose_sound` when a section is entered or a search starts,
+`cancel_sound` when B leaves a section, `close_sound` on closing. A search closes every menu, so the
+last sound heard is the pause menu's closing one.
+
 ## The search on the map (`TBw2DexNavSearch`)
 
 Omega Ruby / Alpha Sapphire's DexNav search, simplified (B2W2 and La Base de Sky have none). Choosing

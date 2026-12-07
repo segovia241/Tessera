@@ -507,6 +507,14 @@ shortcut_button_keys = Dictionary[StringName, NodePath]({
 &"capture_zones": NodePath("ShortcutButtons/ZonesButton/Key"),
 &"link": NodePath("ShortcutButtons/LinkButton/Key")
 })
+entry_flags = Dictionary[StringName, StringName]({
+&"box": &"FLAG_SYS_PC_GET",
+&"dexnav": &"FLAG_SYS_DEXNAV_GET",
+&"link": &"FLAG_SYS_LINK_GET",
+&"party": &"FLAG_SYS_POKEMON_GET",
+&"pokedex": &"FLAG_SYS_POKEDEX_GET",
+&"town_map": &"FLAG_SYS_TOWN_MAP_GET"
+})
 
 [node name="Background" type="TextureRect" parent="." unique_id=31347515]
 layout_mode = 0
@@ -795,9 +803,10 @@ colors = Dictionary[StringName, Color]({
 &"trainer_card": Color(1, 0.8, 0.1, 1)
 })
 
-[node name="PartyLink" type="Node" parent="." node_paths=PackedStringArray("panel")]
+[node name="PartyLink" type="Node" parent="." node_paths=PackedStringArray("panel", "hidden_without_entry")]
 script = ExtResource("party_link")
 panel = NodePath("../Party")
+hidden_without_entry = NodePath("../Party/Plates")
 
 [node name="StateAnimations" type="AnimationPlayer" parent="."]
 libraries = {

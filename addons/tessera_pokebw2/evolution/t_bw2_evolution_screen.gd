@@ -228,10 +228,10 @@ func _cover_below(on: bool) -> void:
 ## The music playing as the scene opens fades out over 30 frames and stops (`GFL_SndBGMFadeOut(30)`
 ## in evolution_demo.c); it is played again when the scene closes.
 func _fade_music_out() -> void:
-	var music: AudioStreamPlayer = get_tree().root.get_node_or_null(^"TesseraMapMusic") as AudioStreamPlayer
-	if music != null and music.playing:
+	var music_player: AudioStreamPlayer = get_tree().root.get_node_or_null(^"TesseraMapMusic") as AudioStreamPlayer
+	if music_player != null and music_player.playing:
 		var fade: Tween = create_tween()
-		fade.tween_property(music, "volume_db", -60.0, MUSIC_FADE_FRAMES / FPS)
+		fade.tween_property(music_player, "volume_db", -60.0, MUSIC_FADE_FRAMES / FPS)
 		await fade.finished
 	TMapMusic.stop()
 

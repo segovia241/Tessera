@@ -13,14 +13,20 @@ extends RefCounted
 ## (Cut, Surf...) can be used when a party Pokémon can learn it, without knowing it (La Base de Sky's
 ## `USE_HM_WITHOUT_LEARNING_THEM`; B2W2 asks for one that knows it), and `FLAG_SURF_RUN` (off):
 ## holding the run button while surfing goes twice as fast (`TPlayerController.swim_run_speed`; B2W2
-## and Emerald surf at one speed, the run button does nothing). The special
-## `GetBadgeCount` counts the badges. A game turns a default around with the project setting
+## and Emerald surf at one speed, the run button does nothing). The pause menu's entries a game
+## may hide until the player gets them (`MENU_FLAGS`, all on, so a menu that does not name them in its
+## `TStartMenuScreen.entry_flags` shows them as before): `FLAG_SYS_POKEMON_GET` (the party),
+## `FLAG_SYS_POKEDEX_GET`, `FLAG_SYS_DEXNAV_GET`, `FLAG_SYS_TOWN_MAP_GET`, `FLAG_SYS_PC_GET` (the PC
+## boxes) and `FLAG_SYS_LINK_GET` (the link menu), named as pokeemerald's `FLAG_SYS_POKEDEX_GET`. The
+## special `GetBadgeCount` counts the badges. A game turns a default around with the project setting
 ## `tessera/flags/<name>` and changes the values from scripts (`setflag`, `clearflag`).
 
 const OWNER: StringName = &"pokebw2"
 const SECTION_BADGES: String = "BW2_FLAGS_SECTION_BADGES"
 const SECTION_FIELD: String = "BW2_FLAGS_SECTION_FIELD"
+const SECTION_MENU: String = "BW2_FLAGS_SECTION_MENU"
 const BADGES_ORDER: int = 20
+const MENU_ORDER: int = 25
 const FIELD_ORDER: int = 30
 const BADGE_COUNT: int = 8
 const BADGE_FORMAT: String = "FLAG_BADGE%02d_GET"
@@ -35,11 +41,23 @@ const BATTLE_DYNAMAX: StringName = &"FLAG_BATTLE_DYNAMAX"
 const BATTLE_TERA: StringName = &"FLAG_BATTLE_TERA"
 const FIELD_MOVES_WITHOUT_LEARNING: StringName = &"FLAG_FIELD_MOVES_WITHOUT_LEARNING"
 const SURF_RUN: StringName = &"FLAG_SURF_RUN"
+const POKEMON_GET: StringName = &"FLAG_SYS_POKEMON_GET"
+const POKEDEX_GET: StringName = &"FLAG_SYS_POKEDEX_GET"
+const DEXNAV_GET: StringName = &"FLAG_SYS_DEXNAV_GET"
+const TOWN_MAP_GET: StringName = &"FLAG_SYS_TOWN_MAP_GET"
+const PC_GET: StringName = &"FLAG_SYS_PC_GET"
+const LINK_GET: StringName = &"FLAG_SYS_LINK_GET"
+## The pause menu's flags, in their order in the debug menu.
+const MENU_FLAGS: Array[StringName] = [POKEMON_GET, POKEDEX_GET, DEXNAV_GET, TOWN_MAP_GET, PC_GET, LINK_GET]
 
 
 static func register() -> void:
 	TGameFlags.define_section(SECTION_BADGES, BADGES_ORDER)
 	TGameFlags.define_section(SECTION_FIELD, FIELD_ORDER)
+	TGameFlags.define_section(SECTION_MENU, MENU_ORDER)
+	for flag_name: StringName in MENU_FLAGS:
+		var shown: TGameFlags.Definition = TGameFlags.define_switch(flag_name, true, "BW2_" + String(flag_name), SECTION_MENU, OWNER)
+		shown.description_key = "BW2_" + String(flag_name) + "_INFO"
 	for number: int in range(1, BADGE_COUNT + 1):
 		var badge: TGameFlags.Definition = TGameFlags.define_switch(badge_flag(number), false, BADGE_LABEL_FORMAT % number, SECTION_BADGES, OWNER)
 		badge.description_key = "BW2_FLAG_BADGE_INFO"

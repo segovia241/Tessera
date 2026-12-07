@@ -1,0 +1,119 @@
+[gd_scene format=3]
+
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="font"]
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear_bold.ttf" id="bold"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/challenge/t_bw2_challenge_mode_card.gd" id="script"]
+
+[sub_resource type="StyleBoxEmpty" id="touch_empty"]
+
+[node name="KuroniaChallengeModeCard" type="Control" node_paths=PackedStringArray("title_labels", "description_label", "selected_mark", "normal_mark", "button")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 196.0
+offset_bottom = 168.0
+mouse_filter = 2
+script = ExtResource("script")
+title_labels = [NodePath("Normal/Title"), NodePath("Selected/Title")]
+description_label = NodePath("Text")
+selected_mark = NodePath("Selected")
+normal_mark = NodePath("Normal")
+button = NodePath("Touch")
+
+[node name="Normal" type="Node2D" parent="."]
+
+[node name="Plate" type="Polygon2D" parent="Normal"]
+color = Color(0.102, 0.137, 0.165, 1)
+polygon = PackedVector2Array(10, 0, 196, 0, 186, 168, 0, 168)
+
+[node name="Band" type="Polygon2D" parent="Normal"]
+color = Color(0.059, 0.086, 0.106, 1)
+polygon = PackedVector2Array(10, 0, 196, 0, 193.9, 36, 7.9, 36)
+
+[node name="Stripe" type="Polygon2D" parent="Normal"]
+color = Color(0.208, 0.251, 0.294, 1)
+polygon = PackedVector2Array(14, 11, 18, 11, 15, 25, 11, 25)
+
+[node name="Title" type="Label" parent="Normal"]
+offset_left = 24.0
+offset_top = 8.0
+offset_right = 364.0
+offset_bottom = 48.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.706, 0.741, 0.788, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 26
+text = "KURONIA_MODE_NUZLOCKE"
+vertical_alignment = 1
+uppercase = true
+
+[node name="Selected" type="Node2D" parent="."]
+visible = false
+
+[node name="Fill" type="Polygon2D" parent="Selected"]
+color = Color(0.067, 0.184, 0.275, 1)
+polygon = PackedVector2Array(10, 0, 196, 0, 186, 168, 0, 168)
+
+[node name="Band" type="Polygon2D" parent="Selected"]
+color = Color(0.133, 0.655, 0.992, 1)
+polygon = PackedVector2Array(10, 0, 196, 0, 193.9, 36, 7.9, 36)
+
+[node name="Frame" type="Line2D" parent="Selected"]
+points = PackedVector2Array(10.5, 0.5, 195.5, 0.5, 185.5, 167.5, 0.5, 167.5)
+closed = true
+width = 1.0
+default_color = Color(0.133, 0.655, 0.992, 1)
+
+[node name="Stripe" type="Polygon2D" parent="Selected"]
+color = Color(0.043, 0.063, 0.078, 1)
+polygon = PackedVector2Array(14, 11, 18, 11, 15, 25, 11, 25)
+
+[node name="Title" type="Label" parent="Selected"]
+offset_left = 24.0
+offset_top = 8.0
+offset_right = 364.0
+offset_bottom = 48.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 26
+text = "KURONIA_MODE_NUZLOCKE"
+vertical_alignment = 1
+uppercase = true
+
+[node name="Text" type="Label" parent="."]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 46.0
+offset_right = 362.0
+offset_bottom = 400.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+text = "KURONIA_MODE_NUZLOCKE_INFO"
+autowrap_mode = 3
+
+[node name="Dash" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 152.0
+offset_right = 34.0
+offset_bottom = 156.0
+mouse_filter = 2
+color = Color(0.133, 0.655, 0.992, 1)
+
+[node name="Touch" type="Button" parent="."]
+layout_mode = 0
+offset_right = 196.0
+offset_bottom = 168.0
+focus_mode = 0
+flat = true
+theme_override_styles/normal = SubResource("touch_empty")
+theme_override_styles/hover = SubResource("touch_empty")
+theme_override_styles/pressed = SubResource("touch_empty")
+theme_override_styles/hover_pressed = SubResource("touch_empty")
+theme_override_styles/focus = SubResource("touch_empty")
+theme_override_styles/disabled = SubResource("touch_empty")

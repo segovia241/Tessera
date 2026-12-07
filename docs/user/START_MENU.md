@@ -21,3 +21,27 @@ TStartMenu.register(&"card", "GAME_TRAINER_CARD", &"trainer_card", 40)
 
   It opens the screen `trainer_card` (register its scene with `TGameScreens.register`). Order
   decides the position: Pokédex 10, Pokémon 20, Bag 30, card 40, Save 80, Options 90.
+
+## Entries the player gets later
+
+A menu scene can hide an entry until the player has it: select the menu's root node and fill
+**Entry Flags** with the entry's id and a game flag. While the flag is off the entry's row, its
+shortcut button and its key do nothing and do not show. Pokémon projects define these flags (on by
+default, in the debug menu's Pause menu section):
+
+| Flag | Entry |
+|---|---|
+| `FLAG_SYS_POKEMON_GET` | Pokémon (the party, and the party shown beside Kuronia's menu) |
+| `FLAG_SYS_POKEDEX_GET` | Pokédex |
+| `FLAG_SYS_DEXNAV_GET` | DexNav |
+| `FLAG_SYS_TOWN_MAP_GET` | Map |
+| `FLAG_SYS_PC_GET` | PC boxes |
+| `FLAG_SYS_LINK_GET` | Link |
+
+The Pokémon template's menu names none of them, so it shows everything as before. A Kuronia project
+starts with all six off: give them in your scripts as the player gets each thing,
+`setflag(FLAG_SYS_POKEDEX_GET)` when the professor hands over the Pokédex. To start with one on,
+set `tessera/flags/<name>` to on in the project settings (`FLAGS.md`).
+
+Clicking or tapping an entry sounds as pressing A does.
+

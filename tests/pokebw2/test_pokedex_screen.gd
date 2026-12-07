@@ -84,8 +84,7 @@ func _test_screen() -> void:
 	dex.set_species("Snivy", true)
 	dex.set_species("Oshawott", false)
 	var screen: TBw2PokedexScreen = (load(KURONIA_SCENE) as PackedScene).instantiate() as TBw2PokedexScreen
-	root.add_child(screen)
-	screen._opened()
+	TGameScreens.push(self, screen, &"pokedex")
 	await process_frame
 	check(screen.row_nodes.size() == screen.visible_rows and screen.rows.get_child_count() == screen.visible_rows, "screen: one row per row in view (%d)" % screen.row_nodes.size())
 	check(screen.count_label.text == "Seen 3 / 1025 · Caught 2 / 1025", "screen: the counts (%s)" % screen.count_label.text)
@@ -106,12 +105,18 @@ func _test_screen() -> void:
 	screen.details_requested.connect(func(species_id: String) -> void: asked.append(species_id))
 	var handled: bool = screen._action(&"interact")
 	check(handled and asked.size() == 1 and asked[0] == "oshawott", "screen: A asks for the details of the selected one")
+	check(screen.choose_sound != null and TAudio.last_ui() == screen.choose_sound, "screen: with the choose sound")
 	check(screen._action(&"menu"), "screen: X plays the cry")
 	screen._action(&"move_right")
 	check(screen.filter == TBw2DexList.SEEN and screen.species.size() == 3, "screen: right shows the seen ones")
+	check(screen.move_sound != null and TAudio.last_ui() == screen.move_sound, "screen: changing the filter sounds")
+	screen.tab_buttons[0].pressed.emit()
+	check(screen.filter == TBw2DexList.ALL and TAudio.last_ui() == screen.move_sound, "screen: touching a tab changes the filter, with its sound")
+	screen.tab_buttons[1].pressed.emit()
+	check(screen.close_sound != null and screen.close_sound.resource_path.ends_with("cancel1.ogg") and screen.move_sound.resource_path.ends_with("select1.ogg") and screen.choose_sound.resource_path.ends_with("decide1.ogg"), "screen: the Options screen's sounds")
 	screen._action(&"move_right")
 	check(screen.filter == TBw2DexList.CAUGHT and screen.species.size() == 2 and screen.row_nodes[1].name_label.text == "Snivy", "screen: right again the caught ones")
-	screen.queue_free()
+	TGameScreens.close_all()
 	await process_frame
 
 
@@ -139,6 +144,7 @@ func _test_dexnav() -> void:
 	screen._action(&"move_left")
 	screen._action(&"interact")
 	check(screen.entered and screen.selected_part.visible and not screen.summary_part.visible, "dexnav: A enters the section")
+	check(screen.choose_sound != null and TAudio.last_ui() == screen.choose_sound, "dexnav: with the choose sound")
 	check(screen.row_nodes[0].known_mark.visible and screen.row_nodes[2].unknown_mark.visible, "dexnav: the rows show what the Pokédex knows")
 	screen._action(&"move_down")
 	screen._action(&"move_down")
@@ -146,6 +152,7 @@ func _test_dexnav() -> void:
 	check(not screen.is_closing, "dexnav: an unseen species cannot be searched")
 	screen._action(&"cancel")
 	check(not screen.entered and screen.summary_part.visible, "dexnav: B goes back to the sections")
+	check(screen.cancel_sound != null and TAudio.last_ui() == screen.cancel_sound and screen.close_sound != null, "dexnav: with the cancel sound")
 	var home: Vector2 = (screen.selected_part as Control).position
 	screen._action(&"interact")
 	check(screen.entered and screen.selected == 2, "dexnav: entering again keeps the cursor")

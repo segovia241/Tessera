@@ -32,6 +32,10 @@ const ACTIONS: Array[StringName] = [&"interact", &"cancel", &"menu", &"pause", &
 ## Played when the screen opens and when it closes (on the UI bus, `TAudio.play_ui`).
 @export var open_sound: AudioStream
 @export var close_sound: AudioStream
+## Music started when the screen opens, on the music player of the maps (`TMapMusic`): the same track
+## already playing goes on without starting over, so screens that follow each other (the title, its
+## menu, the New Game rules) share one. Empty: the music playing is left as it is.
+@export var music: AudioStream
 @export_group("")
 
 var screen_id: StringName = &""

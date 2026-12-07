@@ -471,6 +471,19 @@ DEBUG_BW2_FOLLOWERS_SET,{count} following,{count} te siguen
 DEBUG_BW2_FOLLOWERS_DONE,{count} Pokémon follow you now.,Ahora te siguen {count} Pokémon.
 BW2_FLAGS_SECTION_BADGES,Badges,Medallas
 BW2_FLAGS_SECTION_FIELD,Field,Campo
+BW2_FLAGS_SECTION_MENU,Pause menu,Menú de pausa
+BW2_FLAG_SYS_POKEMON_GET,Pokémon in the menu,Pokémon en el menú
+BW2_FLAG_SYS_POKEMON_GET_INFO,"FLAG_SYS_POKEMON_GET: the pause menu leads to the party. On by default; a menu shows it by this flag only when its scene names it.","FLAG_SYS_POKEMON_GET: el menú de pausa lleva al equipo. Activado por defecto; un menú lo muestra según esta bandera solo si su escena la nombra."
+BW2_FLAG_SYS_POKEDEX_GET,Pokédex in the menu,Pokédex en el menú
+BW2_FLAG_SYS_POKEDEX_GET_INFO,"FLAG_SYS_POKEDEX_GET: the player has the Pokédex and the pause menu shows it. On by default.","FLAG_SYS_POKEDEX_GET: el jugador tiene la Pokédex y el menú de pausa la muestra. Activado por defecto."
+BW2_FLAG_SYS_DEXNAV_GET,DexNav in the menu,DexNav en el menú
+BW2_FLAG_SYS_DEXNAV_GET_INFO,"FLAG_SYS_DEXNAV_GET: the player has the DexNav and the pause menu shows it. On by default.","FLAG_SYS_DEXNAV_GET: el jugador tiene el DexNav y el menú de pausa lo muestra. Activado por defecto."
+BW2_FLAG_SYS_TOWN_MAP_GET,Map in the menu,Mapa en el menú
+BW2_FLAG_SYS_TOWN_MAP_GET_INFO,"FLAG_SYS_TOWN_MAP_GET: the player has the map and the pause menu shows it. On by default.","FLAG_SYS_TOWN_MAP_GET: el jugador tiene el mapa y el menú de pausa lo muestra. Activado por defecto."
+BW2_FLAG_SYS_PC_GET,PC boxes in the menu,Cajas del PC en el menú
+BW2_FLAG_SYS_PC_GET_INFO,"FLAG_SYS_PC_GET: the pause menu opens the PC boxes. On by default.","FLAG_SYS_PC_GET: el menú de pausa abre las cajas del PC. Activado por defecto."
+BW2_FLAG_SYS_LINK_GET,Link in the menu,Conexión en el menú
+BW2_FLAG_SYS_LINK_GET_INFO,"FLAG_SYS_LINK_GET: the pause menu opens the link menu. On by default.","FLAG_SYS_LINK_GET: el menú de pausa abre el menú de conexión. Activado por defecto."
 BW2_FLAG_BADGE_01,Basic Badge,Medalla Base
 BW2_FLAG_BADGE_02,Toxic Badge,Medalla Toxina
 BW2_FLAG_BADGE_03,Insect Badge,Medalla Élitro

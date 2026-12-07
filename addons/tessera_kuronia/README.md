@@ -39,7 +39,7 @@ alone by deleting it.
 | `title` | `screens/title_night/kuronia_night_title_screen.tscn` | The night title (below); the template's. |
 | `title_menu` | `screens/title_night/kuronia_night_title_menu.tscn` | Its menu with the save's previews (below). |
 | `start_menu` | `screens/start_menu/kuronia_start_menu.tscn` | The pause menu (below). |
-| `challenge` | `screens/challenge/kuronia_challenge_screen.tscn` | The New Game rules (Nuzlocke, randomizer, level cap), script `TBw2ChallengeScreen`, row `kuronia_challenge_row.tscn` (one value label per kind: on, off, other), tab `kuronia_challenge_tab.tscn` (a look for the current tab and one for the rest). The template's `tessera/game/start` is `challenge`; Start goes on to `bw2_intro`. Approved and wired. |
+| `challenge` | `screens/challenge/kuronia_challenge_screen.tscn` | The New Game rules (Nuzlocke, randomizer, level cap), script `TBw2ChallengeScreen`, row `kuronia_challenge_row.tscn` (one value label per kind: on, off, other), tab `kuronia_challenge_tab.tscn` (a look for the current tab and one for the rest). First the mode (Normal, Nuzlocke, Randomlocke: `kuronia_challenge_modes.tscn` with one `kuronia_challenge_mode_card.tscn` each), then only that mode's tabs; Start asks first (`kuronia_challenge_confirm.tscn`), then goes on to `bw2_intro`. Touch everywhere (cards, tabs, rows, the A / B / Start hints, the question's buttons), the Options screen's sounds and the title's music. The template's `tessera/game/start` is `challenge`. Modes, question and touch made on 2026-12-06, not yet seen by the owner (see docs/dev/pokebw2/CHALLENGE.md). |
 | `capture_zones` | `screens/zones/kuronia_zones_screen.tscn` | The capture zones and their state (not visited, pending, caught with the Pokémon, failed), script `TBw2ZonesScreen`, row `kuronia_zone_row.tscn` (`TBw2ZoneRow`, one group of nodes per state). Opened from the pause menu, not a row: L and the bottom left button `ShortcutButtons/ZonesButton` (icon `art/start_menu/capture_zones_button.png`), only while the Nuzlocke is on. By touch: a finger dragged on the rows (or the wheel) scrolls them, Volver is a button; sounds of the Options screen (`select1` scrolling, `cancel1` closing). |
 | `pokedex` | `screens/pokedex/kuronia_pokedex_screen.tscn` | The National Pokédex (script `TBw2PokedexScreen`, row `kuronia_dex_row.tscn`, the owner's Sword / Shield icons): filters All, Seen, Caught, the entry of the selected species; X plays the cry, A asks for the details (`details_requested`, nothing yet). Opened from the pause menu's POKÉDEX row. Approved and wired; see docs/dev/pokebw2/POKEDEX.md. |
 | `bag` | `screens/bag/kuronia_bag_screen.tscn` | The bag in Sword / Shield's layout with Kuronia's look (below), the runtime's `TBagScreen`. Opened from the pause menu's MOCHILA row and by the party's Give. Approved and wired. |
@@ -206,7 +206,15 @@ DexNav's and Town Map's drawn with PixelMath in their style, cut on the left as 
 at the bottom left (`ShortcutButtons`: `ZonesButton`, `BoxButton`, `LinkButton`, icon and name with
 the key at their right, icons `art/start_menu/*_button.png` drawn with PixelMath); "[R] Pokémon" is
 the only hint written at the bottom right (the party is touched on the panel). A button whose entry
-is hidden by its `visible_when` hides: Link without a network, the zones without the Nuzlocke. On the right the party in 2x3 (`TPartyPanel`, `kuronia_party_plate.tscn` on
+is hidden by its `visible_when` hides: Link without a network, the zones without the Nuzlocke.
+Pokémon, Pokédex, DexNav, Town Map, PC Storage and Link also wait for a flag each (`entry_flags`):
+`FLAG_SYS_POKEMON_GET` (R, the "[R] Pokémon" hint and the party plates, `TKuroniaPartyLink.hidden_without_entry`),
+`FLAG_SYS_POKEDEX_GET`, `FLAG_SYS_DEXNAV_GET`, `FLAG_SYS_TOWN_MAP_GET`, `FLAG_SYS_PC_GET` (Y and its
+button) and `FLAG_SYS_LINK_GET` (− and its button). They are the Pokémon module's flags, on by default,
+so the template's menu, which does not name them, is as before; a project made from the Kuronia
+template starts with the six off (`app/module.gd`, `FLAGS`), and its scripts turn each on as the player
+gets it (`setflag(FLAG_SYS_POKEDEX_GET)`). With all of them off the menu lists Bag, Trainer Card,
+Save and Options. On the right the party in 2x3 (`TPartyPanel`, `kuronia_party_plate.tscn` on
 `TPartyPlate`: icon, name and gender, level always shown, status under the name, HP bar with the
 numbers beside it), filled again whenever a screen above closes. The art is drawn with PixelMath at
 1:1, at most 15 colours each (documents in `Kuronia Resources/pause-menu/`):
@@ -268,7 +276,25 @@ scripts play them (`048_UI/002_UI_PauseMenu.rb`, `007_UI_Party.rb`, `020_Audio/0
 | `sel_cancel.ogg` | `GUI sel cancel` | | cancelling a menu or a switch |
 | `party_switch.ogg` | `GUI party switch` | | two Pokémon switching places, leaving and coming back |
 
-Sky plays them at 80 % volume; here they play at the UI bus's volume.
+Sky plays them at 80 % volume; here they play at the UI bus's volume. A row clicked or touched, a
+bottom button and a shortcut key play `sel_decision` too (before 2026-12-06 only the pad did).
+
+The other screens use the Options screen's sounds, Black 2 / White 2's (`addons/tessera_pokebw2/audio/se/`):
+`select1` for the cursor, `decide1` for a choice, `cancel1` for going back and closing, `open1` for a
+question opening:
+
+| Screen | Sounds |
+|---|---|
+| Title (night) | `decide1` on the press that leaves it; music `title.ogg` |
+| Title menu | cursor, choice (also by click or tap), `cancel1` closing; the warning opens with `open1` and is left with `cancel1`; music `title.ogg`, stopped when Continue loads the game |
+| New Game rules | cursor, tabs, cards, `decide1` for a value, a mode and Begin, `cancel1` back, `open1` the question; music `title.ogg` until the opening plays its own |
+| Bag (and its party) | cursor, pockets, toss count; `decide1` an item or entry; `cancel1` leaving its menu and closing |
+| Pokédex | cursor and filters; `decide1` details; `cancel1` closing |
+| DexNav | cursor and sections; `decide1` entering a section, searching; `cancel1` leaving a section, closing |
+
+`title.ogg` is B2W2's title music (`SEQ_BGM_TITLE`, rendered by `tools/pokebw2/import_music.py
+--only title` into the Pokémon module): the sequence has no loop of its own, so the 45 s track loops
+whole.
 
 ### Battle
 
@@ -447,6 +473,19 @@ General features added to Tessera while making Kuronia (they stay after removing
   `TBw2ChallengeRow` and La Base de Sky's Exp. Candy icons (`tools/pokebw2/import_sky_item_icons.py`).
   The runtime has no step between New Game and the opening, so the rules screen is the project's
   `tessera/game/start` (set by Kuronia's template) and opens the opening itself.
+
+- Menus' sounds, flags and the New Game modes (2026-12-06): `TGameScreen.music`, `TAudio.last_ui`,
+  `TTitleScreen.press_sound`, `TTitleMenuScreen.warning_open_sound`, `warning_back_sound`,
+  `stop_music`; `TStartMenuScreen.entry_flags`, `is_shown`, `is_entry_shown` and the choose sound on
+  clicked rows, buttons and shortcut keys; `TBagScreen.cancel_sound` and its sounds by touch;
+  `TBw2PokedexScreen.choose_sound`, `TBw2DexNavScreen.choose_sound`, `cancel_sound`;
+  `TBw2Flags.MENU_FLAGS`; `TBw2ChallengeMode`, `TBw2ChallengeModeCard`, `TBw2ChallengeConfirm`, the
+  rules screen's `modes`, `confirm`, touch buttons and sounds, `TBw2ChallengeRow.button`,
+  `TBw2ChallengeTab.button` and `chosen`; `addons/tessera_pokebw2/audio/bgm/title.ogg`. Docs:
+  `docs/dev/START_MENU.md`, `docs/dev/TITLE.md`, `docs/dev/pokebw2/CHALLENGE.md`,
+  `docs/dev/FLAGS.md`, `docs/user/START_MENU.md`, `docs/user/TITLE.md`, `docs/user/FLAGS.md`; tests:
+  `tests/ui/test_start_menu.gd`, `tests/ui/test_title_menu.gd`, `tests/ui/test_bag.gd`,
+  `tests/pokebw2/test_challenge.gd`, `tests/pokebw2/test_pokedex_screen.gd`.
 
 ## Removing Kuronia
 

@@ -5,6 +5,41 @@
 [ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/challenge/kuronia_challenge_row.tscn" id="row"]
 [ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/challenge/t_bw2_challenge_screen.gd" id="script"]
 [ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/challenge/kuronia_challenge_tab.tscn" id="tab"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/challenge/kuronia_challenge_modes.tscn" id="modes"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/challenge/kuronia_challenge_confirm.tscn" id="confirm"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/challenge/t_bw2_challenge_mode.gd" id="mode"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/select1.ogg" id="se_select1"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/decide1.ogg" id="se_decide1"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/cancel1.ogg" id="se_cancel1"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/open1.ogg" id="se_open1"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/bgm/title.ogg" id="music_title"]
+
+[sub_resource type="StyleBoxEmpty" id="touch_empty"]
+
+[sub_resource type="Resource" id="mode_normal"]
+script = ExtResource("mode")
+id = &"normal"
+title_key = "KURONIA_MODE_NORMAL"
+description_key = "KURONIA_MODE_NORMAL_INFO"
+sections = PackedStringArray("BW2_FLAGS_SECTION_LEVEL_CAP")
+flags_off = PackedStringArray("FLAG_NUZLOCKE", "FLAG_RANDOMIZER")
+
+[sub_resource type="Resource" id="mode_nuzlocke"]
+script = ExtResource("mode")
+id = &"nuzlocke"
+title_key = "KURONIA_MODE_NUZLOCKE"
+description_key = "KURONIA_MODE_NUZLOCKE_INFO"
+sections = PackedStringArray("BW2_FLAGS_SECTION_NUZLOCKE", "BW2_FLAGS_SECTION_LEVEL_CAP")
+flags_on = PackedStringArray("FLAG_NUZLOCKE")
+flags_off = PackedStringArray("FLAG_RANDOMIZER")
+
+[sub_resource type="Resource" id="mode_randomlocke"]
+script = ExtResource("mode")
+id = &"randomlocke"
+title_key = "KURONIA_MODE_RANDOMLOCKE"
+description_key = "KURONIA_MODE_RANDOMLOCKE_INFO"
+sections = PackedStringArray("BW2_FLAGS_SECTION_NUZLOCKE", "BW2_FLAGS_SECTION_RANDOMIZER", "BW2_FLAGS_SECTION_LEVEL_CAP")
+flags_on = PackedStringArray("FLAG_NUZLOCKE", "FLAG_RANDOMIZER")
 
 [sub_resource type="StyleBoxFlat" id="button_circle"]
 bg_color = Color(0.949, 0.961, 0.973, 1)
@@ -13,7 +48,7 @@ corner_radius_top_right = 7
 corner_radius_bottom_right = 7
 corner_radius_bottom_left = 7
 
-[node name="KuroniaChallengeScreen" type="Control" node_paths=PackedStringArray("tabs", "rows", "heading_label", "info_label", "summary_label")]
+[node name="KuroniaChallengeScreen" type="Control" node_paths=PackedStringArray("tabs", "rows", "heading_label", "info_label", "summary_label", "mode_step", "mode_cards", "rules_parts", "mode_label", "change_button", "back_button", "begin_button", "change_label", "confirm")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -28,6 +63,22 @@ row_scene = ExtResource("row")
 heading_label = NodePath("Info/Heading")
 info_label = NodePath("Info/Text")
 summary_label = NodePath("Info/Rules")
+modes = Array[ExtResource("mode")]([SubResource("mode_normal"), SubResource("mode_nuzlocke"), SubResource("mode_randomlocke")])
+mode_step = NodePath("ModeStep")
+mode_cards = [NodePath("ModeStep/Cards/Normal"), NodePath("ModeStep/Cards/Nuzlocke"), NodePath("ModeStep/Cards/Randomlocke")]
+rules_parts = [NodePath("Band"), NodePath("Tabs"), NodePath("Rows"), NodePath("Info")]
+mode_label = NodePath("TopBar/Mode")
+change_button = NodePath("BottomBar/Hint1")
+back_button = NodePath("BottomBar/Hint2")
+begin_button = NodePath("BottomBar/Hint3")
+change_label = NodePath("BottomBar/Hint1/Text")
+confirm = NodePath("Confirm")
+move_sound = ExtResource("se_select1")
+change_sound = ExtResource("se_decide1")
+choose_sound = ExtResource("se_decide1")
+cancel_sound = ExtResource("se_cancel1")
+confirm_sound = ExtResource("se_open1")
+music = ExtResource("music_title")
 
 [node name="Background" type="ColorRect" parent="."]
 layout_mode = 0
@@ -83,6 +134,25 @@ text = "KURONIA_CHALLENGE_SUBTITLE"
 horizontal_alignment = 2
 vertical_alignment = 1
 uppercase = true
+
+[node name="Mode" type="Label" parent="TopBar"]
+visible = false
+layout_mode = 0
+offset_left = 214.0
+offset_top = 5.0
+offset_right = 534.0
+offset_bottom = 37.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.133, 0.655, 0.992, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 26
+text = "KURONIA_MODE_NUZLOCKE"
+vertical_alignment = 1
+uppercase = true
+
+[node name="ModeStep" parent="." instance=ExtResource("modes")]
+visible = false
 
 [node name="Tabs" type="Control" parent="."]
 layout_mode = 0
@@ -321,13 +391,20 @@ offset_bottom = 360.0
 mouse_filter = 2
 color = Color(0.059, 0.086, 0.106, 1)
 
-[node name="Hint1" type="Control" parent="BottomBar"]
+[node name="Hint1" type="Button" parent="BottomBar"]
 layout_mode = 0
 offset_left = 300.0
 offset_top = 5.0
 offset_right = 450.0
 offset_bottom = 19.0
-mouse_filter = 2
+focus_mode = 0
+flat = true
+theme_override_styles/normal = SubResource("touch_empty")
+theme_override_styles/hover = SubResource("touch_empty")
+theme_override_styles/pressed = SubResource("touch_empty")
+theme_override_styles/hover_pressed = SubResource("touch_empty")
+theme_override_styles/focus = SubResource("touch_empty")
+theme_override_styles/disabled = SubResource("touch_empty")
 
 [node name="Button" type="Panel" parent="BottomBar/Hint1"]
 layout_mode = 0
@@ -368,13 +445,20 @@ horizontal_alignment = 0
 vertical_alignment = 1
 uppercase = true
 
-[node name="Hint2" type="Control" parent="BottomBar"]
+[node name="Hint2" type="Button" parent="BottomBar"]
 layout_mode = 0
 offset_left = 400.0
 offset_top = 5.0
 offset_right = 550.0
 offset_bottom = 19.0
-mouse_filter = 2
+focus_mode = 0
+flat = true
+theme_override_styles/normal = SubResource("touch_empty")
+theme_override_styles/hover = SubResource("touch_empty")
+theme_override_styles/pressed = SubResource("touch_empty")
+theme_override_styles/hover_pressed = SubResource("touch_empty")
+theme_override_styles/focus = SubResource("touch_empty")
+theme_override_styles/disabled = SubResource("touch_empty")
 
 [node name="Button" type="Panel" parent="BottomBar/Hint2"]
 layout_mode = 0
@@ -415,13 +499,20 @@ horizontal_alignment = 0
 vertical_alignment = 1
 uppercase = true
 
-[node name="Hint3" type="Control" parent="BottomBar"]
+[node name="Hint3" type="Button" parent="BottomBar"]
 layout_mode = 0
 offset_left = 474.0
 offset_top = 5.0
 offset_right = 624.0
 offset_bottom = 19.0
-mouse_filter = 2
+focus_mode = 0
+flat = true
+theme_override_styles/normal = SubResource("touch_empty")
+theme_override_styles/hover = SubResource("touch_empty")
+theme_override_styles/pressed = SubResource("touch_empty")
+theme_override_styles/hover_pressed = SubResource("touch_empty")
+theme_override_styles/focus = SubResource("touch_empty")
+theme_override_styles/disabled = SubResource("touch_empty")
 
 [node name="Button" type="Panel" parent="BottomBar/Hint3"]
 layout_mode = 0
@@ -462,3 +553,5 @@ horizontal_alignment = 0
 vertical_alignment = 1
 uppercase = true
 
+[node name="Confirm" parent="." instance=ExtResource("confirm")]
+visible = false

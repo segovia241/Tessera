@@ -1,0 +1,204 @@
+[gd_scene format=3]
+
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="font"]
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear_bold.ttf" id="bold"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/challenge/t_bw2_challenge_confirm.gd" id="script"]
+
+[sub_resource type="StyleBoxEmpty" id="touch_empty"]
+
+[node name="KuroniaChallengeConfirm" type="Control" node_paths=PackedStringArray("mode_label", "summary_label", "yes_button", "no_button", "yes_mark", "no_mark")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+script = ExtResource("script")
+mode_label = NodePath("Box/Mode")
+summary_label = NodePath("Box/Rules")
+yes_button = NodePath("Box/Yes")
+no_button = NodePath("Box/No")
+yes_mark = NodePath("Box/Yes/Selected")
+no_mark = NodePath("Box/No/Selected")
+
+[node name="Shade" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.043, 0.063, 0.078, 0.78)
+
+[node name="Box" type="Control" parent="."]
+layout_mode = 0
+offset_left = 150.0
+offset_top = 86.0
+offset_right = 490.0
+offset_bottom = 274.0
+mouse_filter = 2
+
+[node name="Plate" type="Polygon2D" parent="Box"]
+color = Color(0.059, 0.086, 0.106, 1)
+polygon = PackedVector2Array(12, 0, 340, 0, 328, 188, 0, 188)
+
+[node name="Frame" type="Line2D" parent="Box"]
+points = PackedVector2Array(12.5, 0.5, 339.5, 0.5, 327.5, 187.5, 0.5, 187.5)
+closed = true
+width = 1.0
+default_color = Color(0.133, 0.655, 0.992, 1)
+
+[node name="Stripe" type="Polygon2D" parent="Box"]
+color = Color(0.133, 0.655, 0.992, 1)
+polygon = PackedVector2Array(20, 12, 24, 12, 21, 26, 17, 26)
+
+[node name="Title" type="Label" parent="Box"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 9.0
+offset_right = 630.0
+offset_bottom = 41.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 26
+text = "KURONIA_CHALLENGE_CONFIRM_TITLE"
+vertical_alignment = 1
+uppercase = true
+
+[node name="ModeCaption" type="Label" parent="Box"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 36.0
+offset_right = 218.0
+offset_bottom = 68.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.706, 0.741, 0.788, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+text = "KURONIA_CHALLENGE_CONFIRM_MODE"
+vertical_alignment = 1
+uppercase = true
+
+[node name="Mode" type="Label" parent="Box"]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 36.0
+offset_right = 520.0
+offset_bottom = 68.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.133, 0.655, 0.992, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 26
+text = "KURONIA_MODE_NUZLOCKE"
+horizontal_alignment = 2
+vertical_alignment = 1
+uppercase = true
+
+[node name="Rules" type="Label" parent="Box"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 56.0
+offset_right = 618.0
+offset_bottom = 200.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+text = "BW2_CHALLENGE_SUMMARY_SAMPLE"
+autowrap_mode = 3
+
+[node name="Text" type="Label" parent="Box"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 128.0
+offset_right = 618.0
+offset_bottom = 160.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.706, 0.741, 0.788, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+text = "KURONIA_CHALLENGE_CONFIRM_TEXT"
+vertical_alignment = 1
+
+[node name="Yes" type="Button" parent="Box"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 154.0
+offset_right = 164.0
+offset_bottom = 176.0
+focus_mode = 0
+flat = true
+theme_override_styles/normal = SubResource("touch_empty")
+theme_override_styles/hover = SubResource("touch_empty")
+theme_override_styles/pressed = SubResource("touch_empty")
+theme_override_styles/hover_pressed = SubResource("touch_empty")
+theme_override_styles/focus = SubResource("touch_empty")
+theme_override_styles/disabled = SubResource("touch_empty")
+
+[node name="Plate" type="Polygon2D" parent="Box/Yes"]
+color = Color(0.208, 0.251, 0.294, 1)
+polygon = PackedVector2Array(6, 0, 146, 0, 140, 22, 0, 22)
+
+[node name="Selected" type="Node2D" parent="Box/Yes"]
+visible = false
+
+[node name="Fill" type="Polygon2D" parent="Box/Yes/Selected"]
+color = Color(0.133, 0.655, 0.992, 1)
+polygon = PackedVector2Array(6, 0, 146, 0, 140, 22, 0, 22)
+
+[node name="Label" type="Label" parent="Box/Yes"]
+layout_mode = 0
+offset_top = 3.0
+offset_right = 292.0
+offset_bottom = 35.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 26
+text = "KURONIA_CHALLENGE_CONFIRM_YES"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="No" type="Button" parent="Box"]
+layout_mode = 0
+offset_left = 176.0
+offset_top = 154.0
+offset_right = 322.0
+offset_bottom = 176.0
+focus_mode = 0
+flat = true
+theme_override_styles/normal = SubResource("touch_empty")
+theme_override_styles/hover = SubResource("touch_empty")
+theme_override_styles/pressed = SubResource("touch_empty")
+theme_override_styles/hover_pressed = SubResource("touch_empty")
+theme_override_styles/focus = SubResource("touch_empty")
+theme_override_styles/disabled = SubResource("touch_empty")
+
+[node name="Plate" type="Polygon2D" parent="Box/No"]
+color = Color(0.208, 0.251, 0.294, 1)
+polygon = PackedVector2Array(6, 0, 146, 0, 140, 22, 0, 22)
+
+[node name="Selected" type="Node2D" parent="Box/No"]
+visible = false
+
+[node name="Fill" type="Polygon2D" parent="Box/No/Selected"]
+color = Color(0.133, 0.655, 0.992, 1)
+polygon = PackedVector2Array(6, 0, 146, 0, 140, 22, 0, 22)
+
+[node name="Label" type="Label" parent="Box/No"]
+layout_mode = 0
+offset_top = 3.0
+offset_right = 292.0
+offset_bottom = 35.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 26
+text = "KURONIA_CHALLENGE_CONFIRM_NO"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true

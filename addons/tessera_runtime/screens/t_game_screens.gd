@@ -184,6 +184,8 @@ static func push(tree: SceneTree, screen: TGameScreen, id: StringName = &"", scr
 	_refresh_visibility()
 	screen._opened()
 	TAudio.play_ui(screen.open_sound)
+	if screen.music != null:
+		TMapMusic.play(tree, screen.music)
 	_events.screen_opened.emit(screen)
 	return screen
 

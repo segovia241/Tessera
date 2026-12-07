@@ -178,6 +178,36 @@ screen `next_screen` (`bw2_intro`). A Kuronia project opens it from New Game: it
 `tessera/game/start` to the screen id `challenge` (after `TSave.new_game`, so the values chosen are
 the new save's).
 
+Modes (2026-12-06, the owner's request): with `modes` (`TBw2ChallengeMode` resources: `id`,
+`title_key`, `description_key`, `sections`, `flags_on`, `flags_off`) the screen opens on a first
+step, `mode_step` (Kuronia: `kuronia_challenge_modes.tscn`, one `kuronia_challenge_mode_card.tscn`
+per mode, `TBw2ChallengeModeCard`: title labels, text, a look selected and one not, a touch
+`button`). Kuronia's three, sub-resources of the screen scene:
+
+| Mode | Turns on | Turns off | Tabs |
+|---|---|---|---|
+| Normal | | `FLAG_NUZLOCKE`, `FLAG_RANDOMIZER` | Level cap |
+| Nuzlocke | `FLAG_NUZLOCKE` | `FLAG_RANDOMIZER` | Nuzlocke, Level cap |
+| Randomlocke | `FLAG_NUZLOCKE`, `FLAG_RANDOMIZER` | | Nuzlocke, Randomizer, Level cap |
+
+A switch the mode sets is not a row (the Nuzlocke tab shows its 9 clauses, not the switch); the
+summary still reads it. Up, down, left and right move between cards, A or Start choose, B goes back
+to the title. After choosing, `rules_parts` show and B goes back to the modes. Start opens
+`confirm` (`TBw2ChallengeConfirm`, Kuronia's `kuronia_challenge_confirm.tscn`: the mode's name, the
+summary, Begin and Back, the cursor on Begin); A or Start on Begin starts the game, B or Back
+returns to the rules. Without `modes` the screen opens on the rules of `sections` as before, and
+without `confirm` Start begins at once.
+
+Touch: the cards, the tabs and the rows have a `button` (a flat `Button` over them; a row touched
+selects it, touched again changes its value), the bottom hints are buttons (`change_button` does
+A: choose or change, its label `change_label` reads Choose or Change; `back_button` B;
+`begin_button` Start, shown only on the rules), and the dialog's two buttons answer.
+
+Sounds (UI bus, Kuronia sets the Options screen's): `move_sound` (`select1`: cursor, tab, card,
+answer), `change_sound` (`decide1`: a value), `choose_sound` (`decide1`: a mode, Begin),
+`cancel_sound` (`cancel1`: B back, Back), `confirm_sound` (`open1`: the question opens); `music`
+the title's (`title.ogg`), so the title's music goes on until the opening plays its own.
+
 ## Randomizer (`TBw2Randomizer`)
 
 The flags and their defaults are in `t_bw2_randomizer.gd`'s header. Where it is applied:

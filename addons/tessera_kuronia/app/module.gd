@@ -38,9 +38,13 @@ const TRANSLATIONS: PackedStringArray = [
 	"res://addons/tessera_kuronia/i18n/kuronia.es.translation",
 ]
 ## Game flag defaults of Kuronia's projects (`tessera/flags/<name>`): field moves are used by a party
-## Pokémon that can learn them, without knowing them (TRAILER.md, block 10), and surfing is faster with
-## the run button held (the owner's request; B2W2 surfs at one speed).
-const FLAGS: Dictionary[String, String] = {"FLAG_FIELD_MOVES_WITHOUT_LEARNING": "true", "FLAG_SURF_RUN": "true"}
+## Pokémon that can learn them, without knowing them (TRAILER.md, block 10), surfing is faster with
+## the run button held (the owner's request; B2W2 surfs at one speed), and the pause menu's Pokémon,
+## Pokédex, DexNav, Map, PC boxes and Link start hidden until the game's scripts turn their flags on
+## (`setflag(FLAG_SYS_POKEDEX_GET)`; the menu's `entry_flags`).
+const FLAGS: Dictionary[String, String] = {"FLAG_FIELD_MOVES_WITHOUT_LEARNING": "true", "FLAG_SURF_RUN": "true",
+		"FLAG_SYS_POKEMON_GET": "false", "FLAG_SYS_POKEDEX_GET": "false", "FLAG_SYS_DEXNAV_GET": "false",
+		"FLAG_SYS_TOWN_MAP_GET": "false", "FLAG_SYS_PC_GET": "false", "FLAG_SYS_LINK_GET": "false"}
 ## Sheets of the field obstacles of Kuronia's projects (`tessera/field/obstacle_sheets/<kind>`, read by
 ## `TBw2Obstacles.default_sheet`), made from Kuronia's tile sheet by `tools/make_field_obstacles.py`. The
 ## tree Cut cuts down stays the Pokémon template's: the tile sheet has none that fits one cell.

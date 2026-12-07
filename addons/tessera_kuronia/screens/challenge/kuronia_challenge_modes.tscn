@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="font"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/challenge/kuronia_challenge_mode_card.tscn" id="card"]
+
+[node name="KuroniaChallengeModes" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_top = 26.0
+offset_right = 640.0
+offset_bottom = 336.0
+mouse_filter = 2
+
+[node name="Heading" type="Label" parent="."]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 10.0
+offset_right = 1238.0
+offset_bottom = 42.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.706, 0.741, 0.788, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+text = "KURONIA_MODE_HEADING"
+vertical_alignment = 1
+
+[node name="Cards" type="Control" parent="."]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 40.0
+offset_right = 628.0
+offset_bottom = 208.0
+mouse_filter = 2
+
+[node name="Normal" parent="Cards" instance=ExtResource("card")]
+
+[node name="Title" parent="Cards/Normal/Normal"]
+text = "KURONIA_MODE_NORMAL"
+
+[node name="Title" parent="Cards/Normal/Selected"]
+text = "KURONIA_MODE_NORMAL"
+
+[node name="Text" parent="Cards/Normal"]
+text = "KURONIA_MODE_NORMAL_INFO"
+
+[node name="Nuzlocke" parent="Cards" instance=ExtResource("card")]
+offset_left = 210.0
+offset_right = 406.0
+
+[node name="Randomlocke" parent="Cards" instance=ExtResource("card")]
+offset_left = 420.0
+offset_right = 616.0
+
+[node name="Title" parent="Cards/Randomlocke/Normal"]
+text = "KURONIA_MODE_RANDOMLOCKE"
+
+[node name="Title" parent="Cards/Randomlocke/Selected"]
+text = "KURONIA_MODE_RANDOMLOCKE"
+
+[node name="Text" parent="Cards/Randomlocke"]
+text = "KURONIA_MODE_RANDOMLOCKE_INFO"
