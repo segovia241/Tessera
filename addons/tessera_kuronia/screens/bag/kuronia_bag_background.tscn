@@ -1,7 +1,6 @@
 [gd_scene format=3]
 
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/pokedex/grid.png" id="r1"]
-[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/pokedex/chevrons.png" id="r2"]
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/bag/emblem.png" id="r3"]
 
 [node name="KuroniaBagBackground" type="Control"]
@@ -25,28 +24,15 @@ autoscroll = Vector2(-30, 30)
 ignore_camera_scroll = true
 
 [node name="Grid" type="TextureRect" parent="Scroll"]
+texture_filter = 1
 texture_repeat = 2
 offset_left = -64.0
 offset_top = -64.0
-offset_right = 704.0
-offset_bottom = 424.0
+offset_right = 320.0
+offset_bottom = 180.0
+scale = Vector2(2, 2)
 mouse_filter = 2
 texture = ExtResource("r1")
-stretch_mode = 1
-
-[node name="Chevrons" type="Parallax2D" parent="."]
-repeat_size = Vector2(64, 0)
-autoscroll = Vector2(-30, 0)
-ignore_camera_scroll = true
-
-[node name="Band" type="TextureRect" parent="Chevrons"]
-texture_repeat = 2
-offset_left = -64.0
-offset_top = 262.0
-offset_right = 704.0
-offset_bottom = 332.0
-mouse_filter = 2
-texture = ExtResource("r2")
 stretch_mode = 1
 
 [node name="Panel" type="Polygon2D" parent="."]

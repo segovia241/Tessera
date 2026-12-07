@@ -3,11 +3,12 @@
 [ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/party/t_party_plate.gd" id="r1"]
 [ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/common/kuronia_pokemon_picture.tscn" id="r2"]
 [ext_resource type="Resource" path="res://addons/tessera_kuronia/art/pokemon/kuronia_sprite_provider.tres" id="r3"]
-[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear_bold.ttf" id="r4"]
-[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="r5"]
 [ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/gender_male.png" id="r6"]
 [ext_resource type="Texture2D" path="res://addons/tessera_pokebw2/battle/scene/art/bw2/gender_female.png" id="r7"]
 [ext_resource type="Resource" path="res://addons/tessera_pokebw2/party/ui/status_icons.tres" id="r8"]
+[ext_resource type="LabelSettings" path="res://addons/tessera_kuronia/fonts/clear_bold_dark.tres" id="ls_bold_dark"]
+[ext_resource type="LabelSettings" path="res://addons/tessera_kuronia/fonts/clear_bold_muted.tres" id="ls_bold_muted"]
+[ext_resource type="LabelSettings" path="res://addons/tessera_kuronia/fonts/clear_text_dark.tres" id="ls_text_dark"]
 
 [sub_resource type="StyleBoxFlat" id="s1"]
 bg_color = Color(1, 1, 1, 1)
@@ -96,9 +97,7 @@ offset_right = 302.0
 offset_bottom = 34.0
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
-theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
-theme_override_fonts/font = ExtResource("r4")
-theme_override_font_sizes/font_size = 26
+label_settings = ExtResource("ls_bold_dark")
 text = "Tepig"
 vertical_alignment = 1
 clip_text = true
@@ -157,9 +156,7 @@ offset_right = 280.0
 offset_bottom = 58.0
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
-theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
-theme_override_fonts/font = ExtResource("r5")
-theme_override_font_sizes/font_size = 26
+label_settings = ExtResource("ls_text_dark")
 text = "31 / 31"
 horizontal_alignment = 2
 vertical_alignment = 1
@@ -173,8 +170,6 @@ offset_right = 166.0
 offset_bottom = 58.0
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
-theme_override_colors/font_color = Color(0.173, 0.263, 0.345, 1)
-theme_override_fonts/font = ExtResource("r4")
-theme_override_font_sizes/font_size = 26
+label_settings = ExtResource("ls_bold_muted")
 text = "Nv.9"
 vertical_alignment = 1

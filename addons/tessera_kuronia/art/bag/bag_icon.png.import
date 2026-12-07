@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cfacubs70hrhl"
-path="res://.godot/imported/pocket_key_items_open.png-cf8930996f3194765480211c4f303f02.ctex"
+uid="uid://ddbveblkina21"
+path="res://.godot/imported/bag_icon.png-a4bac2787a4e48f804e0706aa83f6c5d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://addons/tessera_kuronia/art/bag/pocket_key_items_open.png"
-dest_files=["res://.godot/imported/pocket_key_items_open.png-cf8930996f3194765480211c4f303f02.ctex"]
+source_file="res://addons/tessera_kuronia/art/bag/bag_icon.png"
+dest_files=["res://.godot/imported/bag_icon.png-a4bac2787a4e48f804e0706aa83f6c5d.ctex"]
 
 [params]
 

@@ -1,7 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://addons/tessera_runtime/screens/bag/t_bag_action_button.gd" id="r1"]
-[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="r2"]
+[ext_resource type="LabelSettings" path="res://addons/tessera_kuronia/fonts/clear_text_dark.tres" id="ls_text_dark"]
+[ext_resource type="LabelSettings" path="res://addons/tessera_kuronia/fonts/clear_text_light.tres" id="ls_text_light"]
 
 [sub_resource type="StyleBoxEmpty" id="s1"]
 
@@ -40,9 +41,7 @@ offset_right = 160.0
 offset_bottom = 33.0
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
-theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
-theme_override_fonts/font = ExtResource("r2")
-theme_override_font_sizes/font_size = 26
+label_settings = ExtResource("ls_text_dark")
 text = "BAG_ACTION_GIVE"
 vertical_alignment = 1
 
@@ -72,9 +71,7 @@ offset_right = 160.0
 offset_bottom = 33.0
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
-theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
-theme_override_fonts/font = ExtResource("r2")
-theme_override_font_sizes/font_size = 26
+label_settings = ExtResource("ls_text_light")
 text = "BAG_ACTION_GIVE"
 vertical_alignment = 1
 

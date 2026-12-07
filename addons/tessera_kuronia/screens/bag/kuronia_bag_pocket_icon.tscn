@@ -5,6 +5,25 @@
 
 [sub_resource type="StyleBoxEmpty" id="s1"]
 
+[sub_resource type="StyleBoxFlat" id="s2"]
+bg_color = Color(0.043, 0.063, 0.078, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="s3"]
+bg_color = Color(0.133, 0.655, 0.992, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.949, 0.961, 0.973, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
 [node name="KuroniaBagPocketIcon" type="Control" node_paths=PackedStringArray("button", "picture", "current_frame")]
 custom_minimum_size = Vector2(32, 28)
 layout_mode = 3
@@ -17,20 +36,22 @@ button = NodePath("Touch")
 picture = NodePath("Picture")
 current_frame = NodePath("Current")
 
-[node name="Current" type="Control" parent="."]
+[node name="Plate" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 31.0
+offset_bottom = 27.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("s2")
+
+[node name="Current" type="Panel" parent="."]
 visible = false
 layout_mode = 0
 offset_right = 32.0
 offset_bottom = 28.0
 mouse_filter = 2
-
-[node name="Ring" type="Polygon2D" parent="Current"]
-color = Color(0.043, 0.063, 0.078, 1)
-polygon = PackedVector2Array(29, 14, 28, 18, 27, 22, 24, 25, 20, 26, 16, 27, 12, 26, 8, 25, 5, 22, 4, 18, 3, 14, 4, 10, 5, 6, 8, 3, 12, 2, 16, 1, 20, 2, 24, 3, 27, 6, 28, 10)
-
-[node name="Disc" type="Polygon2D" parent="Current"]
-color = Color(0.133, 0.655, 0.992, 1)
-polygon = PackedVector2Array(27, 14, 26, 17, 25, 20, 22, 23, 19, 24, 16, 25, 13, 24, 10, 23, 7, 20, 6, 17, 5, 14, 6, 11, 7, 8, 10, 5, 13, 4, 16, 3, 19, 4, 22, 5, 25, 8, 26, 11)
+theme_override_styles/panel = SubResource("s3")
 
 [node name="Picture" type="TextureRect" parent="."]
 layout_mode = 0

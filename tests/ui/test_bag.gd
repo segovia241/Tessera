@@ -463,3 +463,18 @@ func _test_sounds() -> void:
 			var id: String = "snd_" + str(pair[1]).get_basename()
 			same = same and text.contains("\n%s = ExtResource(\"%s\")" % [pair[0], id]) and text.contains("se/%s\" id=\"%s\"" % [pair[1], id])
 		check(same, "sounds: Kuronia's bag has the Options screen's sounds (select1, decide1, cancel1)")
+		var art: TBagArt = load("res://addons/tessera_kuronia/screens/bag/kuronia_bag_pockets.tres") as TBagArt
+		var pictured: bool = true
+		for pocket_id: StringName in [&"items", &"medicine", &"tms_hms", &"berries", &"key_items"]:
+			var picture: Texture2D = art.picture(pocket_id, false)
+			pictured = pictured and picture != null and picture.get_size() == Vector2(32, 24) and art.picture(pocket_id, true) == picture
+		check(pictured, "kuronia: every pocket has its 32x24 battle-bag style icon, the same open and closed")
+		var kuronia_screen: Node = (load(KURONIA) as PackedScene).instantiate()
+		var labels: Array[Node] = kuronia_screen.find_children("*", "Label", true, false)
+		var shadowed: int = 0
+		for node: Node in labels:
+			var label: Label = node as Label
+			if label.label_settings != null and label.label_settings.stacked_shadow_count > 0:
+				shadowed += 1
+		check(labels.size() > 20 and shadowed == labels.size(), "kuronia: every text of the bag has a shadow (%d of %d)" % [shadowed, labels.size()])
+		kuronia_screen.free()
