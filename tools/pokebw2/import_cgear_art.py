@@ -33,6 +33,15 @@ corner plates `menu_battle` (red), `menu_trade` (blue), `menu_corner_orange`, `m
 `menu_feeling` (orange) and `menu_friend_code` (green) plates, the long red bar `menu_bar` and the
 circuit lines `menu_line_orange`, `menu_line_green`.
 
+The skins (`skins/`): the C-Gear's colour schemes, six for each gender (06.pal, 07.pal, bank
+scheme + gender * 6, CGearSw_LoadBG), which the game lets the player pick for each panel and for the
+skin while customizing (CGearSw_TouchEdit, TOUCH_COLOR). Kuronia picks one scheme for the whole
+background: the rings (`rings_<name>.png`) and Kuronia's wide ground (`backdrop_<name>.png`, the
+rings' three colours of `wide_backdrop.png` swapped for the scheme's) in each scheme of `SKINS` (the
+seven different ones: the girl's schemes repeat the boy's but her grey). Blue is `rings.png` and
+`wide_backdrop.png`. The markers' shapes (characters 19 to 28, `skin` in the code) and downloaded
+skins are not imported.
+
 Written to addons/tessera_kuronia/art/cgear/. With --reference, the C-Gear's main screen as the game
 lays it out (`cgear_reference.png`, 256x192, without the skin) is written to <folder>.
 """
@@ -81,6 +90,8 @@ MENU_SINGLE = {"menu_line_orange": 37, "menu_line_green": 46}
 REFERENCE_ACTORS = [("clock_am", 48, 22), ("battery", 208, 22), ("title_gear", 128, 10), ("power", 200, 180),
     ("help", 215, 163), ("edit", 228, 144), ("radar", 35, 160), ("dots", 128, 96),
     ("lamp_ir", 68, 60), ("lamp_wireless", 128, 164), ("lamp_online", 188, 60)]
+# name: (gender, scheme) of the skins; blue is the default pictures.
+SKINS = [("green", 0, 1), ("orange", 0, 2), ("purple", 0, 3), ("pink", 0, 4), ("grey", 0, 5), ("mauve", 1, 5)]
 REFERENCE_MARKERS = [("marker_ir", 68, 60), ("marker_wireless", 128, 164), ("marker_online", 188, 60)]
 
 
@@ -177,11 +188,11 @@ def draw_cell(cell: list, tiles: Image.Image, palette: list, boundary: int) -> t
     return canvas.crop(box), (reach - box[0], reach - box[1])
 
 
-def cgear_palettes(folder: Path) -> tuple:
-    background = list(read_palette(folder / ("%02d.pal" % (4 + GENDER))))
-    objects = list(read_palette(folder / ("%02d.pal" % (14 + GENDER))))
-    panel = read_palette(folder / "06.pal")[(SCHEME + GENDER * 6) * 16:][:9]
-    skin = read_palette(folder / "07.pal")[(SCHEME + GENDER * 6) * 16:][:16]
+def cgear_palettes(folder: Path, gender: int = GENDER, scheme: int = SCHEME) -> tuple:
+    background = list(read_palette(folder / ("%02d.pal" % (4 + gender))))
+    objects = list(read_palette(folder / ("%02d.pal" % (14 + gender))))
+    panel = read_palette(folder / "06.pal")[(scheme + gender * 6) * 16:][:9]
+    skin = read_palette(folder / "07.pal")[(scheme + gender * 6) * 16:][:16]
     background[0:16] = skin
     for index in range(PANELS):
         for k in range(3):
@@ -194,6 +205,24 @@ def cgear_palettes(folder: Path) -> tuple:
     objects[1:4] = panel[3:6]
     objects[16 + 1:16 + 4] = panel[6:9]
     return background, objects
+
+
+def write_skins(folder: Path, tiles: Image.Image) -> None:
+    skins = OUT / "skins"
+    skins.mkdir(parents=True, exist_ok=True)
+    default = read_palette(folder / "06.pal")[(SCHEME + GENDER * 6) * 16:][:3]
+    wide = Image.open(OUT / "wide_backdrop.png").convert("RGBA")
+    for name, gender, scheme in SKINS:
+        background, _objects = cgear_palettes(folder, gender, scheme)
+        compose(tiles, folder / "11.nscr", background).save(skins / ("rings_%s.png" % name))
+        colours = read_palette(folder / "06.pal")[(scheme + gender * 6) * 16:][:3]
+        swap = {old + (255,): new + (255,) for old, new in zip(default, colours)}
+        ground = wide.copy()
+        pixels = ground.load()
+        for y in range(ground.height):
+            for x in range(ground.width):
+                pixels[x, y] = swap.get(pixels[x, y], pixels[x, y])
+        ground.save(skins / ("backdrop_%s.png" % name))
 
 
 def save(image: Image.Image, name: str, origins: dict, origin: tuple) -> None:
@@ -216,6 +245,7 @@ def main() -> None:
     layers = {name: compose(tiles, folder / screen, background) for name, screen in
         (("backdrop", "12.nscr"), ("rings", "11.nscr"), ("frame", "09.nscr"))}
     layers["rings"].save(OUT / "rings.png")
+    write_skins(folder, tiles)
     cells, boundary = read_cells(folder / "17.ncer")
     characters = Image.open(folder / "16.png")
     pieces = {}

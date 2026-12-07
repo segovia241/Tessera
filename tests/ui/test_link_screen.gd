@@ -2,7 +2,10 @@ extends TTest
 ## The connection screen (`TBw2LinkScreen`, screen `link`): the module's own scene, one offline page,
 ## and Kuronia's C-Gear scene with its hub (`hub_page`): the section buttons, B going back to the
 ## hub, a room found on the local network joined from the list, a room opened and a second game
-## joining it, the room page with both players, leaving it. Both games run in this process, each on
+## joining it, the room page with both players, leaving it; the skin picker (the skin under the cursor
+## shows, B puts the old one back, A keeps it in the save and it shows the next time); the field's
+## shortcut (`TBw2LinkShortcut`: L and its button open the screen, B and the power button go back to
+## the map, a required flag). Both games run in this process, each on
 ## a map with its own `TesseraNetwork`; the screen's map is the current scene.
 
 const ROWS: PackedStringArray = [
@@ -38,6 +41,8 @@ func run() -> void:
 		await _check_hub()
 		await _check_join_from_list()
 		await _check_host_and_guest()
+		await _check_skins()
+		await _check_shortcut()
 	TGameScreens.close_all()
 	_network(other_map).leave()
 	_network(screen_map).leave()
@@ -150,6 +155,92 @@ func _check_host_and_guest() -> void:
 	other.leave()
 	_network(screen_map).leave()
 	await _frames(3)
+
+
+func _check_skins() -> void:
+	var screen: TBw2LinkScreen = _open(CGEAR_SCENE)
+	await _frames(2)
+	var rings: TextureRect = screen.get_node("Hub/Rings") as TextureRect
+	check(screen.skins.size() >= 2 and screen.items.has(screen.skin_button), "the C-Gear has skins and its edit button on the hub")
+	check_eq(screen.chosen_skin(), 0, "a new game has the first skin")
+	screen.skin_button.pressed.emit()
+	await _frames(2)
+	check(screen.skin_picker.visible and screen.skin_list.get_child_count() == screen.skins.size(), "the picker lists every skin")
+	check(screen.items.size() == screen.skins.size() and screen.selected == 0, "the cursor goes through them, on the chosen one")
+	screen.move_selection(1)
+	check_eq(rings.texture, screen.skins[1].textures[NodePath("Hub/Rings")], "the skin under the cursor shows at once")
+	check(screen._action(&"cancel"), "B is used by the picker")
+	await _frames(2)
+	check(not screen.skin_picker.visible and rings.texture == screen.skins[0].textures[NodePath("Hub/Rings")], "B puts the old skin back")
+	check(screen.selected_item() == screen.skin_button and screen.hub_page.visible, "and goes back to the hub on the edit button")
+	check_eq(TSave.state().get_var(screen.skin_var, 0), 0, "nothing kept")
+	screen.skin_button.pressed.emit()
+	await _frames(2)
+	screen.move_selection(2)
+	screen._action(&"interact")
+	await _frames(2)
+	check(not screen.skin_picker.visible and TSave.state().get_var(screen.skin_var, 0) == 2, "A keeps the skin in the save")
+	screen.close()
+	await _frames(3)
+	var again: TBw2LinkScreen = _open(CGEAR_SCENE)
+	await _frames(2)
+	check_eq((again.get_node("Hub/Rings") as TextureRect).texture, again.skins[2].textures[NodePath("Hub/Rings")],
+		"the kept skin shows the next time")
+	again.close()
+	TSave.state().set_var(again.skin_var, 0)
+	await _frames(3)
+
+
+func _check_shortcut() -> void:
+	TGameScreens.register(TBw2LinkScreen.SCREEN_ID, CGEAR_SCENE)
+	var shortcut: TBw2LinkShortcut = TBw2LinkShortcut.new()
+	var button: Button = Button.new()
+	shortcut.add_child(button)
+	shortcut.button = button
+	root.add_child(shortcut)
+	await _frames(20)
+	check(shortcut.can_open() and button.visible, "on a map with a network the shortcut's button shows")
+	await _pad(TPad.L)
+	await _frames(5)
+	var screen: TBw2LinkScreen = TGameScreens.top() as TBw2LinkScreen
+	check(screen != null and screen.hub_page.visible, "L opens the C-Gear on its hub")
+	check(not button.visible, "the button hides while it is open")
+	await _pad(TPad.B)
+	var closed: bool = await _wait_until(func() -> bool: return not TGameScreens.any_open())
+	check(closed, "B on the hub goes back to the map")
+	await _frames(10)
+	button.pressed.emit()
+	await _frames(5)
+	screen = TGameScreens.top() as TBw2LinkScreen
+	check(screen != null, "the button opens it")
+	if screen != null:
+		screen.hub_close_button.pressed.emit()
+	closed = await _wait_until(func() -> bool: return not TGameScreens.any_open())
+	check(closed, "the power button goes back to the map")
+	await _frames(10)
+	shortcut.required_flag = &"FLAG_TEST_CGEAR"
+	check(not shortcut.can_open(), "without the required flag it does not open")
+	TSave.state().set_flag(&"FLAG_TEST_CGEAR")
+	check(shortcut.can_open(), "with it, it does")
+	TSave.state().forget_flag(&"FLAG_TEST_CGEAR")
+	var old_map: Node = current_scene
+	current_scene = null
+	check(not shortcut.can_open(), "not without a map")
+	current_scene = old_map
+	shortcut.queue_free()
+	await _frames(2)
+
+
+func _pad(id: int) -> void:
+	var press: InputEventAction = InputEventAction.new()
+	press.action = TPad.action(id)
+	press.pressed = true
+	Input.parse_input_event(press)
+	await _frames(3)
+	var release: InputEventAction = InputEventAction.new()
+	release.action = TPad.action(id)
+	Input.parse_input_event(release)
+	await _frames(2)
 
 
 func _open(path: String) -> TBw2LinkScreen:

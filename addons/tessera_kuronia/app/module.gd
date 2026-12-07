@@ -18,6 +18,8 @@ const POKEMON_MODULE: String = "res://app/modules/pokebw2/module.gd"
 const FOLDER: String = "res://addons/tessera_kuronia"
 ## Kuronia's screen effects: the runtime's with a darker night (`TScreenEffects.SCENE_SETTING`).
 const EFFECTS_SCENE: String = "res://addons/tessera_kuronia/effects/kuronia_screen_effects.tscn"
+## The C-Gear's shortcut on the field (`TBw2LinkShortcut`): L or the button at the top right.
+const LINK_SHORTCUT_SCENE: String = "res://addons/tessera_kuronia/screens/link/kuronia_cgear_shortcut.tscn"
 ## Screen id -> Kuronia's scene for it.
 const SCREENS: Dictionary[String, String] = {
 	"title": "res://addons/tessera_kuronia/screens/title_night/kuronia_night_title_screen.tscn",
@@ -109,6 +111,7 @@ func project_templates() -> Array[Dictionary]:
 	for kind: String in OBSTACLE_SHEETS:
 		tessera["field/obstacle_sheets/" + kind] = "\"%s\"" % OBSTACLE_SHEETS[kind]
 	tessera["effects/scene"] = "\"%s\"" % EFFECTS_SCENE
+	tessera["link/shortcut_scene"] = "\"%s\"" % LINK_SHORTCUT_SCENE
 	tessera["input/touch/visible_buttons"] = str(TesseraTouchPad.DEFAULT_BUTTONS | (1 << TPad.Y))
 	settings["tessera"] = tessera
 	template["settings"] = settings

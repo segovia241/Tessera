@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/link/t_bw2_link_shortcut.gd" id="shortcut"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/lamp_wireless.png" id="lamp"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/signal_0.png" id="signal"]
+
+[node name="KuroniaCGearShortcut" type="CanvasLayer" node_paths=PackedStringArray("button")]
+layer = 40
+script = ExtResource("shortcut")
+button = NodePath("Button")
+
+[node name="Button" type="TextureButton" parent="."]
+texture_filter = 1
+offset_left = 596.0
+offset_top = 6.0
+offset_right = 632.0
+offset_bottom = 42.0
+focus_mode = 0
+texture_normal = ExtResource("lamp")
+texture_pressed = ExtResource("lamp")
+
+[node name="Icon" type="TextureRect" parent="Button"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 26.0
+offset_bottom = 26.0
+mouse_filter = 2
+texture = ExtResource("signal")

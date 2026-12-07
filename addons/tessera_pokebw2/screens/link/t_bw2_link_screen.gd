@@ -30,6 +30,15 @@ extends TCursorScreen
 ##   button of `TBw2LinkRow` may carry a `hint`, shown while it is selected. Without `hub_page` the
 ##   screen is one offline page, as before.
 ##
+## - Skins (optional, `skins`, a `TBw2LinkSkin` each): the looks the screen can take, as the
+##   C-Gear's colours. `skin_button` (on the hub) opens `skin_picker`, one `skin_entry_scene` per
+##   skin in `skin_list`: the skin under the cursor shows at once, A keeps it, B puts the old one
+##   back. The choice is kept in the save (the variable `skin_var`) and shown each time the screen
+##   opens. Black 2 / White 2 change the C-Gear's look from its customize button (`c_gear_sw.c`,
+##   CGearSw_TouchEdit), cycling each part's colour on touch; here one list of whole looks.
+##
+## A list (`rooms`, `players`) put inside a `ScrollContainer` scrolls to keep the selected row in view.
+##
 ## Before hosting or joining, the network takes the save's player name and the player's sprite
 ## sheet, so the others see this player's name and look. While a room is opening or being joined
 ## the hint shows it, and a failure shows its reason there. `online_icons` show while in a room and
@@ -70,6 +79,18 @@ const SCREEN_ID: StringName = &"link"
 ## Shown with every page but the hub: what the sections and the room page share (their backdrop,
 ## header and `back_button`).
 @export var menu_frame: CanvasItem
+@export_group("Skins")
+## The looks to pick from; the first is the scene's own pictures.
+@export var skins: Array[TBw2LinkSkin] = []
+## Opens `skin_picker` (the C-Gear's customize button).
+@export var skin_button: TBw2LinkRow
+## Shown while a skin is picked.
+@export var skin_picker: CanvasItem
+## Where one `skin_entry_scene` (a `TBw2LinkSkinEntry`) per skin is added; what it holds is a sample.
+@export var skin_list: Container
+@export var skin_entry_scene: PackedScene
+## The save's variable that keeps the chosen skin (its index in `skins`).
+@export var skin_var: StringName = &"LINK_SKIN"
 @export_group("Bar")
 @export var back_button: TBw2LinkRow
 @export var hint_label: Label
@@ -95,6 +116,9 @@ var _left_changed: Callable = Callable()
 var _public_address: String = ""
 var _by_code: bool = false
 var _section: CanvasItem = null
+var _picking_skin: bool = false
+var _skin_before: int = 0
+var _skin_entries: Array[TBw2LinkSkinEntry] = []
 
 
 ## The map's network, or null when the map has none.
@@ -127,6 +151,11 @@ func _opened() -> void:
 	_connect_button(internet_button, _open_section.bind(internet_page))
 	_connect_button(join_button, _ask_address)
 	_connect_button(hub_close_button, close)
+	_connect_button(skin_button, pick_skin)
+	if skin_picker != null:
+		skin_picker.visible = false
+	_clear(skin_list)
+	apply_skin(chosen_skin())
 	beacon.rooms_changed.connect(_refresh_rooms)
 	if network != null:
 		network.session_started.connect(_on_started)
@@ -227,6 +256,8 @@ func _game_id() -> String:
 
 
 func _set_items_for_page() -> void:
+	if _picking_skin:
+		return
 	var list: Array[Control] = []
 	if _online():
 		_add_item(list, leave_button)
@@ -234,6 +265,7 @@ func _set_items_for_page() -> void:
 		_add_item(list, lan_button)
 		_add_item(list, internet_button)
 		_add_item(list, join_button)
+		_add_item(list, skin_button)
 		_add_item(list, leave_button)
 		_add_item(list, hub_close_button)
 	else:
@@ -245,6 +277,9 @@ func _set_items_for_page() -> void:
 		_add_item(list, address_button)
 		_add_item(list, leave_button)
 	_add_item(list, back_button)
+	var shown_list: Container = players if _online() else rooms
+	if shown_list != null and shown_list.get_parent() is ScrollContainer:
+		scroll = shown_list.get_parent() as ScrollContainer
 	var keep: Control = selected_item()
 	for item: Control in items:
 		if is_instance_valid(item):
@@ -265,6 +300,11 @@ func _item_selected(item: Control, on: bool) -> void:
 	if row == null:
 		return
 	row.set_selected(on)
+	if on and _picking_skin:
+		var index: int = _skin_entries.find(row as TBw2LinkSkinEntry)
+		if index >= 0:
+			apply_skin(index)
+		return
 	if on and not _busy and hub_page != null:
 		_set_hint(tr(row.hint) if not row.hint.is_empty() else _hint_text)
 
@@ -291,11 +331,85 @@ func _back() -> void:
 
 
 func _action(action_name: StringName) -> bool:
+	if action_name == &"cancel" and _picking_skin:
+		TAudio.play_ui(close_sound)
+		apply_skin(_skin_before)
+		_close_skin_picker()
+		return true
 	if action_name == &"cancel" and _section != null and not _online() and not _busy:
 		TAudio.play_ui(close_sound)
 		_back()
 		return true
 	return super._action(action_name)
+
+
+## The skin the save keeps (0 without skins or a save).
+func chosen_skin() -> int:
+	var save: TGameState = TSave.state()
+	if skins.is_empty() or save == null:
+		return 0
+	return clampi(save.get_var(skin_var, 0), 0, skins.size() - 1)
+
+
+## Puts the pictures of skin `index` on the screen's nodes.
+func apply_skin(index: int) -> void:
+	if index < 0 or index >= skins.size() or skins[index] == null:
+		return
+	var skin: TBw2LinkSkin = skins[index]
+	for path: NodePath in skin.textures:
+		var target: Node = get_node_or_null(path)
+		if target != null and "texture" in target:
+			target.set("texture", skin.textures[path])
+
+
+## Opens the skin picker on the chosen skin; A keeps the one under the cursor, B the old one.
+func pick_skin() -> void:
+	if _picking_skin or skins.size() < 2 or skin_picker == null or skin_list == null or skin_entry_scene == null or _busy:
+		return
+	_clear(skin_list)
+	_skin_entries.clear()
+	for i: int in skins.size():
+		var entry: TBw2LinkSkinEntry = skin_entry_scene.instantiate() as TBw2LinkSkinEntry
+		if entry == null:
+			continue
+		skin_list.add_child(entry)
+		entry.show_skin(skins[i])
+		entry.set_selected(false)
+		entry.pressed.connect(_keep_skin.bind(entry))
+		_skin_entries.append(entry)
+	_skin_before = chosen_skin()
+	var list: Array[Control] = []
+	list.assign(_skin_entries)
+	for item: Control in items:
+		if is_instance_valid(item):
+			_item_selected(item, false)
+	_picking_skin = true
+	skin_picker.visible = true
+	set_items(list, _skin_before)
+
+
+func _keep_skin(entry: TBw2LinkSkinEntry) -> void:
+	var index: int = _skin_entries.find(entry)
+	if not _picking_skin or index < 0:
+		return
+	apply_skin(index)
+	var save: TGameState = TSave.state()
+	if save != null:
+		save.set_var(skin_var, index)
+	_close_skin_picker()
+
+
+func _close_skin_picker() -> void:
+	_picking_skin = false
+	if skin_picker != null:
+		skin_picker.visible = false
+	for entry: TBw2LinkSkinEntry in _skin_entries:
+		if is_instance_valid(entry):
+			entry.set_selected(false)
+	items.clear()
+	selected = -1
+	_show_page()
+	select_item(skin_button)
 
 
 func _shows_cursor(_item: Control) -> bool:
