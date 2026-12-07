@@ -169,6 +169,8 @@ func _check_skins() -> void:
 	check(screen.items.size() == screen.skins.size() and screen.selected == 0, "the cursor goes through them, on the chosen one")
 	screen.move_selection(1)
 	check_eq(rings.texture, screen.skins[1].textures[NodePath("Hub/Rings")], "the skin under the cursor shows at once")
+	var dots: TextureRect = screen.get_node("Hub/Dots") as TextureRect
+	check_eq(dots.texture, screen.skins[1].textures[NodePath("Hub/Dots")], "every node the skin names takes its picture (none hides it)")
 	check(screen._action(&"cancel"), "B is used by the picker")
 	await _frames(2)
 	check(not screen.skin_picker.visible and rings.texture == screen.skins[0].textures[NodePath("Hub/Rings")], "B puts the old skin back")

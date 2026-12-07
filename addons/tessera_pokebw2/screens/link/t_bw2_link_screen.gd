@@ -87,6 +87,7 @@ const SCREEN_ID: StringName = &"link"
 ## Shown while a skin is picked.
 @export var skin_picker: CanvasItem
 ## Where one `skin_entry_scene` (a `TBw2LinkSkinEntry`) per skin is added; what it holds is a sample.
+## Inside a `ScrollContainer` it scrolls to the selected skin.
 @export var skin_list: Container
 @export var skin_entry_scene: PackedScene
 ## The save's variable that keeps the chosen skin (its index in `skins`).
@@ -385,6 +386,8 @@ func pick_skin() -> void:
 			_item_selected(item, false)
 	_picking_skin = true
 	skin_picker.visible = true
+	if skin_list.get_parent() is ScrollContainer:
+		scroll = skin_list.get_parent() as ScrollContainer
 	set_items(list, _skin_before)
 
 

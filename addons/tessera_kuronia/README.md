@@ -463,12 +463,17 @@ hub shows its middle: the rings centred, cut at the top and bottom.
   screen); rows of rooms and players `kuronia_cgear_row.tscn` (the IR menu's bar as a nine-patch, 64
   high, as wide as its list). The lists are in `ScrollContainer`s: three rooms or players show, the
   cursor scrolls to the rest. The internet page's two plates are staggered, as the IR menu's.
-- **Skins**: `kuronia_cgear_skin_<colour>.tres` (`TBw2LinkSkin`: the pictures of `Hub/Backdrop` and
-  `Hub/Rings`, a preview), blue, green, orange, purple, pink, grey and mauve: the C-Gear's colour
-  schemes (06.pal and 07.pal, six per gender, the girl's grey is the seventh; the rest repeat). The
-  edit button opens `SkinPicker` (one `kuronia_cgear_skin_entry.tscn` each, four by row over the hub's
-  lower part): the skin under the cursor shows on the rings at once, A keeps it, B puts the old one
-  back. The choice is the save's variable `LINK_SKIN`.
+- **Wallpapers (skins)**: `kuronia_cgear_skin_<name>.tres` (`TBw2LinkSkin`: the pictures of
+  `Hub/Backdrop`, `Hub/Rings` and `Hub/Dots`, and a thumbnail). The first, Classic, is the C-Gear's
+  rings; the other 16 are downloaded C-Gear wallpapers from the owner's picture (Pikachu, Minccino,
+  Munna, Purrloin, Audino at the Pokémon Center, Croagunk, Piplup, Venusaur, Charizard, Blastoise,
+  Victini, Porygon-Z, Pokémon Café, Reshiram, Zekrom, Worlds 2011). A wallpaper takes the rings'
+  place at x2, centred, over the plain dark ground (`wallpapers/ground.png`), and hides the dots bar;
+  the markers, clock, GEAR, battery, signal and icons stay on top. The edit button opens
+  `SkinPicker`: a strip 82 high along the bottom, one `kuronia_cgear_skin_entry.tscn` per skin (a
+  64x48 thumbnail at 1:1, a thin cyan frame when selected, its name in one small line at native
+  size), scrolling left and right. The wallpaper under the cursor shows behind at once, A keeps it,
+  B puts the old one back. The choice is the save's variable `LINK_SKIN`.
 - **On the field**: `kuronia_cgear_shortcut.tscn` (`TBw2LinkShortcut`, set as the template's
   `tessera/link/shortcut_scene`): L (the action `link_screen`, changed in the controls menu) or the
   round button at the top right open the C-Gear in one press, where the map has a Network and the
@@ -477,17 +482,22 @@ hub shows its middle: the rings centred, cut at the top and bottom.
 - Text: power_clear 26 at scale 1 (`kuronia_cgear_text_{light,teal,dim}.tres`); texts
   `KURONIA_CGEAR_*` in `i18n/kuronia.csv`.
 - Art: `art/cgear/`, made by `tools/pokebw2/import_cgear_art.py` from `res/graphics/c_gear`,
-  `gsync_menu` and `wm_icon` (Black 2's male C-Gear, scheme 0; the skins in `art/cgear/skins/`).
+  `gsync_menu` and `wm_icon` (Black 2's male C-Gear, scheme 0). The wallpapers
+  (`art/cgear/wallpapers/`: 256x192 each with 166 rows of picture in the middle, their thumbnails and
+  the ground) are cut by `~/Documents/GitHub/TesseraTestKit/kuronia/cut_cgear_wallpapers.py` from the
+  owner's picture (`~/Downloads/gear/34518.png`): a grid of 256x174 cells at 1:1, the site's blue bar
+  of their first 8 rows dropped, the octagon corners left transparent. Their top and bottom 9 rows
+  are not in the picture. The thumbnails are the only pictures made smaller (averaged 4 by 4).
   Drawn with PixelMath for 16:9: `wide_backdrop.png` (the rings past the DS screen), `wide_frame.png`
   (unused since x2) and `menu_header.png` (documents in `Kuronia Resources/cgear/`);
   `menu_header_narrow.png` is `menu_header.png` cut to 320 (its ends and its middle).
 - Sounds: the Options screen's (`select1`, `decide1`, `cancel1`); the C-Gear's own are not
   imported.
-- Differences from the C-Gear: a skin is a whole colour scheme, not one colour per ring; the markers'
-  shapes (the C-Gear's `skin`: round, hexagon, heart...) and downloaded skins (Keldeo, Venusaur,
-  Minccino: the owner's pictures) are not in pokebw2's data and are not here; the radar and help icons
-  do nothing, no battery level, the IR marker means "address" (Tessera has no infrared), the markers
-  do not light up when a friend is near.
+- Differences from the C-Gear: the wallpapers are drawn as they are, not blended over the ground as
+  the game does (CGearSw_SetSkinBlend), and miss 9 rows at the top and bottom; the C-Gear's own colour
+  schemes and markers' shapes (round, hexagon, heart...) are not here; the radar and help icons do
+  nothing, no battery level, the IR marker means "address" (Tessera has no infrared), the markers do
+  not light up when a friend is near.
 
 ## Left in Tessera
 

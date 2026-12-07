@@ -14,13 +14,23 @@
 [ext_resource type="LabelSettings" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_text_light.tres" id="text_light"]
 [ext_resource type="LabelSettings" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_text_teal.tres" id="text_teal"]
 [ext_resource type="LabelSettings" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_text_dim.tres" id="text_dim"]
-[ext_resource type="Resource" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_skin_blue.tres" id="skin_blue"]
-[ext_resource type="Resource" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_skin_green.tres" id="skin_green"]
-[ext_resource type="Resource" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_skin_orange.tres" id="skin_orange"]
-[ext_resource type="Resource" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_skin_purple.tres" id="skin_purple"]
-[ext_resource type="Resource" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_skin_pink.tres" id="skin_pink"]
-[ext_resource type="Resource" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_skin_grey.tres" id="skin_grey"]
-[ext_resource type="Resource" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_skin_mauve.tres" id="skin_mauve"]
+[ext_resource type="Resource" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_skin_classic.tres" id="skin_classic"]
+[ext_resource type="Resource" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_skin_pikachu.tres" id="skin_pikachu"]
+[ext_resource type="Resource" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_skin_minccino.tres" id="skin_minccino"]
+[ext_resource type="Resource" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_skin_munna.tres" id="skin_munna"]
+[ext_resource type="Resource" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_skin_purrloin.tres" id="skin_purrloin"]
+[ext_resource type="Resource" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_skin_audino_center.tres" id="skin_audino_center"]
+[ext_resource type="Resource" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_skin_croagunk.tres" id="skin_croagunk"]
+[ext_resource type="Resource" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_skin_piplup.tres" id="skin_piplup"]
+[ext_resource type="Resource" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_skin_venusaur.tres" id="skin_venusaur"]
+[ext_resource type="Resource" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_skin_charizard.tres" id="skin_charizard"]
+[ext_resource type="Resource" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_skin_blastoise.tres" id="skin_blastoise"]
+[ext_resource type="Resource" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_skin_victini.tres" id="skin_victini"]
+[ext_resource type="Resource" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_skin_porygon_z.tres" id="skin_porygon_z"]
+[ext_resource type="Resource" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_skin_pokemon_cafe.tres" id="skin_pokemon_cafe"]
+[ext_resource type="Resource" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_skin_reshiram.tres" id="skin_reshiram"]
+[ext_resource type="Resource" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_skin_zekrom.tres" id="skin_zekrom"]
+[ext_resource type="Resource" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_skin_worlds_2011.tres" id="skin_worlds_2011"]
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/wide_backdrop.png" id="wide_backdrop"]
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/rings.png" id="rings"]
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/title_gear.png" id="title_gear"]
@@ -54,6 +64,15 @@
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/menu_plate_blue_selected.png" id="menu_plate_blue_selected"]
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/menu_plate_orange.png" id="menu_plate_orange"]
 [ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/menu_plate_orange_selected.png" id="menu_plate_orange_selected"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/wallpapers/thumb_classic.png" id="thumb_classic"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/wallpapers/thumb_pikachu.png" id="thumb_pikachu"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/wallpapers/thumb_minccino.png" id="thumb_minccino"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/wallpapers/thumb_munna.png" id="thumb_munna"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/wallpapers/thumb_purrloin.png" id="thumb_purrloin"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/wallpapers/thumb_audino_center.png" id="thumb_audino_center"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/wallpapers/thumb_croagunk.png" id="thumb_croagunk"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/wallpapers/thumb_piplup.png" id="thumb_piplup"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/wallpapers/thumb_venusaur.png" id="thumb_venusaur"]
 
 [sub_resource type="AtlasTexture" id="digit_0"]
 atlas = ExtResource("clock_digits")
@@ -102,13 +121,13 @@ join_button = NodePath("Hub/Ir")
 hub_close_button = NodePath("Hub/Power")
 skin_button = NodePath("Hub/Edit")
 skin_picker = NodePath("SkinPicker")
-skin_list = NodePath("SkinPicker/List")
+skin_list = NodePath("SkinPicker/Scroll/List")
 menu_frame = NodePath("Menu")
 back_button = NodePath("Menu/Return")
 hint_label = NodePath("Hint")
 room_row_scene = ExtResource("row")
 player_row_scene = ExtResource("row")
-skins = Array[ExtResource("skin_script")]([ExtResource("skin_blue"), ExtResource("skin_green"), ExtResource("skin_orange"), ExtResource("skin_purple"), ExtResource("skin_pink"), ExtResource("skin_grey"), ExtResource("skin_mauve")])
+skins = Array[ExtResource("skin_script")]([ExtResource("skin_classic"), ExtResource("skin_pikachu"), ExtResource("skin_minccino"), ExtResource("skin_munna"), ExtResource("skin_purrloin"), ExtResource("skin_audino_center"), ExtResource("skin_croagunk"), ExtResource("skin_piplup"), ExtResource("skin_venusaur"), ExtResource("skin_charizard"), ExtResource("skin_blastoise"), ExtResource("skin_victini"), ExtResource("skin_porygon_z"), ExtResource("skin_pokemon_cafe"), ExtResource("skin_reshiram"), ExtResource("skin_zekrom"), ExtResource("skin_worlds_2011")])
 skin_entry_scene = ExtResource("skin_entry")
 online_icons = [NodePath("Hub/SignalOn"), NodePath("Menu/SignalOn")]
 offline_icons = [NodePath("Hub/SignalOff"), NodePath("Menu/SignalOff")]
@@ -819,59 +838,120 @@ clip_text = true
 visible = false
 layout_mode = 0
 offset_left = 0.0
-offset_top = 196.0
+offset_top = 278.0
 offset_right = 640.0
 offset_bottom = 360.0
 mouse_filter = 2
 
-[node name="Back" type="TextureRect" parent="SkinPicker"]
-texture_filter = 1
-texture_repeat = 2
+[node name="Back" type="ColorRect" parent="SkinPicker"]
 layout_mode = 0
 offset_left = 0.0
 offset_top = 0.0
-offset_right = 320.0
+offset_right = 640.0
 offset_bottom = 82.0
-scale = Vector2(2, 2)
 mouse_filter = 2
-texture = ExtResource("menu_stripes")
-stretch_mode = 1
+color = Color(0.031, 0.063, 0.086, 1)
 
-[node name="Title" type="Label" parent="SkinPicker"]
+[node name="Line" type="ColorRect" parent="SkinPicker"]
 layout_mode = 0
-offset_left = 16.0
+offset_left = 0.0
 offset_top = 0.0
-offset_right = 316.0
-offset_bottom = 32.0
+offset_right = 640.0
+offset_bottom = 2.0
 mouse_filter = 2
-text = "KURONIA_CGEAR_SKIN_TITLE"
-label_settings = ExtResource("text_teal")
-horizontal_alignment = 0
-vertical_alignment = 1
-uppercase = true
+color = Color(0.161, 0.773, 0.835, 1)
 
-[node name="List" type="GridContainer" parent="SkinPicker"]
+[node name="Scroll" type="ScrollContainer" parent="SkinPicker"]
 layout_mode = 0
-offset_left = 5.0
-offset_top = 32.0
-offset_right = 635.0
-offset_bottom = 164.0
+offset_left = 8.0
+offset_top = 5.0
+offset_right = 632.0
+offset_bottom = 81.0
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 0
+
+[node name="List" type="HBoxContainer" parent="SkinPicker/Scroll"]
+layout_mode = 2
 mouse_filter = 2
-theme_override_constants/h_separation = 2
-theme_override_constants/v_separation = 4
-columns = 4
+theme_override_constants/separation = 4
 
-[node name="Sample1" parent="SkinPicker/List" instance=ExtResource("skin_entry")]
+[node name="Sample1" parent="SkinPicker/Scroll/List" instance=ExtResource("skin_entry")]
 layout_mode = 2
 
-[node name="Sample2" parent="SkinPicker/List" instance=ExtResource("skin_entry")]
+[node name="Picture" parent="SkinPicker/Scroll/List/Sample1" index="1"]
+texture = ExtResource("thumb_classic")
+
+[node name="Name" parent="SkinPicker/Scroll/List/Sample1" index="3"]
+text = "Clásico"
+
+[node name="Sample2" parent="SkinPicker/Scroll/List" instance=ExtResource("skin_entry")]
 layout_mode = 2
 
-[node name="Name" parent="SkinPicker/List/Sample2" index="3"]
-text = "Verde"
+[node name="Picture" parent="SkinPicker/Scroll/List/Sample2" index="1"]
+texture = ExtResource("thumb_pikachu")
 
-[node name="Sample3" parent="SkinPicker/List" instance=ExtResource("skin_entry")]
+[node name="Name" parent="SkinPicker/Scroll/List/Sample2" index="3"]
+text = "Pikachu"
+
+[node name="Sample3" parent="SkinPicker/Scroll/List" instance=ExtResource("skin_entry")]
 layout_mode = 2
 
-[node name="Name" parent="SkinPicker/List/Sample3" index="3"]
-text = "Naranja"
+[node name="Picture" parent="SkinPicker/Scroll/List/Sample3" index="1"]
+texture = ExtResource("thumb_minccino")
+
+[node name="Name" parent="SkinPicker/Scroll/List/Sample3" index="3"]
+text = "Minccino"
+
+[node name="Sample4" parent="SkinPicker/Scroll/List" instance=ExtResource("skin_entry")]
+layout_mode = 2
+
+[node name="Picture" parent="SkinPicker/Scroll/List/Sample4" index="1"]
+texture = ExtResource("thumb_munna")
+
+[node name="Name" parent="SkinPicker/Scroll/List/Sample4" index="3"]
+text = "Munna"
+
+[node name="Sample5" parent="SkinPicker/Scroll/List" instance=ExtResource("skin_entry")]
+layout_mode = 2
+
+[node name="Picture" parent="SkinPicker/Scroll/List/Sample5" index="1"]
+texture = ExtResource("thumb_purrloin")
+
+[node name="Name" parent="SkinPicker/Scroll/List/Sample5" index="3"]
+text = "Purrloin"
+
+[node name="Sample6" parent="SkinPicker/Scroll/List" instance=ExtResource("skin_entry")]
+layout_mode = 2
+
+[node name="Picture" parent="SkinPicker/Scroll/List/Sample6" index="1"]
+texture = ExtResource("thumb_audino_center")
+
+[node name="Name" parent="SkinPicker/Scroll/List/Sample6" index="3"]
+text = "Audino"
+
+[node name="Sample7" parent="SkinPicker/Scroll/List" instance=ExtResource("skin_entry")]
+layout_mode = 2
+
+[node name="Picture" parent="SkinPicker/Scroll/List/Sample7" index="1"]
+texture = ExtResource("thumb_croagunk")
+
+[node name="Name" parent="SkinPicker/Scroll/List/Sample7" index="3"]
+text = "Croagunk"
+
+[node name="Sample8" parent="SkinPicker/Scroll/List" instance=ExtResource("skin_entry")]
+layout_mode = 2
+
+[node name="Picture" parent="SkinPicker/Scroll/List/Sample8" index="1"]
+texture = ExtResource("thumb_piplup")
+
+[node name="Name" parent="SkinPicker/Scroll/List/Sample8" index="3"]
+text = "Piplup"
+
+[node name="Sample9" parent="SkinPicker/Scroll/List" instance=ExtResource("skin_entry")]
+layout_mode = 2
+
+[node name="Picture" parent="SkinPicker/Scroll/List/Sample9" index="1"]
+texture = ExtResource("thumb_venusaur")
+
+[node name="Name" parent="SkinPicker/Scroll/List/Sample9" index="3"]
+text = "Venusaur"
