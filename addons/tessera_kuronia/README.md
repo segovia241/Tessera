@@ -73,6 +73,7 @@ alone by deleting it.
 | `bag` | `screens/bag/kuronia_bag_screen.tscn` | The bag in Sword / Shield's layout with Kuronia's look (below), the runtime's `TBagScreen`. Opened from the pause menu's MOCHILA row and by the party's Give. Approved and wired. |
 | `box` | `screens/box/kuronia_box_screen.tscn` | The PC boxes in Sword / Shield's layout with Kuronia's look and Emerald's font (below), the module's `TBoxScreen`. Opened by the PC. Approved and wired. |
 | `save` | `screens/save/kuronia_save_screen.tscn` | The save screen in Sword / Shield's layout with Kuronia's look (below), the runtime's `TSaveScreen`. Opened by the pause menu's Save row. Made 2026-12-07, wired, not yet seen by the owner. |
+| `link` | `screens/link/kuronia_cgear_screen.tscn` | The connection screen as Black 2 / White 2's C-Gear at x2 (below), the module's `TBw2LinkScreen` with its hub and skins. Opened from the pause menu's Link button, with L or the C-Gear button on the field. Made on 2026-12-07; x2, skins and the shortcut after the owner's first look. |
 | `bw2_intro` | `screens/intro/kuronia_intro_screen.tscn` | The template's Professor Juniper intro (an instance of the module's scene) ending in Pueblo Farol (`start_map` `res://maps/trailer_town.tscn`, the player in the square where the map places it) instead of the truck; `fallback_map` is the truck while the game has no Pueblo Farol. The four trailer maps ship in `template/` (`maps/trailer_{town,meadow,coast,crags}.tscn`, the tile set `tilesets/kuronia_last.tres` with its sheets in `assets/tiles/atlases/`, the wild tables `assets/encounters/trailer_*.tres`, the people and the Pokémon they use, their names `PLACE_TRAILER_*` in `i18n/kuronia.csv`), so a new project starts in Pueblo Farol. |
 | `dexnav` | `screens/dexnav/kuronia_dexnav_screen.tscn` | The DexNav (script `TBw2DexNavScreen`, the owner's two levels): a tab per kind of encounter of the place ("Cueva" on a cave map; no fishing tab, the water one holds the rods' species), inside the list of its species (seen ones as a pale silhouette) with search level, chain and chances. A on a seen species closes the menus and starts the search on the map (`TBw2DexNavSearch`): the Pokémon hides, shaking grass or bubbles mark it, the player walks into it; HUD `kuronia_dexnav_hud.tscn` (a silhouette named ??? until caught). Opened from the pause menu's DEXNAV row; see docs/dev/pokebw2/POKEDEX.md. |
 | (first title, unused) | `screens/title/kuronia_title_screen.tscn` | The forest clearing with the data key, made from the owner's pictures in `art/title/` (the owner's reference was `Kuronia Resources/Amber Data Key in Woodland.png`). Layout: the "Pokémon" and KURONIA titles at the top (`LogoGroup`, drawn at 0.56), the data key lying on the ground, Press Start at the bottom. Entrance `title_enter` (2.6 s): from black, then the titles, then Press Start; `title` loops Press Start between full and 82 %; a press fades to white and opens `title_menu`. |
@@ -471,6 +472,67 @@ module's `bw2_save_screen.tscn`, whose party preview (`party_save_preview.tscn`)
 with the battle's provider: a Kuronia project ships only the Black 2 icons of a few species, so the
 owner's Charizard showed as "?" there.
 
+### C-Gear (connection screen)
+
+`screens/link/kuronia_cgear_screen.tscn` is the C-Gear of Black 2 / White 2 (`src/ov079/c_gear_sw.c`)
+at 640x360, written by `~/Documents/GitHub/TesseraTestKit/kuronia/make_cgear_scene.py` (run it to
+remake the scene, or edit the scene by hand and stop using it).
+
+**Drawn at x2.** Every picture of the C-Gear has `scale = Vector2(2, 2)` (nearest, no smoothing) and
+the text is power_clear 26 at scale 1: the owner chose it on 2026-12-07 because at 1:1 it looked too
+wide and empty. An exception to 1:1, as the boxes' wallpaper. The DS screen at x2 is 512x384, so the
+hub shows its middle: the rings centred, cut at the top and bottom.
+
+- **Hub**: the ground and the rings (`Backdrop`, `Rings`: the skin's pictures), the GEAR title, the
+  clock (`kuronia_cgear_clock.gd`, `TKuroniaCGearClock`: four digit cells of `clock_digits.png`, the
+  AM / PM plate, the blinking colon, 12-hour time) top left with RADAR under it, the battery and the
+  signal icon (green connected, red not) top right with edit, help and power under it, the dots bar in
+  the middle. The three markers are the C-Gear's: IR (left) asks for an address, ONLINE (right) opens
+  the internet page (dark without the WebRTC plugin), WIRELESS (bottom) opens the local network page.
+  Edit opens the skin picker, power closes. Each marker is `kuronia_cgear_marker.tscn` (lamp, marker,
+  the selected ring, name). The corners at the bottom are left to the touch pad.
+- **Sections** (`Lan`, `Internet`, `Room`), with `Menu` over them: the IR menu's striped backdrop
+  and glow (`src/ov036/ircbattlemenu.c`), the header bar (`menu_header_narrow.png`) and the return
+  button. Plates are `kuronia_cgear_plate.tscn` (the IR menu's red, blue and orange plates, 360x144 on
+  screen); rows of rooms and players `kuronia_cgear_row.tscn` (the IR menu's bar as a nine-patch, 64
+  high, as wide as its list). The lists are in `ScrollContainer`s: three rooms or players show, the
+  cursor scrolls to the rest. The internet page's two plates are staggered, as the IR menu's.
+- **Wallpapers (skins)**: `kuronia_cgear_skin_<name>.tres` (`TBw2LinkSkin`: the pictures of
+  `Hub/Backdrop`, `Hub/Rings` and `Hub/Dots`, and a thumbnail). The first, Classic, is the C-Gear's
+  rings; the other 16 are downloaded C-Gear wallpapers from the owner's picture (Pikachu, Minccino,
+  Munna, Purrloin, Audino at the Pokémon Center, Croagunk, Piplup, Venusaur, Charizard, Blastoise,
+  Victini, Porygon-Z, Pokémon Café, Reshiram, Zekrom, Worlds 2011). A wallpaper takes the rings'
+  place at x2, centred, over the plain dark ground (`wallpapers/ground.png`), and hides the dots bar;
+  the markers, clock, GEAR, battery, signal and icons stay on top. The edit button opens
+  `SkinPicker`: a strip 82 high along the bottom, one `kuronia_cgear_skin_entry.tscn` per skin (a
+  64x48 thumbnail at 1:1, a thin cyan frame when selected, its name in one small line at native
+  size), scrolling left and right. The wallpaper under the cursor shows behind at once, A keeps it,
+  B puts the old one back. The choice is the save's variable `LINK_SKIN`.
+- **On the field**: `kuronia_cgear_shortcut.tscn` (`TBw2LinkShortcut`, set as the template's
+  `tessera/link/shortcut_scene`): L (the action `link_screen`, changed in the controls menu) or the
+  round button at the top right open the C-Gear in one press, where the map has a Network and the
+  player stands free. It asks no flag (`required_flag` is empty; the pause menu's Link button still
+  needs `FLAG_SYS_LINK_GET`). B or power on the hub go back to the map.
+- Text: power_clear 26 at scale 1 (`kuronia_cgear_text_{light,teal,dim}.tres`); texts
+  `KURONIA_CGEAR_*` in `i18n/kuronia.csv`.
+- Art: `art/cgear/`, made by `tools/pokebw2/import_cgear_art.py` from `res/graphics/c_gear`,
+  `gsync_menu` and `wm_icon` (Black 2's male C-Gear, scheme 0). The wallpapers
+  (`art/cgear/wallpapers/`: 256x192 each with 166 rows of picture in the middle, their thumbnails and
+  the ground) are cut by `~/Documents/GitHub/TesseraTestKit/kuronia/cut_cgear_wallpapers.py` from the
+  owner's picture (`~/Downloads/gear/34518.png`): a grid of 256x174 cells at 1:1, the site's blue bar
+  of their first 8 rows dropped, the octagon corners left transparent. Their top and bottom 9 rows
+  are not in the picture. The thumbnails are the only pictures made smaller (averaged 4 by 4).
+  Drawn with PixelMath for 16:9: `wide_backdrop.png` (the rings past the DS screen), `wide_frame.png`
+  (unused since x2) and `menu_header.png` (documents in `Kuronia Resources/cgear/`);
+  `menu_header_narrow.png` is `menu_header.png` cut to 320 (its ends and its middle).
+- Sounds: the Options screen's (`select1`, `decide1`, `cancel1`); the C-Gear's own are not
+  imported.
+- Differences from the C-Gear: the wallpapers are drawn as they are, not blended over the ground as
+  the game does (CGearSw_SetSkinBlend), and miss 9 rows at the top and bottom; the C-Gear's own colour
+  schemes and markers' shapes (round, hexagon, heart...) are not here; the radar and help icons do
+  nothing, no battery level, the IR marker means "address" (Tessera has no infrared), the markers do
+  not light up when a friend is near.
+
 ## Left in Tessera
 
 General features added to Tessera while making Kuronia (they stay after removing it):
@@ -559,6 +621,15 @@ General features added to Tessera while making Kuronia (they stay after removing
   `docs/dev/FLAGS.md`, `docs/user/START_MENU.md`, `docs/user/TITLE.md`, `docs/user/FLAGS.md`; tests:
   `tests/ui/test_start_menu.gd`, `tests/ui/test_title_menu.gd`, `tests/ui/test_bag.gd`,
   `tests/pokebw2/test_challenge.gd`, `tests/pokebw2/test_pokedex_screen.gd`.
+
+- Connection screen hub (2026-12-07): `TBw2LinkScreen`'s group Hub (`hub_page`, `lan_button`,
+  `lan_page`, `internet_button`, `internet_page`, `join_button`, `hub_close_button`, `menu_frame`),
+  `online_icons`, `offline_icons`, the selected button's hint, lists that scroll; its group Skins
+  (`skins`, `skin_button`, `skin_picker`, `skin_list`, `skin_entry_scene`, `skin_var`) with
+  `TBw2LinkSkin` and `TBw2LinkSkinEntry`; the field shortcut `TBw2LinkShortcut` (action
+  `link_screen` on L, setting `tessera/link/shortcut_scene`); `TBw2LinkRow.hint`,
+  `disabled_frame`, `set_enabled`; `tools/pokebw2/import_cgear_art.py`. Docs:
+  `docs/dev/START_MENU.md`, `docs/user/MULTIPLAYER.md`; test: `tests/ui/test_link_screen.gd`.
 
 ## Removing Kuronia
 

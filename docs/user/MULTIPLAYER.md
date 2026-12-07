@@ -106,6 +106,23 @@ The others see you with your save's name and your character (Nate or Rosa).
 The screen is `addons/tessera_pokebw2/screens/link/bw2_link_screen.tscn`: edit it to change how it
 looks.
 
+A screen of your own can start on a **hub**, a page of big buttons, as Kuronia's C-Gear does
+(`addons/tessera_kuronia/screens/link/kuronia_cgear_screen.tscn`): **Local network** opens a page
+with Open a room and the rooms nearby, **Internet** a page with the internet room and Code (greyed
+out without the WebRTC plugin), **Address** asks for the address, the power button closes. B, or
+the return button, goes from a page back to the hub. Set the root's `hub_page`, `lan_page`,
+`internet_page`, `menu_frame` and the buttons in the inspector (group Hub); each button's `hint`
+is the text shown while it is selected.
+
+Such a screen can also change its look: list **skins** (each a `TBw2LinkSkin` resource: its name, a
+preview and the picture of each node, by the node's path) in the group Skins, and give it an edit
+button and a picker. The player's choice is kept in the save.
+
+To open the screen from the map in one press, make a scene whose root is a `CanvasLayer` with the
+script `TBw2LinkShortcut` and a button in it, and name it in Project Settings
+`tessera/link/shortcut_scene`. L (the action **Connect** in the controls menu) or that button then
+open the Connect screen wherever the map has a Network node. Kuronia does this with its C-Gear.
+
 ## Playing over the internet
 
 There are three ways. The easiest is a room code (Connect screen, above): the host's game and the

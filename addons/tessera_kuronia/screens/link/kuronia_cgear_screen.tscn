@@ -1,0 +1,957 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/link/t_bw2_link_screen.gd" id="screen"]
+[ext_resource type="Script" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_clock.gd" id="clock"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/select1.ogg" id="se_select"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/decide1.ogg" id="se_decide"]
+[ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/cancel1.ogg" id="se_cancel"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_plate.tscn" id="plate"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_row.tscn" id="row"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_marker.tscn" id="marker"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_skin_entry.tscn" id="skin_entry"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/link/t_bw2_link_row.gd" id="row_script"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/link/t_bw2_link_skin.gd" id="skin_script"]
+[ext_resource type="LabelSettings" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_text_light.tres" id="text_light"]
+[ext_resource type="LabelSettings" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_text_teal.tres" id="text_teal"]
+[ext_resource type="LabelSettings" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_text_dim.tres" id="text_dim"]
+[ext_resource type="Resource" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_skin_classic.tres" id="skin_classic"]
+[ext_resource type="Resource" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_skin_pikachu.tres" id="skin_pikachu"]
+[ext_resource type="Resource" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_skin_minccino.tres" id="skin_minccino"]
+[ext_resource type="Resource" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_skin_munna.tres" id="skin_munna"]
+[ext_resource type="Resource" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_skin_purrloin.tres" id="skin_purrloin"]
+[ext_resource type="Resource" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_skin_audino_center.tres" id="skin_audino_center"]
+[ext_resource type="Resource" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_skin_croagunk.tres" id="skin_croagunk"]
+[ext_resource type="Resource" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_skin_piplup.tres" id="skin_piplup"]
+[ext_resource type="Resource" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_skin_venusaur.tres" id="skin_venusaur"]
+[ext_resource type="Resource" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_skin_charizard.tres" id="skin_charizard"]
+[ext_resource type="Resource" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_skin_blastoise.tres" id="skin_blastoise"]
+[ext_resource type="Resource" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_skin_victini.tres" id="skin_victini"]
+[ext_resource type="Resource" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_skin_porygon_z.tres" id="skin_porygon_z"]
+[ext_resource type="Resource" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_skin_pokemon_cafe.tres" id="skin_pokemon_cafe"]
+[ext_resource type="Resource" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_skin_reshiram.tres" id="skin_reshiram"]
+[ext_resource type="Resource" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_skin_zekrom.tres" id="skin_zekrom"]
+[ext_resource type="Resource" path="res://addons/tessera_kuronia/screens/link/kuronia_cgear_skin_worlds_2011.tres" id="skin_worlds_2011"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/wide_backdrop.png" id="wide_backdrop"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/rings.png" id="rings"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/title_gear.png" id="title_gear"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/clock_am.png" id="clock_am"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/clock_am_blink.png" id="clock_am_blink"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/clock_pm.png" id="clock_pm"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/clock_pm_blink.png" id="clock_pm_blink"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/clock_digits.png" id="clock_digits"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/battery.png" id="battery"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/signal_0.png" id="signal_0"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/signal_3.png" id="signal_3"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/dots.png" id="dots"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/radar.png" id="radar"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/help.png" id="help"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/edit.png" id="edit"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/edit_pressed.png" id="edit_pressed"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/power.png" id="power"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/power_pressed.png" id="power_pressed"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/menu_stripes.png" id="menu_stripes"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/menu_glow.png" id="menu_glow"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/menu_header_narrow.png" id="menu_header_narrow"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/menu_return.png" id="menu_return"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/menu_return_selected.png" id="menu_return_selected"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/lamp_online.png" id="lamp_online"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/lamp_online_ring.png" id="lamp_online_ring"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/marker_online.png" id="marker_online"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/lamp_wireless.png" id="lamp_wireless"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/lamp_wireless_ring.png" id="lamp_wireless_ring"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/marker_wireless.png" id="marker_wireless"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/menu_plate_blue.png" id="menu_plate_blue"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/menu_plate_blue_selected.png" id="menu_plate_blue_selected"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/menu_plate_orange.png" id="menu_plate_orange"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/menu_plate_orange_selected.png" id="menu_plate_orange_selected"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/wallpapers/thumb_classic.png" id="thumb_classic"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/wallpapers/thumb_pikachu.png" id="thumb_pikachu"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/wallpapers/thumb_minccino.png" id="thumb_minccino"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/wallpapers/thumb_munna.png" id="thumb_munna"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/wallpapers/thumb_purrloin.png" id="thumb_purrloin"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/wallpapers/thumb_audino_center.png" id="thumb_audino_center"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/wallpapers/thumb_croagunk.png" id="thumb_croagunk"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/wallpapers/thumb_piplup.png" id="thumb_piplup"]
+[ext_resource type="Texture2D" path="res://addons/tessera_kuronia/art/cgear/wallpapers/thumb_venusaur.png" id="thumb_venusaur"]
+
+[sub_resource type="AtlasTexture" id="digit_0"]
+atlas = ExtResource("clock_digits")
+region = Rect2(8, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="digit_1"]
+atlas = ExtResource("clock_digits")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="digit_2"]
+atlas = ExtResource("clock_digits")
+region = Rect2(32, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="digit_3"]
+atlas = ExtResource("clock_digits")
+region = Rect2(16, 0, 8, 8)
+
+[node name="KuroniaCGearScreen" type="Control" node_paths=PackedStringArray("online_page", "host_row", "rooms", "searching_label", "internet_host_row", "code_button", "room_name_label", "address_label", "players", "leave_button", "hub_page", "lan_button", "lan_page", "internet_button", "internet_page", "join_button", "hub_close_button", "skin_button", "skin_picker", "skin_list", "menu_frame", "back_button", "hint_label", "online_icons", "offline_icons")]
+custom_minimum_size = Vector2(640, 360)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("screen")
+close_sound = ExtResource("se_cancel")
+move_sound = ExtResource("se_select")
+choose_sound = ExtResource("se_decide")
+online_page = NodePath("Room")
+host_row = NodePath("Lan/Host")
+rooms = NodePath("Lan/RoomsScroll/Rooms")
+searching_label = NodePath("Lan/Searching")
+internet_host_row = NodePath("Internet/InternetHost")
+code_button = NodePath("Internet/Code")
+room_name_label = NodePath("Room/RoomName")
+address_label = NodePath("Room/Address")
+players = NodePath("Room/PlayersScroll/Players")
+leave_button = NodePath("Leave")
+hub_page = NodePath("Hub")
+lan_button = NodePath("Hub/Wireless")
+lan_page = NodePath("Lan")
+internet_button = NodePath("Hub/Online")
+internet_page = NodePath("Internet")
+join_button = NodePath("Hub/Ir")
+hub_close_button = NodePath("Hub/Power")
+skin_button = NodePath("Hub/Edit")
+skin_picker = NodePath("SkinPicker")
+skin_list = NodePath("SkinPicker/Scroll/List")
+menu_frame = NodePath("Menu")
+back_button = NodePath("Menu/Return")
+hint_label = NodePath("Hint")
+room_row_scene = ExtResource("row")
+player_row_scene = ExtResource("row")
+skins = Array[ExtResource("skin_script")]([ExtResource("skin_classic"), ExtResource("skin_pikachu"), ExtResource("skin_minccino"), ExtResource("skin_munna"), ExtResource("skin_purrloin"), ExtResource("skin_audino_center"), ExtResource("skin_croagunk"), ExtResource("skin_piplup"), ExtResource("skin_venusaur"), ExtResource("skin_charizard"), ExtResource("skin_blastoise"), ExtResource("skin_victini"), ExtResource("skin_porygon_z"), ExtResource("skin_pokemon_cafe"), ExtResource("skin_reshiram"), ExtResource("skin_zekrom"), ExtResource("skin_worlds_2011")])
+skin_entry_scene = ExtResource("skin_entry")
+online_icons = [NodePath("Hub/SignalOn"), NodePath("Menu/SignalOn")]
+offline_icons = [NodePath("Hub/SignalOff"), NodePath("Menu/SignalOff")]
+
+[node name="Hub" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Backdrop" type="TextureRect" parent="Hub"]
+texture_filter = 1
+layout_mode = 0
+offset_left = -320.0
+offset_top = -180.0
+offset_right = 320.0
+offset_bottom = 180.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("wide_backdrop")
+
+[node name="Rings" type="TextureRect" parent="Hub"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 64.0
+offset_top = -12.0
+offset_right = 320.0
+offset_bottom = 180.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("rings")
+
+[node name="Gear" type="TextureRect" parent="Hub"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 266.0
+offset_top = 12.0
+offset_right = 320.0
+offset_bottom = 19.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("title_gear")
+
+[node name="Dots" type="TextureRect" parent="Hub"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 242.0
+offset_top = 182.0
+offset_right = 320.0
+offset_bottom = 188.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("dots")
+
+[node name="Radar" type="TextureRect" parent="Hub"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 14.0
+offset_top = 80.0
+offset_right = 41.0
+offset_bottom = 107.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("radar")
+
+[node name="Clock" type="Control" parent="Hub" node_paths=PackedStringArray("digits", "am_plate", "am_blink", "pm_plate", "pm_blink")]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 6.0
+offset_right = 44.0
+offset_bottom = 38.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+script = ExtResource("clock")
+digits = [NodePath("Digit1"), NodePath("Digit2"), NodePath("Digit3"), NodePath("Digit4")]
+am_plate = NodePath("Am")
+am_blink = NodePath("AmBlink")
+pm_plate = NodePath("Pm")
+pm_blink = NodePath("PmBlink")
+
+[node name="Am" type="TextureRect" parent="Hub/Clock"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = ExtResource("clock_am")
+
+[node name="AmBlink" type="TextureRect" parent="Hub/Clock"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = ExtResource("clock_am_blink")
+
+[node name="Pm" type="TextureRect" parent="Hub/Clock"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = ExtResource("clock_pm")
+
+[node name="PmBlink" type="TextureRect" parent="Hub/Clock"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = ExtResource("clock_pm_blink")
+
+[node name="Digit1" type="TextureRect" parent="Hub/Clock"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 1.0
+offset_top = 12.0
+offset_right = 9.0
+offset_bottom = 20.0
+mouse_filter = 2
+texture = SubResource("digit_0")
+
+[node name="Digit2" type="TextureRect" parent="Hub/Clock"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 7.0
+offset_top = 12.0
+offset_right = 15.0
+offset_bottom = 20.0
+mouse_filter = 2
+texture = SubResource("digit_1")
+
+[node name="Digit3" type="TextureRect" parent="Hub/Clock"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 24.0
+offset_bottom = 20.0
+mouse_filter = 2
+texture = SubResource("digit_2")
+
+[node name="Digit4" type="TextureRect" parent="Hub/Clock"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 22.0
+offset_top = 12.0
+offset_right = 30.0
+offset_bottom = 20.0
+mouse_filter = 2
+texture = SubResource("digit_3")
+
+[node name="Battery" type="TextureRect" parent="Hub"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 564.0
+offset_top = 6.0
+offset_right = 596.0
+offset_bottom = 38.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("battery")
+
+[node name="SignalOn" type="TextureRect" parent="Hub"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = 580.0
+offset_top = 14.0
+offset_right = 596.0
+offset_bottom = 30.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("signal_0")
+
+[node name="SignalOff" type="TextureRect" parent="Hub"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 580.0
+offset_top = 14.0
+offset_right = 596.0
+offset_bottom = 30.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("signal_3")
+
+[node name="Ir" parent="Hub" instance=ExtResource("marker")]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 52.0
+offset_right = 216.0
+offset_bottom = 148.0
+hint = "KURONIA_CGEAR_HINT_JOIN"
+
+[node name="Name" parent="Hub/Ir" index="4"]
+text = "KURONIA_CGEAR_JOIN"
+
+[node name="Online" parent="Hub" instance=ExtResource("marker")]
+layout_mode = 0
+offset_left = 424.0
+offset_top = 52.0
+offset_right = 520.0
+offset_bottom = 148.0
+hint = "KURONIA_CGEAR_HINT_INTERNET"
+
+[node name="Lamp" parent="Hub/Online" index="0"]
+texture = ExtResource("lamp_online")
+
+[node name="Marker" parent="Hub/Online" index="1"]
+offset_left = 18.0
+offset_top = 28.0
+offset_right = 48.0
+offset_bottom = 48.0
+texture = ExtResource("marker_online")
+
+[node name="Ring" parent="Hub/Online" index="2"]
+texture = ExtResource("lamp_online_ring")
+
+[node name="Disabled" parent="Hub/Online" index="3"]
+texture = ExtResource("lamp_online")
+
+[node name="Name" parent="Hub/Online" index="4"]
+text = "KURONIA_CGEAR_INTERNET"
+
+[node name="Wireless" parent="Hub" instance=ExtResource("marker")]
+layout_mode = 0
+offset_left = 272.0
+offset_top = 204.0
+offset_right = 368.0
+offset_bottom = 300.0
+hint = "KURONIA_CGEAR_HINT_LAN"
+
+[node name="Lamp" parent="Hub/Wireless" index="0"]
+texture = ExtResource("lamp_wireless")
+
+[node name="Marker" parent="Hub/Wireless" index="1"]
+offset_left = 6.0
+offset_top = 28.0
+offset_right = 47.0
+offset_bottom = 48.0
+texture = ExtResource("marker_wireless")
+
+[node name="Ring" parent="Hub/Wireless" index="2"]
+texture = ExtResource("lamp_wireless_ring")
+
+[node name="Disabled" parent="Hub/Wireless" index="3"]
+texture = ExtResource("lamp_wireless")
+
+[node name="Name" parent="Hub/Wireless" index="4"]
+text = "KURONIA_CGEAR_LAN"
+
+[node name="Edit" type="Button" parent="Hub" node_paths=PackedStringArray("selected_frame")]
+layout_mode = 0
+offset_left = 596.0
+offset_top = 76.0
+offset_right = 634.0
+offset_bottom = 114.0
+focus_mode = 0
+flat = true
+script = ExtResource("row_script")
+selected_frame = NodePath("Selected")
+hint = "KURONIA_CGEAR_HINT_SKIN"
+
+[node name="Icon" type="TextureRect" parent="Hub/Edit"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 19.0
+offset_bottom = 19.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("edit")
+
+[node name="Selected" type="TextureRect" parent="Hub/Edit"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 19.0
+offset_bottom = 19.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("edit_pressed")
+
+[node name="Help" type="TextureRect" parent="Hub"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 596.0
+offset_top = 118.0
+offset_right = 615.0
+offset_bottom = 137.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("help")
+
+[node name="Power" type="Button" parent="Hub" node_paths=PackedStringArray("selected_frame")]
+layout_mode = 0
+offset_left = 596.0
+offset_top = 160.0
+offset_right = 634.0
+offset_bottom = 198.0
+focus_mode = 0
+flat = true
+script = ExtResource("row_script")
+selected_frame = NodePath("Selected")
+hint = "KURONIA_CGEAR_HINT_CLOSE"
+
+[node name="Icon" type="TextureRect" parent="Hub/Power"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 19.0
+offset_bottom = 19.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("power")
+
+[node name="Selected" type="TextureRect" parent="Hub/Power"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 19.0
+offset_bottom = 19.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("power_pressed")
+
+[node name="Menu" type="Control" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Stripes" type="TextureRect" parent="Menu"]
+texture_filter = 1
+texture_repeat = 2
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 320.0
+offset_bottom = 124.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("menu_stripes")
+stretch_mode = 1
+
+[node name="Glow" type="TextureRect" parent="Menu"]
+texture_filter = 1
+texture_repeat = 2
+layout_mode = 0
+offset_left = 0.0
+offset_top = 248.0
+offset_right = 320.0
+offset_bottom = 304.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("menu_glow")
+stretch_mode = 1
+
+[node name="Header" type="TextureRect" parent="Menu"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 320.0
+offset_bottom = 24.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("menu_header_narrow")
+
+[node name="SignalOn" type="TextureRect" parent="Menu"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = 598.0
+offset_top = 6.0
+offset_right = 614.0
+offset_bottom = 22.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("signal_0")
+
+[node name="SignalOff" type="TextureRect" parent="Menu"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 598.0
+offset_top = 6.0
+offset_right = 614.0
+offset_bottom = 22.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("signal_3")
+
+[node name="Return" type="Button" parent="Menu" node_paths=PackedStringArray("selected_frame")]
+layout_mode = 0
+offset_left = 524.0
+offset_top = 304.0
+offset_right = 632.0
+offset_bottom = 356.0
+focus_mode = 0
+flat = true
+script = ExtResource("row_script")
+selected_frame = NodePath("Selected")
+
+[node name="Plate" type="TextureRect" parent="Menu/Return"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 54.0
+offset_bottom = 26.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("menu_return")
+
+[node name="Selected" type="TextureRect" parent="Menu/Return"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 54.0
+offset_bottom = 26.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("menu_return_selected")
+
+[node name="Lan" type="Control" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Lan"]
+layout_mode = 0
+offset_left = 176.0
+offset_top = 2.0
+offset_right = 464.0
+offset_bottom = 42.0
+mouse_filter = 2
+text = "KURONIA_CGEAR_LAN_TITLE"
+label_settings = ExtResource("text_light")
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+clip_text = true
+
+[node name="Host" parent="Lan" instance=ExtResource("plate")]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 92.0
+offset_right = 372.0
+offset_bottom = 236.0
+
+[node name="Name" parent="Lan/Host" index="2"]
+text = "LINK_MENU_HOST"
+
+[node name="RoomsTitle" type="Label" parent="Lan"]
+layout_mode = 0
+offset_left = 384.0
+offset_top = 54.0
+offset_right = 632.0
+offset_bottom = 88.0
+mouse_filter = 2
+text = "LINK_MENU_ROOMS"
+label_settings = ExtResource("text_teal")
+horizontal_alignment = 0
+vertical_alignment = 1
+uppercase = true
+
+[node name="RoomsScroll" type="ScrollContainer" parent="Lan"]
+layout_mode = 0
+offset_left = 384.0
+offset_top = 92.0
+offset_right = 632.0
+offset_bottom = 296.0
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="Rooms" type="VBoxContainer" parent="Lan/RoomsScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="SampleRoom" parent="Lan/RoomsScroll/Rooms" instance=ExtResource("row")]
+layout_mode = 2
+
+[node name="SampleRoom2" parent="Lan/RoomsScroll/Rooms" instance=ExtResource("row")]
+layout_mode = 2
+
+[node name="Name" parent="Lan/RoomsScroll/Rooms/SampleRoom2" index="2"]
+text = "Sala de Rosa"
+
+[node name="Detail" parent="Lan/RoomsScroll/Rooms/SampleRoom2" index="3"]
+text = "2/4"
+
+[node name="Searching" type="Label" parent="Lan"]
+layout_mode = 0
+offset_left = 384.0
+offset_top = 170.0
+offset_right = 632.0
+offset_bottom = 204.0
+mouse_filter = 2
+text = "LINK_MENU_SEARCHING"
+label_settings = ExtResource("text_dim")
+horizontal_alignment = 1
+vertical_alignment = 1
+visible = false
+
+[node name="Internet" type="Control" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Internet"]
+layout_mode = 0
+offset_left = 176.0
+offset_top = 2.0
+offset_right = 464.0
+offset_bottom = 42.0
+mouse_filter = 2
+text = "KURONIA_CGEAR_INTERNET_TITLE"
+label_settings = ExtResource("text_light")
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+clip_text = true
+
+[node name="InternetHost" parent="Internet" instance=ExtResource("plate")]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 52.0
+offset_right = 368.0
+offset_bottom = 196.0
+
+[node name="Plate" parent="Internet/InternetHost" index="0"]
+texture = ExtResource("menu_plate_blue")
+
+[node name="Selected" parent="Internet/InternetHost" index="1"]
+texture = ExtResource("menu_plate_blue_selected")
+
+[node name="Name" parent="Internet/InternetHost" index="2"]
+text = "LINK_MENU_HOST_INTERNET"
+
+[node name="Disabled" parent="Internet/InternetHost" index="4"]
+texture = ExtResource("menu_plate_blue")
+
+[node name="Code" parent="Internet" instance=ExtResource("plate")]
+layout_mode = 0
+offset_left = 272.0
+offset_top = 160.0
+offset_right = 632.0
+offset_bottom = 304.0
+
+[node name="Plate" parent="Internet/Code" index="0"]
+texture = ExtResource("menu_plate_orange")
+
+[node name="Selected" parent="Internet/Code" index="1"]
+texture = ExtResource("menu_plate_orange_selected")
+
+[node name="Name" parent="Internet/Code" index="2"]
+text = "KURONIA_CGEAR_ENTER_CODE"
+
+[node name="Disabled" parent="Internet/Code" index="4"]
+texture = ExtResource("menu_plate_orange")
+
+[node name="Room" type="Control" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="RoomName" type="Label" parent="Room"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 176.0
+offset_top = 2.0
+offset_right = 464.0
+offset_bottom = 42.0
+mouse_filter = 2
+text = "Sala de Nate"
+label_settings = ExtResource("text_light")
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Address" type="Label" parent="Room"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 16.0
+offset_top = 54.0
+offset_right = 444.0
+offset_bottom = 88.0
+mouse_filter = 2
+text = "Dirección: 192.168.1.20"
+label_settings = ExtResource("text_teal")
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="PlayersTitle" type="Label" parent="Room"]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 94.0
+offset_right = 480.0
+offset_bottom = 128.0
+mouse_filter = 2
+text = "LINK_MENU_PLAYERS"
+label_settings = ExtResource("text_teal")
+horizontal_alignment = 0
+vertical_alignment = 1
+uppercase = true
+
+[node name="PlayersScroll" type="ScrollContainer" parent="Room"]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 128.0
+offset_right = 480.0
+offset_bottom = 324.0
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="Players" type="VBoxContainer" parent="Room/PlayersScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="SamplePlayer" parent="Room/PlayersScroll/Players" instance=ExtResource("row")]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Name" parent="Room/PlayersScroll/Players/SamplePlayer" index="2"]
+text = "Nate"
+
+[node name="Detail" parent="Room/PlayersScroll/Players/SamplePlayer" index="3"]
+text = "Anfitrión"
+
+[node name="SamplePlayer2" parent="Room/PlayersScroll/Players" instance=ExtResource("row")]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Name" parent="Room/PlayersScroll/Players/SamplePlayer2" index="2"]
+text = "Rosa"
+
+[node name="Detail" parent="Room/PlayersScroll/Players/SamplePlayer2" index="3"]
+text = "Tú"
+
+[node name="Leave" parent="." instance=ExtResource("row")]
+visible = false
+layout_mode = 0
+offset_left = 452.0
+offset_top = 52.0
+offset_right = 632.0
+offset_bottom = 116.0
+
+[node name="Name" parent="Leave" index="2"]
+auto_translate_mode = 0
+text = "LINK_MENU_LEAVE"
+
+[node name="Detail" parent="Leave" index="3"]
+text = ""
+
+[node name="Hint" type="Label" parent="."]
+layout_mode = 0
+offset_left = 96.0
+offset_top = 326.0
+offset_right = 520.0
+offset_bottom = 358.0
+mouse_filter = 2
+text = "LINK_MENU_HINT"
+label_settings = ExtResource("text_teal")
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="SkinPicker" type="Control" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 0.0
+offset_top = 278.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Back" type="ColorRect" parent="SkinPicker"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 82.0
+mouse_filter = 2
+color = Color(0.031, 0.063, 0.086, 1)
+
+[node name="Line" type="ColorRect" parent="SkinPicker"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.161, 0.773, 0.835, 1)
+
+[node name="Scroll" type="ScrollContainer" parent="SkinPicker"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 5.0
+offset_right = 632.0
+offset_bottom = 81.0
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 0
+
+[node name="List" type="HBoxContainer" parent="SkinPicker/Scroll"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Sample1" parent="SkinPicker/Scroll/List" instance=ExtResource("skin_entry")]
+layout_mode = 2
+
+[node name="Picture" parent="SkinPicker/Scroll/List/Sample1" index="1"]
+texture = ExtResource("thumb_classic")
+
+[node name="Name" parent="SkinPicker/Scroll/List/Sample1" index="3"]
+text = "Clásico"
+
+[node name="Sample2" parent="SkinPicker/Scroll/List" instance=ExtResource("skin_entry")]
+layout_mode = 2
+
+[node name="Picture" parent="SkinPicker/Scroll/List/Sample2" index="1"]
+texture = ExtResource("thumb_pikachu")
+
+[node name="Name" parent="SkinPicker/Scroll/List/Sample2" index="3"]
+text = "Pikachu"
+
+[node name="Sample3" parent="SkinPicker/Scroll/List" instance=ExtResource("skin_entry")]
+layout_mode = 2
+
+[node name="Picture" parent="SkinPicker/Scroll/List/Sample3" index="1"]
+texture = ExtResource("thumb_minccino")
+
+[node name="Name" parent="SkinPicker/Scroll/List/Sample3" index="3"]
+text = "Minccino"
+
+[node name="Sample4" parent="SkinPicker/Scroll/List" instance=ExtResource("skin_entry")]
+layout_mode = 2
+
+[node name="Picture" parent="SkinPicker/Scroll/List/Sample4" index="1"]
+texture = ExtResource("thumb_munna")
+
+[node name="Name" parent="SkinPicker/Scroll/List/Sample4" index="3"]
+text = "Munna"
+
+[node name="Sample5" parent="SkinPicker/Scroll/List" instance=ExtResource("skin_entry")]
+layout_mode = 2
+
+[node name="Picture" parent="SkinPicker/Scroll/List/Sample5" index="1"]
+texture = ExtResource("thumb_purrloin")
+
+[node name="Name" parent="SkinPicker/Scroll/List/Sample5" index="3"]
+text = "Purrloin"
+
+[node name="Sample6" parent="SkinPicker/Scroll/List" instance=ExtResource("skin_entry")]
+layout_mode = 2
+
+[node name="Picture" parent="SkinPicker/Scroll/List/Sample6" index="1"]
+texture = ExtResource("thumb_audino_center")
+
+[node name="Name" parent="SkinPicker/Scroll/List/Sample6" index="3"]
+text = "Audino"
+
+[node name="Sample7" parent="SkinPicker/Scroll/List" instance=ExtResource("skin_entry")]
+layout_mode = 2
+
+[node name="Picture" parent="SkinPicker/Scroll/List/Sample7" index="1"]
+texture = ExtResource("thumb_croagunk")
+
+[node name="Name" parent="SkinPicker/Scroll/List/Sample7" index="3"]
+text = "Croagunk"
+
+[node name="Sample8" parent="SkinPicker/Scroll/List" instance=ExtResource("skin_entry")]
+layout_mode = 2
+
+[node name="Picture" parent="SkinPicker/Scroll/List/Sample8" index="1"]
+texture = ExtResource("thumb_piplup")
+
+[node name="Name" parent="SkinPicker/Scroll/List/Sample8" index="3"]
+text = "Piplup"
+
+[node name="Sample9" parent="SkinPicker/Scroll/List" instance=ExtResource("skin_entry")]
+layout_mode = 2
+
+[node name="Picture" parent="SkinPicker/Scroll/List/Sample9" index="1"]
+texture = ExtResource("thumb_venusaur")
+
+[node name="Name" parent="SkinPicker/Scroll/List/Sample9" index="3"]
+text = "Venusaur"

@@ -1,7 +1,7 @@
 extends TAppModule
 ## Kuronia's project template in Tessera's new project dialog: the Pokémon B2W2 template with this
 ## folder copied in, Kuronia's screens as the game's (`SCREENS`: the night title, its menu with the
-## save's previews, the pause menu and the party it turns into, the battle, the Pokédex, the DexNav, the bag, the PC boxes, the save screen, the professor's introduction ending in Pueblo Farol (`trailer_town`, the truck while the
+## save's previews, the pause menu and the party it turns into, the battle, the Pokédex, the DexNav, the bag, the PC boxes, the save screen, the C-Gear connection screen, the professor's introduction ending in Pueblo Farol (`trailer_town`, the truck while the
 ## game has no such map), and the rules
 ## screen New Game opens first (`START_SCREEN`); ejected to the project's `screens/` like the module's screens) and
 ## Kuronia's texts loaded, its game flags' defaults (`FLAGS`), its field obstacles' sheets
@@ -18,6 +18,8 @@ const POKEMON_MODULE: String = "res://app/modules/pokebw2/module.gd"
 const FOLDER: String = "res://addons/tessera_kuronia"
 ## Kuronia's screen effects: the runtime's with a darker night (`TScreenEffects.SCENE_SETTING`).
 const EFFECTS_SCENE: String = "res://addons/tessera_kuronia/effects/kuronia_screen_effects.tscn"
+## The C-Gear's shortcut on the field (`TBw2LinkShortcut`): L or the button at the top right.
+const LINK_SHORTCUT_SCENE: String = "res://addons/tessera_kuronia/screens/link/kuronia_cgear_shortcut.tscn"
 ## Screen id -> Kuronia's scene for it.
 const SCREENS: Dictionary[String, String] = {
 	"title": "res://addons/tessera_kuronia/screens/title_night/kuronia_night_title_screen.tscn",
@@ -33,6 +35,7 @@ const SCREENS: Dictionary[String, String] = {
 	"box": "res://addons/tessera_kuronia/screens/box/kuronia_box_screen.tscn",
 	"save": "res://addons/tessera_kuronia/screens/save/kuronia_save_screen.tscn",
 	"bw2_intro": "res://addons/tessera_kuronia/screens/intro/kuronia_intro_screen.tscn",
+	"link": "res://addons/tessera_kuronia/screens/link/kuronia_cgear_screen.tscn",
 }
 ## New Game opens the rules screen first (`TBw2ChallengeScreen`), which goes on to the opening.
 const START_SCREEN: String = "challenge"
@@ -109,6 +112,7 @@ func project_templates() -> Array[Dictionary]:
 	for kind: String in OBSTACLE_SHEETS:
 		tessera["field/obstacle_sheets/" + kind] = "\"%s\"" % OBSTACLE_SHEETS[kind]
 	tessera["effects/scene"] = "\"%s\"" % EFFECTS_SCENE
+	tessera["link/shortcut_scene"] = "\"%s\"" % LINK_SHORTCUT_SCENE
 	tessera["input/touch/visible_buttons"] = str(TesseraTouchPad.DEFAULT_BUTTONS | (1 << TPad.Y))
 	settings["tessera"] = tessera
 	template["settings"] = settings
