@@ -339,7 +339,9 @@ func dynamax_ball(slot: TBattleSlot, ball_id: String = "") -> void:
 ## `land_sounds[1]` and the stage shakes half a unit; from 150 kg `land_sounds[2]`, the dust of
 ## particles 325 (`effects/balls/land/`, emitter 2) and a shake of a unit (`CameraMove` up and down
 ## twice, 2 frames each).
-func _land(space: Node2D, slot: TBattleSlot, weight_kg: float) -> void:
+## `dust_now`: the dust starts at once (a Dynamax landing) instead of after its emitter's own start
+## delay, which is timed for a Pokémon dropping out of its Ball.
+func _land(space: Node2D, slot: TBattleSlot, weight_kg: float, dust_now: bool = false) -> void:
 	var size: int = 2 if weight_kg >= 150.0 else (1 if weight_kg >= 50.0 else 0)
 	if size < land_sounds.size():
 		_sound(land_sounds[size])
@@ -347,6 +349,7 @@ func _land(space: Node2D, slot: TBattleSlot, weight_kg: float) -> void:
 		var dust: TSplEmitter = TSplEmitter.create(BALL_LAND_DIR, 2)
 		if dust != null:
 			dust.px_per_unit = send_unit
+			dust.skip_start_delay = dust_now
 			dust.speed = speed
 			dust.position = slot.position
 			space.add_child(dust)

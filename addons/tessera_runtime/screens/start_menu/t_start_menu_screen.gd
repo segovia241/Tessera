@@ -48,6 +48,9 @@ const PLAIN_SIGNS: Dictionary[String, String] = {"−": "-"}
 ## Entries shown only while a game flag is on: entry id to flag name (`TGameFlags`, such as
 ## `FLAG_SYS_POKEDEX_GET`). An entry not named here shows as before.
 @export var entry_flags: Dictionary[StringName, StringName] = {}
+## Entries that also show, with their flag of `entry_flags` off, while a player's option (a `TSettings`
+## toggle) is on: entry id to option key (Kuronia's DexNav, `pokebw2/dexnav`).
+@export var entry_settings: Dictionary[StringName, StringName] = {}
 
 var entry_rows: Array[TStartMenuEntryRow] = []
 
@@ -117,12 +120,16 @@ func listed_entries() -> Array[TStartMenu.Entry]:
 	return list
 
 
-## Whether `entry` shows in this menu: its `visible_when` and its flag of `entry_flags`.
+## Whether `entry` shows in this menu: its `visible_when`, and its flag of `entry_flags` or its option of
+## `entry_settings`.
 func is_shown(entry: TStartMenu.Entry) -> bool:
 	if entry == null or not entry.is_visible():
 		return false
 	var flag_name: StringName = entry_flags.get(entry.id, &"")
-	return flag_name == &"" or TGameFlags.flag(flag_name)
+	if flag_name == &"" or TGameFlags.flag(flag_name):
+		return true
+	var option_key: StringName = entry_settings.get(entry.id, &"")
+	return option_key != &"" and bool(TSettings.value(option_key, false))
 
 
 ## Whether the entry `id` exists and shows in this menu.

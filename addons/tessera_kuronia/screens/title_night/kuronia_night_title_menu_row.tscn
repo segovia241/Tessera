@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://addons/tessera_runtime/screens/title_menu/t_title_menu_row.gd" id="1"]
 [ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/pbs/pkmndp.ttf" id="pixel_font"]
@@ -35,7 +35,46 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
 
-[node name="KuroniaNightTitleMenuRow" type="Control" node_paths=PackedStringArray("title_label", "selected_frame")]
+[sub_resource type="Animation" id="anim_selected"]
+resource_name = "selected"
+length = 1.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Center/Title:modulate")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1.0, 1.0, 1.0, 1.0), Color(0.38, 0.38, 0.44, 1.0)]
+}
+
+[sub_resource type="Animation" id="anim_reset"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Center/Title:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1.0, 1.0, 1.0, 1.0)]
+}
+
+[sub_resource type="AnimationLibrary" id="pulse_lib"]
+_data = {
+&"RESET": SubResource("anim_reset"),
+&"selected": SubResource("anim_selected")
+}
+
+[node name="KuroniaNightTitleMenuRow" type="Control" node_paths=PackedStringArray("title_label", "selected_frame", "pulse")]
 custom_minimum_size = Vector2(240, 24)
 layout_mode = 3
 anchors_preset = 0
@@ -44,6 +83,7 @@ offset_bottom = 24.0
 script = ExtResource("1")
 title_label = NodePath("Center/Title")
 selected_frame = NodePath("Center/Title/Selected")
+pulse = NodePath("Pulse")
 
 [node name="Center" type="CenterContainer" parent="."]
 layout_mode = 1
@@ -157,3 +197,8 @@ grow_horizontal = 0
 mouse_filter = 2
 texture = SubResource("line_right")
 expand_mode = 1
+
+[node name="Pulse" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("pulse_lib")
+}

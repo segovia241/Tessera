@@ -216,6 +216,13 @@ func _test_behaviors() -> void:
 	player.actor.motion_frame = 0
 	check(controller.notices(map.world, eevee.actor, player.actor) == (player.actor.is_moving()), "noise: running is heard around")
 	player.actor.motion = -1
+	var steering: TPlayerController = player.actor.controller as TPlayerController
+	map.world.face(eevee.actor, TDir.LEFT)
+	steering.set_input(TDir.NONE, false, true)
+	check(not controller.notices(map.world, eevee.actor, player.actor), "sneak: holding the sneak button, it does not see you ahead")
+	steering.set_input(TDir.NONE, true, true)
+	check(controller.notices(map.world, eevee.actor, player.actor), "sneak: running wins over sneaking")
+	steering.set_input(TDir.NONE, false, false)
 	spawner.remove(eevee)
 	var in_grass: Vector2i = start
 	map.world.place_actor(player.actor, in_grass, TDir.RIGHT)
@@ -230,15 +237,20 @@ func _test_behaviors() -> void:
 	map.world.face(starly.actor, TDir.LEFT)
 	var fled: bool = false
 	var marked: bool = false
+	var starly_control: TBw2WildController = starly.actor.controller as TBw2WildController
+	var start_cell: Vector2i = starly.actor.cell
 	for i: int in 400:
 		await physics_frame
 		if is_instance_valid(starly) and not starly.find_children("*", "TBw2WildEmote", false, false).is_empty():
 			marked = true
-		if not spawner.wild.has(starly):
+		if starly_control.mode == TBw2WildController.Mode.FLEE:
 			fled = true
+		if fled and starly_control.mode == TBw2WildController.Mode.WANDER:
 			break
 	check(marked, "flee: a worried balloon when it notices you")
-	check(fled, "flee: it runs away and is gone")
+	var moved: int = absi(starly.actor.cell.x - start_cell.x) + absi(starly.actor.cell.y - start_cell.y)
+	check(fled and spawner.wild.has(starly) and starly_control.mode == TBw2WildController.Mode.WANDER and moved <= TBw2WildController.FLEE_DISTANCE + 1, "flee: it walks a few cells away (%d) and stays to be caught" % moved)
+	spawner.remove(starly)
 	var gible: TBw2WildActor = spawner.add(TPokemon.create("Gible", 5), open + Vector2i(4, 0), TBw2EncounterTable.GRASS, TBw2WildProfile.Locomotion.WALK)
 	map.world.face(gible.actor, TDir.LEFT)
 	var charged: bool = false

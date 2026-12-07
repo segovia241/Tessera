@@ -4,17 +4,9 @@
 [ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear_bold.ttf" id="bold"]
 [ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/zones/kuronia_zone_row.tscn" id="row"]
 [ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/capture_zones/t_bw2_zones_screen.gd" id="script"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/common/kuronia_action_button.tscn" id="action"]
 [ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/select1.ogg" id="se_select1"]
 [ext_resource type="AudioStream" path="res://addons/tessera_pokebw2/audio/se/cancel1.ogg" id="se_cancel1"]
-
-[sub_resource type="StyleBoxEmpty" id="touch_empty"]
-
-[sub_resource type="StyleBoxFlat" id="button_circle"]
-bg_color = Color(0.949, 0.961, 0.973, 1)
-corner_radius_top_left = 7
-corner_radius_top_right = 7
-corner_radius_bottom_right = 7
-corner_radius_bottom_left = 7
 
 [node name="KuroniaZonesScreen" type="Control" node_paths=PackedStringArray("rows", "count_label", "more_above", "more_below", "back_button")]
 layout_mode = 3
@@ -30,7 +22,7 @@ row_scene = ExtResource("row")
 count_label = NodePath("TopBar/Count")
 more_above = NodePath("MoreAbove")
 more_below = NodePath("MoreBelow")
-back_button = NodePath("BottomBar/Back")
+back_button = NodePath("Actions/Back")
 move_sound = ExtResource("se_select1")
 close_sound = ExtResource("se_cancel1")
 
@@ -255,70 +247,14 @@ polygon = PackedVector2Array(314, 41, 320, 35, 326, 41)
 color = Color(0.133, 0.655, 0.992, 1)
 polygon = PackedVector2Array(314, 326, 320, 332, 326, 326)
 
-[node name="BottomBar" type="ColorRect" parent="."]
+[node name="Actions" type="HBoxContainer" parent="."]
 layout_mode = 0
+offset_left = 400.0
 offset_top = 336.0
-offset_right = 640.0
-offset_bottom = 360.0
+offset_right = 632.0
+offset_bottom = 356.0
 mouse_filter = 2
-color = Color(0.059, 0.086, 0.106, 1)
+alignment = 2
 
-[node name="Hint1" type="Control" parent="BottomBar"]
-layout_mode = 0
-offset_left = 520.0
-offset_top = 5.0
-offset_right = 670.0
-offset_bottom = 19.0
-mouse_filter = 2
-
-[node name="Button" type="Panel" parent="BottomBar/Hint1"]
-layout_mode = 0
-offset_right = 14.0
-offset_bottom = 14.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("button_circle")
-
-[node name="Letter" type="Label" parent="BottomBar/Hint1/Button"]
-auto_translate_mode = 2
-layout_mode = 0
-offset_top = -1.0
-offset_right = 28.0
-offset_bottom = 31.0
-scale = Vector2(0.5, 0.5)
-mouse_filter = 2
-theme_override_colors/font_color = Color(0.043, 0.063, 0.078, 1)
-theme_override_fonts/font = ExtResource("bold")
-theme_override_font_sizes/font_size = 26
-text = "B"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Text" type="Label" parent="BottomBar/Hint1"]
-layout_mode = 0
-offset_left = 18.0
-offset_top = -1.0
-offset_right = 218.0
-offset_bottom = 31.0
-scale = Vector2(0.5, 0.5)
-mouse_filter = 2
-theme_override_colors/font_color = Color(0.949, 0.961, 0.973, 1)
-theme_override_fonts/font = ExtResource("font")
-theme_override_font_sizes/font_size = 26
-text = "KURONIA_CHALLENGE_HINT_BACK"
-horizontal_alignment = 0
-vertical_alignment = 1
-uppercase = true
-
-[node name="Back" type="Button" parent="BottomBar"]
-layout_mode = 0
-offset_left = 512.0
-offset_right = 640.0
-offset_bottom = 24.0
-focus_mode = 0
-theme_override_styles/normal = SubResource("touch_empty")
-theme_override_styles/hover = SubResource("touch_empty")
-theme_override_styles/pressed = SubResource("touch_empty")
-theme_override_styles/hover_pressed = SubResource("touch_empty")
-theme_override_styles/focus = SubResource("touch_empty")
-theme_override_styles/disabled = SubResource("touch_empty")
-flat = true
+[node name="Back" parent="Actions" instance=ExtResource("action")]
+layout_mode = 2

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/dexnav/t_bw2_dexnav_hud.gd" id="r1"]
 [ext_resource type="Resource" path="res://addons/tessera_kuronia/art/pokemon/kuronia_sprite_provider.tres" id="r2"]
-[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/party/ui/pokemon_picture.tscn" id="r3"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/common/kuronia_pokemon_picture.tscn" id="r3"]
 [ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear_bold.ttf" id="r4"]
 [ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="r5"]
 [ext_resource type="Material" path="res://addons/tessera_kuronia/screens/pokedex/kuronia_seen_silhouette.tres" id="r6"]

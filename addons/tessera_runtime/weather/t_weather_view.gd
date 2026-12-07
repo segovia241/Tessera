@@ -1,6 +1,6 @@
 class_name TWeatherView
 extends Node2D
-## Draws one weather over the screen (`TWeather`): falling rain and snow, drifting fog, blowing sand
+## Draws one weather over the screen (`TWeather`): falling rain and snow, a fog veil, blowing sand
 ## and ash, rising bubbles, a tint for clouds, overcast skies and harsh sun, and lightning flashes in
 ## a thunderstorm. It sits in the map, over everything on it (`Z`), and follows the view each frame,
 ## so it draws in the game's pixels at whatever zoom the map is shown; particles wrap around the
@@ -14,7 +14,7 @@ const SETTINGS: Dictionary[int, Dictionary] = {
 	TMapProperties.Weather.THUNDERSTORM: {"tint": Color(0.02, 0.03, 0.1, 0.26), "kind": "rain", "count": 150, "speed": Vector2(-150, 600), "length": 12.0, "color": Color(0.75, 0.82, 1.0, 0.7), "lightning": true},
 	TMapProperties.Weather.SNOW: {"tint": Color(0.9, 0.95, 1.0, 0.05), "kind": "flake", "count": 70, "speed": Vector2(-8, 32), "size": 1.4, "sway": 14.0, "color": Color(1, 1, 1, 0.9)},
 	TMapProperties.Weather.BLIZZARD: {"tint": Color(0.9, 0.95, 1.0, 0.2), "kind": "flake", "count": 170, "speed": Vector2(-220, 140), "size": 1.6, "sway": 6.0, "color": Color(1, 1, 1, 0.9)},
-	TMapProperties.Weather.FOG: {"tint": Color(0.92, 0.95, 1.0, 0.24), "kind": "fog", "count": 10, "speed": Vector2(12, 0), "size": 70.0, "color": Color(1, 1, 1, 0.1)},
+	TMapProperties.Weather.FOG: {"tint": Color(0.92, 0.95, 1.0, 0.24)},
 	TMapProperties.Weather.SANDSTORM: {"tint": Color(0.78, 0.62, 0.38, 0.24), "kind": "streak", "count": 130, "speed": Vector2(460, 50), "length": 6.0, "color": Color(0.85, 0.7, 0.45, 0.7)},
 	TMapProperties.Weather.ASH: {"tint": Color(0.3, 0.28, 0.27, 0.08), "kind": "flake", "count": 55, "speed": Vector2(6, 26), "size": 1.2, "sway": 10.0, "color": Color(0.55, 0.53, 0.52, 0.9)},
 	TMapProperties.Weather.HARSH_SUN: {"tint": Color(1.0, 0.82, 0.45, 0.14), "pulse": 0.04},
@@ -143,9 +143,5 @@ func _draw() -> void:
 			for p: Vector3 in particles:
 				var at: Vector2 = Vector2(p.x + sin(time * 2.0 + p.z) * drift, p.y) - Vector2(20, 20)
 				draw_arc(at, radius, 0.0, TAU, 10, color, 1.0)
-		"fog":
-			var big: float = float(setting.get("size", 60.0))
-			for p: Vector3 in particles:
-				draw_circle(Vector2(p.x, p.y + sin(time * 0.3 + p.z) * 10.0) - Vector2(20, 20), big, color)
 	if _flash > 0.0:
 		draw_rect(Rect2(Vector2.ZERO, area), Color(1, 1, 1, 0.55 * _flash / FLASH_TIME * strength))

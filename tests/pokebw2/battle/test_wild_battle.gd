@@ -910,7 +910,7 @@ func _test_field_blackout() -> void:
 
 
 func _test_battlebacks() -> void:
-	check_eq(TBw2BattleScreen.battleback("ground", "grass", ""), PackedStringArray(["field", "bw2_grass"]), "battleback: a route shows the field with B2W2's grass platforms")
+	check_eq(TBw2BattleScreen.battleback("ground", "grass", ""), PackedStringArray(["bw2_grass", "bw2_grass"]), "battleback: a route shows B2W2's route grass (type 0)")
 	check_eq(TBw2BattleScreen.battleback("ground", "dark_grass", ""), PackedStringArray(["forest", "bw2_grass"]), "battleback: dark grass shows the forest")
 	check_eq(TBw2BattleScreen.battleback("ground", "water", ""), PackedStringArray(["bw2_water", "bw2_water"]), "battleback: surfing shows B2W2's sea")
 	check_eq(TBw2BattleScreen.battleback("cave", "cave", ""), PackedStringArray(["bw2_cave", "bw2_cave"]), "battleback: a cave is B2W2's")
@@ -918,6 +918,7 @@ func _test_battlebacks() -> void:
 	check_eq(TBw2BattleScreen.battleback("cave", "water", ""), PackedStringArray(["bw2_cave", "bw2_cave_water"]), "battleback: water in a cave, B2W2's")
 	check_eq(TBw2BattleScreen.battleback("indoor", "grass", ""), PackedStringArray(["indoor1", "indoor1"]), "battleback: indoors")
 	check_eq(TBw2BattleScreen.battleback("snow", "grass", ""), PackedStringArray(["snow", "snow"]), "battleback: a map's own set")
-	check_eq(TBw2BattleScreen.battleback("ground", "grass", "night"), PackedStringArray(["field_night", "bw2_grass"]), "battleback: the night backdrop (B2W2's platforms have one version)")
+	check_eq(TBw2BattleScreen.battleback("ground", "grass", "night"), PackedStringArray(["bw2_grass_night", "bw2_grass_night"]), "battleback: B2W2's route grass at night, background and platforms")
+	check_eq(TBw2BattleScreen.battleback("ground", "grass", "eve"), PackedStringArray(["bw2_grass_eve", "bw2_grass_eve"]), "battleback: B2W2's route grass in the evening")
 	check_eq(TBw2BattleScreen.battleback("cave", "cave", "night"), PackedStringArray(["bw2_cave", "bw2_cave"]), "battleback: no night version keeps the day one")
 	check(TBw2WildBattle.is_evening(0, 18) and not TBw2WildBattle.is_evening(0, 20) and not TBw2WildBattle.is_evening(0, 12), "evening: from 17 to 20 in spring")

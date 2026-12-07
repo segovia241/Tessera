@@ -120,7 +120,8 @@ static func _base_places(battleback_set: String) -> Dictionary:
 ## there: `bw2_grass` platforms, `bw2_cave` (Challenger's Cave: field 5, stage 4), `bw2_water` (the
 ## sea routes surfing: field 8, stage 8) and `bw2_cave_water` (water in a cave: stage 9).
 static func battleback(id: String, terrain: String, period: String) -> PackedStringArray:
-	var backdrop: String = "field"
+	var open_field: String = "bw2_grass" if _has_set("bw2_grass") else "field"
+	var backdrop: String = open_field
 	var bases: String = "bw2_grass" if _has("bw2_grass", "base0") else "grass"
 	var cave: String = "bw2_cave" if _has_set("bw2_cave") else "cave1"
 	match id:
@@ -140,19 +141,19 @@ static func battleback(id: String, terrain: String, period: String) -> PackedStr
 	match terrain:
 		"water":
 			var water: String = "bw2_water" if _has_set("bw2_water") else "water"
-			backdrop = water if backdrop == "field" else backdrop
+			backdrop = water if backdrop == open_field else backdrop
 			if backdrop.begins_with("bw2_cave"):
 				bases = "bw2_cave_water" if _has("bw2_cave_water", "base0") else "cave1_water"
 			else:
 				bases = "cave1_water" if backdrop.begins_with("cave") else water
 		"dark_grass":
-			backdrop = "forest" if backdrop == "field" else backdrop
+			backdrop = "forest" if backdrop == open_field else backdrop
 		"cave":
-			if backdrop == "field":
+			if backdrop == open_field:
 				backdrop = cave
 				bases = cave
 	if not period.is_empty():
-		if _has(backdrop + "_" + period, "bg"):
+		if _has(backdrop + "_" + period, "bg") or _has_scene(backdrop + "_" + period):
 			backdrop += "_" + period
 		if _has(bases + "_" + period, "base0"):
 			bases += "_" + period

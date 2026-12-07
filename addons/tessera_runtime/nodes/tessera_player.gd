@@ -68,13 +68,15 @@ func poll_input() -> void:
 		return
 	var dir: int = TDir.NONE
 	var run: bool = false
+	var sneak: bool = false
 	var interact: bool = false
 	for source: TInputSource in input_sources:
 		if dir == TDir.NONE:
 			dir = source.direction()
 		run = run or source.run_held()
+		sneak = sneak or source.sneak_held()
 		interact = source.interact_pressed() or interact
-	player_controller.set_input(dir, run)
+	player_controller.set_input(dir, run, sneak)
 	if menu_on_action and TGameInput.is_just_pressed(&"menu") and can_open_menu():
 		TGameScreens.open(get_tree(), TStartMenu.SCREEN_ID)
 		return

@@ -8,7 +8,8 @@ extends TAppModule
 ## (`OBSTACLE_SHEETS`), its screen effects with a darker night (`EFFECTS_SCENE`, through
 ## `tessera/effects/scene`), and the game files of `template/` over the template's (`data/step_effects.json`:
 ## the step effects cut from Kuronia's own tiles, `art/step_effects/`; the template keeps Emerald's; the four
-## trailer maps with their tile set, people and Pokémon, `maps/trailer_*.tscn`). It lives in this folder,
+## trailer maps with their tile set, people and Pokémon, `maps/trailer_*.tscn`), and a touch pad that
+## also shows Y, the field's `sneak` button. It lives in this folder,
 ## so deleting `addons/tessera_kuronia/` takes it out of Tessera too. The project does not get this
 ## file: it is an app script and the game has no app.
 
@@ -107,6 +108,7 @@ func project_templates() -> Array[Dictionary]:
 	for kind: String in OBSTACLE_SHEETS:
 		tessera["field/obstacle_sheets/" + kind] = "\"%s\"" % OBSTACLE_SHEETS[kind]
 	tessera["effects/scene"] = "\"%s\"" % EFFECTS_SCENE
+	tessera["input/touch/visible_buttons"] = str(TesseraTouchPad.DEFAULT_BUTTONS | (1 << TPad.Y))
 	settings["tessera"] = tessera
 	template["settings"] = settings
 	var remove: Array = template.get("remove", []) as Array

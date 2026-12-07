@@ -15,6 +15,7 @@
 [ext_resource type="AudioStream" path="res://addons/tessera_kuronia/audio/se/sel_decision.ogg" id="se_decision"]
 [ext_resource type="AudioStream" path="res://addons/tessera_kuronia/audio/se/sel_cancel.ogg" id="se_cancel"]
 [ext_resource type="AudioStream" path="res://addons/tessera_kuronia/audio/se/party_switch.ogg" id="se_switch"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/common/kuronia_action_button.tscn" id="action"]
 
 [sub_resource type="Gradient" id="white"]
 offsets = PackedFloat32Array(0, 1)
@@ -116,7 +117,7 @@ _data = {
 &"leave": SubResource("anim_leave")
 }
 
-[node name="KuroniaPartyScreen" type="Control" node_paths=PackedStringArray("plate_slots", "menu", "message_label", "cursor_picture", "leave_player")]
+[node name="KuroniaPartyScreen" type="Control" node_paths=PackedStringArray("plate_slots", "menu", "message_label", "back_button", "cursor_picture", "leave_player")]
 custom_minimum_size = Vector2(640, 360)
 layout_mode = 3
 anchors_preset = 15
@@ -136,6 +137,7 @@ hover_moves_cursor = true
 plate_slots = [NodePath("Plates/Slot0"), NodePath("Plates/Slot1"), NodePath("Plates/Slot2"), NodePath("Plates/Slot3"), NodePath("Plates/Slot4"), NodePath("Plates/Slot5")]
 menu = NodePath("Menu")
 message_label = NodePath("Message")
+back_button = NodePath("BottomBar/Back")
 cursor_picture = NodePath("Front")
 leave_player = NodePath("StateAnimations")
 
@@ -190,6 +192,12 @@ offset_top = -1.0
 offset_right = 640.0
 mouse_filter = 2
 color = Color(0.133, 0.655, 0.992, 1)
+
+[node name="Back" parent="BottomBar" instance=ExtResource("action")]
+offset_left = 528.0
+offset_top = 4.0
+offset_right = 632.0
+offset_bottom = 24.0
 
 [node name="Front" parent="." instance=ExtResource("picture")]
 layout_mode = 0

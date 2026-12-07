@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear_bold.ttf" id="bold"]
+[ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/challenge/t_bw2_challenge_heading.gd" id="script"]
+
+[node name="KuroniaChallengeHeading" type="Control" node_paths=PackedStringArray("title_label")]
+custom_minimum_size = Vector2(384, 18)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 384.0
+offset_bottom = 18.0
+mouse_filter = 2
+script = ExtResource("script")
+title_label = NodePath("Title")
+
+[node name="Stripe" type="Polygon2D" parent="."]
+color = Color(0.133, 0.655, 0.992, 1)
+polygon = PackedVector2Array(5, 4, 9, 4, 6, 16, 2, 16)
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 2.0
+offset_right = 470.0
+offset_bottom = 34.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.133, 0.655, 0.992, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 26
+text = "BW2_FLAGS_SECTION_NUZLOCKE"
+vertical_alignment = 1
+uppercase = true
+
+[node name="Line" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 17.0
+offset_right = 378.0
+offset_bottom = 18.0
+mouse_filter = 2
+color = Color(0.133, 0.655, 0.992, 0.35)

@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/party/ui/pokemon_picture.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/common/kuronia_pokemon_picture.tscn" id="1"]
 
 [node name="KuroniaNightPartyFront" instance=ExtResource("1")]
 custom_minimum_size = Vector2(30, 60)

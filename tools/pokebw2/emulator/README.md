@@ -8,6 +8,8 @@ capture script.
 - `to_battle.py ROM STATE`: a new game up to the battle's command menu, saved as a state.
 - `play.py STATE OUT FRAMES EVERY [KEYS] [--top] [--rom ROM]`: loads a state, presses keys at given frames and saves
   screenshots.
+- `DS_HOUR=<0-23>` before `to_battle.py` and `play.py` (`ds_clock.py`): the DS clock at that hour of today, so B2W2 lights
+  the battle for it (evening, night). Used for `bw2_grass_eve` (18) and `bw2_grass_night` (23).
 - `make_stage_rom.py SRC DST STAGE`: every battle uses stage STAGE (5 is the grass).
 - `capture_pano.s` (with `pano_views.json`): replaces Thunderbolt's animation; it hides the Pokémon and shows eight
   camera views, each with the field hidden for a while.

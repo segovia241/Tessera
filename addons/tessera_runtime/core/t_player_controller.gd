@@ -11,6 +11,10 @@ const MOVING: int = 2
 
 var held_dir: int = TDir.NONE
 var run_held: bool = false
+## Held to sneak: walking at `sneak_speed`, unnoticed by wild Pokémon that watch for the player
+## (`is_sneaking`). Running wins over it.
+var sneak_held: bool = false
+var sneak_speed: int = TMotion.WALK_SLOW
 var can_run: bool = true
 var locked: bool = false
 var walk_speed: int = TMotion.WALK
@@ -38,9 +42,15 @@ func _init() -> void:
 	register_special(TCollision.PUSH, _handle_push)
 
 
-func set_input(dir: int, run: bool) -> void:
+func set_input(dir: int, run: bool, sneak: bool = false) -> void:
 	held_dir = dir if TDir.is_valid(dir) else TDir.NONE
 	run_held = run
+	sneak_held = sneak
+
+
+## Whether the player sneaks now: the sneak button held, not running, not surfing.
+func is_sneaking(actor: TActor) -> bool:
+	return sneak_held and not run_held and (actor == null or not actor.swimming)
 
 
 func lock(owner: Object) -> void:
@@ -121,7 +131,7 @@ func _moving(world: TWorld, actor: TActor, direction: int) -> void:
 	elif run_held and _can_run_here(world, actor):
 		world.force_step(actor, direction, run_speed)
 	else:
-		world.force_step(actor, direction, walk_speed)
+		world.force_step(actor, direction, sneak_speed if sneak_held else walk_speed)
 
 
 ## Whether the run button makes surfing faster now (`swim_run_allowed`).

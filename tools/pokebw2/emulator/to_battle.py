@@ -3,10 +3,12 @@ for the command menu and saves STATE there (with STATE.png)."""
 import sys
 from desmume.emulator import DeSmuME
 from desmume.controls import Keys, keymask
+import ds_clock
 rom, state = sys.argv[1], sys.argv[2]
 mash_until = int(sys.argv[3]) if len(sys.argv) > 3 else 8600
 total = int(sys.argv[4]) if len(sys.argv) > 4 else 10200
 emu = DeSmuME()
+ds_clock.set_hour(emu)
 emu.open(rom)
 emu.volume_set(0)
 for i in range(total):

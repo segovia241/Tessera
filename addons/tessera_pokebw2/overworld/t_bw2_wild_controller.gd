@@ -8,9 +8,11 @@ extends TController
 ##
 ## Noticing (every `LOOK_TICKS`): it sees the player straight ahead, up to `SIGHT` cells in a line
 ## three cells wide (`STEALTH_SIGHT` while the player walks in tall grass, as Legends: Arceus' cover),
-## and hears them `HEAR_RUN` cells around when they run (`HEAR_WALK` walking). Then, by its
-## behavior (`TBw2WildProfile.Behavior`): ignores them; flees (a worried balloon, running away, gone
-## after `FLEE_TICKS` or `FLEE_DISTANCE` cells); comes closer walking ("?"); or charges running
+## and hears them `HEAR_RUN` cells around when they run (`HEAR_WALK` walking). A player who sneaks
+## (`TPlayerController.is_sneaking`, the `sneak` button) is neither seen nor heard. Then, by its
+## behavior (`TBw2WildProfile.Behavior`): ignores them; flees (a worried balloon, walking away for
+## `FLEE_TICKS` or `FLEE_DISTANCE` cells, then it calms down there, still to be caught: Kuronia's
+## owner asked for shy Pokémon that can be reached); comes closer walking ("?"); or charges running
 ## (angry). A
 ## chaser next to the player starts the battle; one left `GIVE_UP_DISTANCE` behind wanders again
 ## from there. Asleep (at night): it stays, "…" over it, until the player touches it.
@@ -26,8 +28,8 @@ const SIGHT: int = 4
 const STEALTH_SIGHT: int = 2
 const HEAR_WALK: int = 1
 const HEAR_RUN: int = 4
-const FLEE_TICKS: int = 150
-const FLEE_DISTANCE: int = 9
+const FLEE_TICKS: int = 90
+const FLEE_DISTANCE: int = 4
 const GIVE_UP_DISTANCE: int = 10
 
 var spawner: TBw2WildOverworld = null
@@ -76,6 +78,9 @@ func update(world: TWorld, actor: TActor) -> void:
 
 ## Whether it notices `player` now: seen ahead or heard around.
 func notices(world: TWorld, actor: TActor, player: TActor) -> bool:
+	var steering: TPlayerController = player.controller as TPlayerController
+	if steering != null and steering.is_sneaking(player):
+		return false
 	var offset: Vector2i = player.cell - actor.cell
 	var running: bool = player.is_moving() and player.motion == TMotion.RUN
 	if _distance(Vector2i.ZERO, offset) <= (HEAR_RUN if running else HEAR_WALK):
@@ -141,7 +146,7 @@ func _chase(world: TWorld, actor: TActor, player: TActor) -> void:
 func _flee(world: TWorld, actor: TActor, player: TActor) -> void:
 	_fled_ticks += 1
 	if player == null or _fled_ticks > FLEE_TICKS or _distance(actor.cell, player.cell) >= FLEE_DISTANCE:
-		spawner.remove(node, true)
+		_calm_down(actor)
 		return
 	var dirs: Array[int] = []
 	for dir: int in _dirs_toward(actor.cell, player.cell):
@@ -150,7 +155,7 @@ func _flee(world: TWorld, actor: TActor, player: TActor) -> void:
 		if not dirs.has(dir) and not _dirs_toward(actor.cell, player.cell).has(dir):
 			dirs.append(dir)
 	for dir: int in dirs:
-		if _may_chase_on(world, actor.cell + TDir.vector(dir)) and _step(world, actor, dir, TMotion.RUN):
+		if _may_chase_on(world, actor.cell + TDir.vector(dir)) and _step(world, actor, dir, TMotion.WALK):
 			return
 
 

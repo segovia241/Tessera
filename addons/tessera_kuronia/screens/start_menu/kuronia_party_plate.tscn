@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://d1pshnuj6h6yy" path="res://addons/tessera_kuronia/art/start_menu/level_tag_nv.png" id="level_tag_nv"]
 [ext_resource type="Script" uid="uid://bap42siogg3uj" path="res://addons/tessera_kuronia/screens/start_menu/kuronia_locale_texture.gd" id="locale_texture"]
 [ext_resource type="Texture2D" uid="uid://bxe7j0gg1t6tl" path="res://addons/tessera_pokebw2/art/bw2/ui/party/mail.png" id="mail"]
-[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/party/ui/pokemon_picture.tscn" id="picture"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/common/kuronia_pokemon_picture.tscn" id="picture"]
 [ext_resource type="Texture2D" uid="uid://fvr0ne0gf4u1" path="res://addons/tessera_kuronia/art/start_menu/party_plate.png" id="plate"]
 [ext_resource type="Texture2D" uid="uid://ddy8acj8ysc60" path="res://addons/tessera_kuronia/art/start_menu/party_plate_fainted.png" id="plate_fainted"]
 [ext_resource type="Texture2D" uid="uid://bxtmac7yju2bm" path="res://addons/tessera_kuronia/art/start_menu/party_plate_fainted_selected.png" id="plate_fainted_selected"]

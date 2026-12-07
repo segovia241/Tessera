@@ -10,8 +10,12 @@ extends TGameScreen
 ## next value: a number's `presets` when it has them), cancel goes back to the modes (or to
 ## `back_screen`), and the pause button (Start) asks in `confirm` whether to begin (without it, begins):
 ## every screen closes and `next_screen` opens (the game's opening).
-## By touch: a card chooses its mode, a tab shows it, a row selects it (again: changes its value), the
-## hint buttons do what A, B and Start do, the dialog's buttons answer.
+## With `heading_scene` the rules of every section shown are one list instead of tabs, each section
+## under its heading, in `rows_scroll` when it is longer than the screen.
+## By mouse and touch: a mouse over a card, a row or one of the dialog's answers selects it, and a
+## click chooses it; a finger's first tap selects and the second chooses (a card its mode, a row its
+## next value, an answer the answer). A tab shows its section; the action buttons do what A, B and
+## Start do.
 ## A game makes it its New Game step by naming its id in `tessera/game/start` (after `TSave.new_game`,
 ## so the values chosen are the new save's). The design is the scene's; the script fills the nodes it
 ## is given and skips the ones left empty.
@@ -28,6 +32,10 @@ enum Step { MODE, RULES, CONFIRM }
 ## Where the rows go; what it holds in the scene (sample rows) is removed when the screen opens.
 @export var rows: Container
 @export var row_scene: PackedScene
+## One list with a heading per section (`TBw2ChallengeHeading`) instead of the tabs. Optional.
+@export var heading_scene: PackedScene
+## Scrolls `rows` so the row under the cursor is seen. Optional.
+@export var rows_scroll: ScrollContainer
 @export var heading_label: Label
 @export var info_label: Label
 @export var summary_label: Label
@@ -95,6 +103,8 @@ func _opened() -> void:
 	for card: TBw2ChallengeModeCard in mode_cards:
 		if card != null and not card.chosen.is_connected(_on_card_chosen):
 			card.chosen.connect(_on_card_chosen)
+		if card != null and not card.hovered.is_connected(_on_card_hovered):
+			card.hovered.connect(_on_card_hovered)
 	var pairs: Array[Array] = [[change_button, _on_change_button], [back_button, _on_back_button], [begin_button, _on_begin_button]]
 	for pair: Array in pairs:
 		var button: BaseButton = pair[0] as BaseButton
@@ -104,6 +114,8 @@ func _opened() -> void:
 		confirm.visible = false
 		if not confirm.answered.is_connected(_on_answered):
 			confirm.answered.connect(_on_answered)
+		if not confirm.cursor_moved.is_connected(_on_confirm_cursor_moved):
+			confirm.cursor_moved.connect(_on_confirm_cursor_moved)
 	if modes.is_empty():
 		active_sections = sections
 		_show_step(Step.RULES)
@@ -234,13 +246,13 @@ func _section_flags(section: String) -> Array[TGameFlags.Definition]:
 func show_tab(index: int) -> void:
 	if active_sections.is_empty():
 		return
-	tab = clampi(index, 0, active_sections.size() - 1)
+	tab = 0 if heading_scene != null else clampi(index, 0, active_sections.size() - 1)
 	cursor = 0
 	for i: int in tabs.size():
 		var tab_node: TBw2ChallengeTab = tabs[i]
 		if tab_node == null:
 			continue
-		tab_node.visible = i < active_sections.size()
+		tab_node.visible = heading_scene == null and i < active_sections.size()
 		if i < active_sections.size():
 			tab_node.show_section(tr(active_sections[i]))
 		tab_node.set_selected(i == tab)
@@ -250,7 +262,7 @@ func show_tab(index: int) -> void:
 
 ## The next (1) or previous (-1) tab, with its sound.
 func change_tab(direction: int) -> void:
-	if active_sections.size() < 2:
+	if active_sections.size() < 2 or heading_scene != null:
 		return
 	show_tab(posmod(tab + direction, active_sections.size()))
 	_play(move_sound)
@@ -265,14 +277,27 @@ func _build_rows() -> void:
 		child.queue_free()
 	if row_scene == null:
 		return
-	for item: TGameFlags.Definition in rules_of(active_sections[tab]):
-		var row: TBw2ChallengeRow = row_scene.instantiate() as TBw2ChallengeRow
-		if row == null:
+	var listed: PackedStringArray = active_sections if heading_scene != null else PackedStringArray([active_sections[tab]])
+	for section: String in listed:
+		var section_rules: Array[TGameFlags.Definition] = rules_of(section)
+		if section_rules.is_empty():
 			continue
-		row.flag_name = item.name
-		rows.add_child(row)
-		row.chosen.connect(_on_row_chosen)
-		row_nodes.append(row)
+		if heading_scene != null:
+			var heading: TBw2ChallengeHeading = heading_scene.instantiate() as TBw2ChallengeHeading
+			if heading != null:
+				rows.add_child(heading)
+				heading.show_section(tr(section))
+		for item: TGameFlags.Definition in section_rules:
+			var row: TBw2ChallengeRow = row_scene.instantiate() as TBw2ChallengeRow
+			if row == null:
+				continue
+			row.flag_name = item.name
+			rows.add_child(row)
+			row.chosen.connect(_on_row_chosen)
+			row.hovered.connect(_on_row_hovered)
+			row_nodes.append(row)
+	if rows_scroll != null:
+		rows_scroll.scroll_vertical = 0
 
 
 ## Shows every value, the cursor, the rule's text and the summary again.
@@ -291,12 +316,19 @@ func refresh() -> void:
 		info_label.text = tr(current.description_key) if current != null and not current.description_key.is_empty() else ""
 	if summary_label != null:
 		summary_label.text = summary()
+	if rows_scroll != null and cursor < row_nodes.size():
+		rows_scroll.ensure_control_visible.call_deferred(row_nodes[cursor])
 
 
 func _shown_rules() -> Array[TGameFlags.Definition]:
 	if active_sections.is_empty() or tab >= active_sections.size():
 		return []
-	return rules_of(active_sections[tab])
+	if heading_scene == null:
+		return rules_of(active_sections[tab])
+	var list: Array[TGameFlags.Definition] = []
+	for section: String in active_sections:
+		list.append_array(rules_of(section))
+	return list
 
 
 func value_text(item: TGameFlags.Definition) -> String:
@@ -448,6 +480,15 @@ func _on_row_chosen(row: TBw2ChallengeRow) -> void:
 	refresh()
 
 
+func _on_row_hovered(row: TBw2ChallengeRow) -> void:
+	var index: int = row_nodes.find(row)
+	if step != Step.RULES or not is_top() or index < 0 or index == cursor:
+		return
+	cursor = index
+	_play(move_sound)
+	refresh()
+
+
 func _on_tab_chosen(tab_node: TBw2ChallengeTab) -> void:
 	var index: int = tabs.find(tab_node)
 	if step != Step.RULES or not is_top() or index < 0 or index == tab:
@@ -457,8 +498,22 @@ func _on_tab_chosen(tab_node: TBw2ChallengeTab) -> void:
 
 
 func _on_card_chosen(card: TBw2ChallengeModeCard) -> void:
-	if step == Step.MODE and is_top():
-		choose_mode(mode_cards.find(card))
+	var index: int = mode_cards.find(card)
+	if step != Step.MODE or not is_top() or index < 0:
+		return
+	if index == mode_cursor:
+		choose_mode(index)
+		return
+	select_mode(index)
+	_play(move_sound)
+
+
+func _on_card_hovered(card: TBw2ChallengeModeCard) -> void:
+	var index: int = mode_cards.find(card)
+	if step != Step.MODE or not is_top() or index < 0 or index == mode_cursor:
+		return
+	select_mode(index)
+	_play(move_sound)
 
 
 func _on_change_button() -> void:
@@ -487,6 +542,11 @@ func _on_begin_button() -> void:
 func _on_answered(begin_now: bool) -> void:
 	if is_top():
 		answer(begin_now)
+
+
+func _on_confirm_cursor_moved() -> void:
+	if step == Step.CONFIRM and is_top():
+		_play(move_sound)
 
 
 func _play(stream: AudioStream) -> void:

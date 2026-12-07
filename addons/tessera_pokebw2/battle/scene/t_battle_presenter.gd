@@ -1035,6 +1035,9 @@ func _play_heal(event: TBattleEvent) -> void:
 		await say(_text(&"BATTLE_MSG_HEAL", {"pokemon": name_of(event.actor)}), short_message_time)
 
 
+## A raid's beaten foe does not sink away: it loses its Dynamax (the effect's shrink) and stays
+## standing at its usual size, for the Ball that follows (`TBw2WildBattle._raid_catch`), as in
+## Sword and Shield.
 func _play_faint(event: TBattleEvent) -> void:
 	var slot: TBattleSlot = _slot(event.actor)
 	var shown_name: String = name_of(event.actor)
@@ -1046,8 +1049,11 @@ func _play_faint(event: TBattleEvent) -> void:
 		var fainted: TBattleState.Mon = state.mon_at(TBattleState.position_of(event.actor))
 		if cries and fainted != null and TBw2Cries.play(fainted.species, TBw2Cries.MODE_FAINT, faint_cry_speed) and faint_after_cry:
 			await _wait_cry(fainted.species, faint_cry_speed, faint_cry_wait_limit)
-		await effects.faint(slot)
-		slot.clear()
+		if raid and not slot.near and slot.giant:
+			await _play_dynamax(slot, false, false)
+		else:
+			await effects.faint(slot)
+			slot.clear()
 	await say(_text(&"BATTLE_MSG_FAINT", {"pokemon": shown_name}))
 
 

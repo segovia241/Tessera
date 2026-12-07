@@ -25,6 +25,8 @@ const FX: float = 4096.0
 ## Where the emitter is, in units (the resource's `emitterBasePos` is added).
 var origin: Vector3 = Vector3.ZERO
 var speed: float = 1.0
+## Starts emitting on the first frame, without the emitter's `startDelay`.
+var skip_start_delay: bool = false
 ## Puts world positions on the stage (see above). Null: the orthographic view.
 var projection: TBw2Projection = null
 ## The particle resource's number, for `ParticleDelete`.
@@ -290,7 +292,7 @@ func _vec(data: Dictionary) -> Vector3:
 
 
 func _step() -> void:
-	if not _started and _age >= _int("startDelay", 0):
+	if not _started and (skip_start_delay or _age >= _int("startDelay", 0)):
 		_started = true
 		_age = 0
 	_update()

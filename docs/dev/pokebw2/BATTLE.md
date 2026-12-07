@@ -358,7 +358,7 @@ The places drawn flat for Tessera's stage, in `scene/art/battlebacks/`:
 
 | Set | B2W2 | Background | Platforms |
 |---|---|---|---|
-| `bw2_grass` | stage 5 | `backdrops/pbs_bw2_grass.tscn` (pbs-unity's `BW2-Grass.png`, a ready 2D picture, widened by `tools/pokebw2/make_wide_backdrops.py`) | `bw2_grass_base0/1.png`, emulator (`pano_stage.py`) |
+| `bw2_grass`, `bw2_grass_eve`, `bw2_grass_night` | route grass (14 routes): type 0, field 0, stage 5, shot at 14:00, 18:00 and 23:00 of a December day (`DS_HOUR`) | `<set>_bg.tscn` with `<set>_backdrop.png`, emulator | `<set>_base0/1.png`, emulator |
 | `bw2_cave` | Challenger's Cave's cave floor: type 5, field 5, stage 4 | `bw2_cave_bg.tscn` with `bw2_cave_backdrop.png`, emulator | `bw2_cave_base0/1.png`, emulator |
 | `bw2_water` | surfing on the sea routes: type 8, field 8, stage 8 | `bw2_water_bg.tscn` with `bw2_water_backdrop.png`, emulator | `bw2_water_base0/1.png`, emulator |
 | `bw2_cave_water` | water in a cave: type 5, stage 9 | (the cave's) | `bw2_cave_water_base0/1.png`, emulator |
@@ -375,7 +375,9 @@ so the pictures are still, at the animations' rest; the type's light by time of 
 shot by day, Aspertia's light: the patched opening battle happens there); the cave background was
 shot from Challenger's Cave's row only (Chargestone Cave, `battle_bg` 4, has field 4).
 
-`TBw2BattleScreen.battleback` takes a B2W2 set first when it is there: a cave (`cave` environment
+B2W2 has no night picture: the field and stage are the same 3D models, lit by the zone's field light for the hour (`FieldLightStatus_Get` in `btlv_effect.c`, when the type's `light` is set); the emulator's clock is moved to the hour (`DS_HOUR`, `ds_clock.py`) to shoot each period. Only December's light was shot (the light also changes with the season).
+
+`TBw2BattleScreen.battleback` takes a B2W2 set first when it is there: an open route shows `bw2_grass` (with `_eve` / `_night` by the day period, background and platforms); a cave (`cave` environment
 or terrain) shows `bw2_cave`, surfing outside a cave `bw2_water`, water in a cave the cave's
 background with `bw2_cave_water`; Essentials' `cave1`, `water` and `cave1_water` otherwise. A set
 brings its background as `<set>_bg.tscn`. Other B2W2 places (sand, snow, indoors, the League...)

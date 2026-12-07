@@ -515,6 +515,9 @@ entry_flags = Dictionary[StringName, StringName]({
 &"pokedex": &"FLAG_SYS_POKEDEX_GET",
 &"town_map": &"FLAG_SYS_TOWN_MAP_GET"
 })
+entry_settings = Dictionary[StringName, StringName]({
+&"dexnav": &"pokebw2/dexnav"
+})
 
 [node name="Background" type="TextureRect" parent="." unique_id=31347515]
 layout_mode = 0

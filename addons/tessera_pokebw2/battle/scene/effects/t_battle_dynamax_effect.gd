@@ -78,6 +78,16 @@ var ball_thrown: bool = false
 @export var bolt_rate: float = 7.0
 @export var bolt_life: float = 0.24
 @export var bolt_width: float = 3.0
+## Drawn clouds and bolts instead of the shapes made in code: a strip of `cloud_frames` clouds in
+## greys (tinted by `cloud_light`, or `gmax_cloud_light`), a strip of `bolt_frames` bolts (tinted by
+## `bolt_color`) and, over them, the bolts' untinted core. Drawn at a whole number of the Pokémon's
+## pixels (`art_scale` stage units, 2 for 1:1 on the screen); a bolt hangs from a cloud and is never turned.
+@export var cloud_sprites: Texture2D
+@export var cloud_frames: int = 1
+@export var bolt_sprites: Texture2D
+@export var bolt_core: Texture2D
+@export var bolt_frames: int = 1
+@export_range(1, 6) var art_scale: int = 2
 
 @export_group("Gigantamax")
 @export var gmax_cloud_dark: Color = Color(0.28, 0.07, 0.2)
@@ -116,10 +126,13 @@ class Puff:
 	var position: Vector2 = Vector2.ZERO
 	var in_front: bool = false
 	var shown_size: float = 1.0
+	var frame: int = 0
 
 
 class Bolt:
 	var points: PackedVector2Array = PackedVector2Array()
+	var frame: int = 0
+	var flip: bool = false
 	var branch: PackedVector2Array = PackedVector2Array()
 	var life: float = 0.0
 	var full_life: float = 0.0
@@ -199,6 +212,7 @@ func _make_puffs() -> void:
 			puff.size = _rng.randf_range(0.75, 1.25)
 			puff.phase = _rng.randf() * TAU
 			puff.k = float(i) / maxi(1, total)
+			puff.frame = _rng.randi_range(0, maxi(1, cloud_frames) - 1)
 			_puffs.append(puff)
 
 
@@ -536,6 +550,11 @@ func _spawn_bolt() -> void:
 	if _rng.randf() < 0.45 and bolt.points.size() > 3:
 		var fork: Vector2 = bolt.points[bolt.points.size() / 2]
 		bolt.branch = _jagged(fork, fork + (to - from).rotated(_rng.randf_range(-0.9, 0.9)) * 0.45)
+	bolt.frame = _rng.randi_range(0, maxi(1, bolt_frames) - 1)
+	bolt.flip = _rng.randf() < 0.5
+	if bolt_sprites != null:
+		bolt.points = PackedVector2Array([from])
+		bolt.branch = PackedVector2Array()
 	bolt.life = bolt_life * _rng.randf_range(0.7, 1.3)
 	bolt.full_life = bolt.life
 	bolt.flicker = _rng.randf() * 100.0
@@ -595,6 +614,9 @@ func _draw_clouds(layer: Node2D, front: bool, body: float) -> void:
 	var glow: Color = gmax_cloud_glow if gigantamax else cloud_glow
 	var width: float = _ring.x * 2.0 * cloud_size * _cloud_scale
 	var alpha: float = _clouds * body
+	if cloud_sprites != null:
+		_draw_cloud_sprites(layer, front, light, glow, alpha)
+		return
 	for puff: Puff in _puffs:
 		if puff.in_front != front:
 			continue
@@ -612,6 +634,9 @@ func _draw_clouds(layer: Node2D, front: bool, body: float) -> void:
 func _draw_bolts(layer: Node2D, body: float) -> void:
 	var color: Color = gmax_bolt_color if gigantamax else bolt_color
 	var thickness: float = maxf(0.5, _cloud_scale)
+	if bolt_sprites != null:
+		_draw_bolt_sprites(layer, color, body)
+		return
 	for bolt: Bolt in _bolts:
 		var left: float = bolt.life / maxf(0.01, bolt.full_life)
 		var flick: float = 1.0 if sin(_time * 70.0 + bolt.flicker) > -0.3 else 0.35
@@ -634,3 +659,38 @@ func _draw_bolt_path(layer: Node2D, path: PackedVector2Array, color: Color, alph
 	layer.draw_polyline(points, Color(color.r, color.g, color.b, alpha * 0.3), width * 3.0, true)
 	layer.draw_polyline(points, Color(color.r, color.g, color.b, alpha), width, true)
 	layer.draw_polyline(points, Color(1.0, 1.0, 1.0, alpha), maxf(1.0, width * 0.4), true)
+
+
+## The size of one pixel of the drawn clouds and bolts in the stage's units: `art_scale` (2, one
+## pixel of the 640x360 screen, as the stage is drawn at half its size).
+func _art_pixel() -> float:
+	return float(maxi(1, art_scale))
+
+
+func _draw_cloud_sprites(layer: Node2D, front: bool, light: Color, glow: Color, alpha: float) -> void:
+	var frames: int = maxi(1, cloud_frames)
+	var cell: Vector2 = Vector2(cloud_sprites.get_width() / frames, cloud_sprites.get_height())
+	var size: Vector2 = cell * _art_pixel()
+	for puff: Puff in _puffs:
+		if puff.in_front != front:
+			continue
+		var corner: Vector2 = (puff.position - size * 0.5).round()
+		layer.draw_texture_rect(_dot, Rect2(puff.position - size * 0.75, size * 1.5), false, Color(glow.r, glow.g, glow.b, glow.a * alpha * 0.6))
+		layer.draw_texture_rect_region(cloud_sprites, Rect2(corner, size), Rect2(Vector2(cell.x * (puff.frame % frames), 0.0), cell), Color(light.r, light.g, light.b, alpha))
+
+
+func _draw_bolt_sprites(layer: Node2D, color: Color, body: float) -> void:
+	var frames: int = maxi(1, bolt_frames)
+	var cell: Vector2 = Vector2(bolt_sprites.get_width() / frames, bolt_sprites.get_height())
+	var size: Vector2 = cell * _art_pixel()
+	for bolt: Bolt in _bolts:
+		var left: float = bolt.life / maxf(0.01, bolt.full_life)
+		var flick: float = 1.0 if sin(_time * 70.0 + bolt.flicker) > -0.3 else 0.35
+		var alpha: float = clampf(left * 1.6, 0.0, 1.0) * flick * body * clampf(_clouds * 1.5, 0.0, 1.0)
+		var top: Vector2 = (_head + bolt.points[0] - Vector2(size.x * 0.5, 0.0)).round()
+		var region: Rect2 = Rect2(Vector2(cell.x * (bolt.frame % frames), 0.0), cell)
+		var shown: Rect2 = Rect2(top + Vector2(size.x, 0.0), Vector2(-size.x, size.y)) if bolt.flip else Rect2(top, size)
+		layer.draw_texture_rect(_dot, Rect2(top + size * Vector2(0.5, 0.5) - size * 0.9, size * 1.8), false, Color(color.r, color.g, color.b, alpha * 0.35))
+		layer.draw_texture_rect_region(bolt_sprites, shown, region, Color(color.r, color.g, color.b, alpha))
+		if bolt_core != null:
+			layer.draw_texture_rect_region(bolt_core, shown, region, Color(1.0, 1.0, 1.0, alpha))

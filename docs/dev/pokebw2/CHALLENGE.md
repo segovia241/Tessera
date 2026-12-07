@@ -111,8 +111,8 @@ and a pill "Zonas" with its key in the bottom band, between the description and 
 (`Stage/Info/Zones`, text `BW2_ZONES_SHORT`). Up and down
 scroll the zones, B closes. By touch (the pad is hidden there, as on every screen) a finger dragged
 on the rows scrolls them a row for every row's height it travels (`drag_step`, 0 takes the row's
-height plus the gap), the list following the finger; the mouse wheel scrolls a row; the bottom bar's
-Volver is a button (`back_button`). Kuronia's scene plays the Options screen's sounds: `select1` when
+height plus the gap), the list following the finger; the mouse wheel scrolls a row; Volver is a button with its key
+(`back_button`, Kuronia's action button). Kuronia's scene plays the Options screen's sounds: `select1` when
 the list scrolls (`move_sound`, on the UI bus through `TAudio.play_ui`) and `cancel1` on closing
 (`close_sound`). Test: `tests/pokebw2/test_challenge.gd` (`_test_zones_touch`).
 
@@ -186,9 +186,14 @@ per mode, `TBw2ChallengeModeCard`: title labels, text, a look selected and one n
 
 | Mode | Turns on | Turns off | Tabs |
 |---|---|---|---|
-| Normal | | `FLAG_NUZLOCKE`, `FLAG_RANDOMIZER` | Level cap |
-| Nuzlocke | `FLAG_NUZLOCKE` | `FLAG_RANDOMIZER` | Nuzlocke, Level cap |
-| Randomlocke | `FLAG_NUZLOCKE`, `FLAG_RANDOMIZER` | | Nuzlocke, Randomizer, Level cap |
+| Normal | | `FLAG_NUZLOCKE`, `FLAG_RANDOMIZER`, `FLAG_LEVEL_CAPS` | none: straight to the question |
+| Nuzlocke | `FLAG_NUZLOCKE`, `FLAG_LEVEL_CAPS` (shown) | `FLAG_RANDOMIZER` | Nuzlocke, Level cap |
+| Randomlocke | `FLAG_NUZLOCKE`, `FLAG_RANDOMIZER`, `FLAG_LEVEL_CAPS` (shown) | | Nuzlocke, Randomizer, Level cap |
+
+`shown_flags_on` turns a switch on and still lists it as a rule (the level caps, which Normal turns
+off). One list (2026-12-06, the owner's request): with `heading_scene` (Kuronia:
+`kuronia_challenge_heading.tscn`, `TBw2ChallengeHeading`) the sections are not tabs but one list in
+`rows_scroll`, each under its heading; left and right do nothing, the list scrolls to the cursor.
 
 A switch the mode sets is not a row (the Nuzlocke tab shows its 9 clauses, not the switch); the
 summary still reads it. Up, down, left and right move between cards, A or Start choose, B goes back
@@ -198,10 +203,14 @@ summary, Begin and Back, the cursor on Begin); A or Start on Begin starts the ga
 returns to the rules. Without `modes` the screen opens on the rules of `sections` as before, and
 without `confirm` Start begins at once.
 
-Touch: the cards, the tabs and the rows have a `button` (a flat `Button` over them; a row touched
-selects it, touched again changes its value), the bottom hints are buttons (`change_button` does
-A: choose or change, its label `change_label` reads Choose or Change; `back_button` B;
-`begin_button` Start, shown only on the rules), and the dialog's two buttons answer.
+Mouse and touch (2026-12-06, the owner's request): a mouse moving over a card, a row or an answer of
+the dialog selects it (`TBw2Pointer.is_hover`: a real mouse, not the one Godot makes from a touch) and
+a click chooses it; a finger's first tap selects and the second chooses (a card its mode, a row its
+next value, an answer). The bottom bar of key hints is gone: the actions are buttons
+(`kuronia/screens/common/kuronia_action_button.tscn`: its text and its key, as the pause menu's
+shortcuts) in `Actions`: `change_button` does A (choose or change, `change_label` reads which),
+`back_button` B, `begin_button` Start (shown only on the rules). The capture zones' Volver is the same
+button.
 
 Sounds (UI bus, Kuronia sets the Options screen's): `move_sound` (`select1`: cursor, tab, card,
 answer), `change_sound` (`decide1`: a value), `choose_sound` (`decide1`: a mode, Begin),

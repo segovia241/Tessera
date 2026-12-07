@@ -57,11 +57,15 @@ or less) approach; the rest ignore you.
 
 `TBw2WildController` looks every 8 ticks. It sees the player straight ahead up to 4 cells in a line
 three cells wide (2 while the player walks in tall grass: cover), and hears them 4 cells around when
-they run (1 walking). Then:
+they run (1 walking). A player who sneaks (holds the `sneak` action, Y, registered by
+`addons/tessera_pokebw2/overworld/tessera_boot.gd`: `TPlayerController.sneak_held`, a walk at
+`sneak_speed`, `TMotion.WALK_SLOW`) is neither seen nor heard; running wins over sneaking. Kuronia's
+touch pad shows Y for it. Then:
 
 - ignore: keeps wandering;
-- flee: a worried balloon, runs away (any direction but toward you), gone in a puff after 2.5 s or
-  9 cells;
+- flee: a worried balloon, walks away (any direction but toward you) for 1.5 s or 4 cells, then calms
+  down and wanders from there, still to be caught (2026-12-06, the owner: shy Pokémon ran too fast
+  and too far and were lost; before, they ran 9 cells and were gone in a puff);
 - approach: a "?" balloon, walks to you; aggressive: an angry balloon, runs at you. Next to you, the
   battle starts. Left 10 cells behind, it calms down and wanders from there.
 

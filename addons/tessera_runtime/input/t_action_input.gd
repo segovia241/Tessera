@@ -8,6 +8,8 @@ var action_down: StringName = &"move_down"
 var action_left: StringName = &"move_left"
 var action_right: StringName = &"move_right"
 var action_run: StringName = &"run"
+## The game action that sneaks, registered by a module (the Pokémon module: `sneak`, Y).
+var action_sneak: StringName = &"sneak"
 var action_interact: StringName = &"interact"
 
 
@@ -25,6 +27,10 @@ func direction() -> int:
 
 func run_held() -> bool:
 	return TGameInput.is_pressed(action_run)
+
+
+func sneak_held() -> bool:
+	return TGameInput.is_pressed(action_sneak)
 
 
 func interact_pressed() -> bool:

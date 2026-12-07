@@ -4,6 +4,7 @@ only with --top) and NEWSTATE at the end."""
 import sys
 from desmume.emulator import DeSmuME
 from desmume.controls import Keys, keymask
+import ds_clock
 state, out, frames, every = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
 rest = sys.argv[5:]
 plan = {}
@@ -14,6 +15,7 @@ if rest and '@' in rest[0]:
 save = rest[rest.index('--save') + 1] if '--save' in rest else None
 top = '--top' in rest
 emu = DeSmuME()
+ds_clock.set_hour(emu)
 emu.open(sys.argv[sys.argv.index('--rom') + 1] if '--rom' in sys.argv else 'test.nds')
 emu.volume_set(0)
 emu.savestate.load_file(state)

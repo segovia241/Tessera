@@ -253,6 +253,8 @@ OPTIONS_BATTLE_SCENE,Battle scene,Animaciones de combate
 OPTIONS_BATTLE_STYLE,Battle style,Estilo de combate
 OPTIONS_BATTLE_STYLE_SHIFT,Shift,Cambio
 OPTIONS_BATTLE_STYLE_SET,Set,Mantener
+OPTIONS_DEXNAV,DexNav,DexNav
+OPTIONS_HINT_DEXNAV,Shows the DexNav in the menu even before you get it in the game.,Muestra el DexNav en el menú aunque aún no lo tengas en la partida.
 OPTIONS_HINT_BATTLE_SCENE,You can choose whether to view move animations.,Puedes elegir si quieres ver las animaciones de los movimientos.
 OPTIONS_HINT_BATTLE_STYLE,You can choose to switch Pokémon when an opponent's Pokémon faints.,Puedes elegir si cambias de Pokémon cuando se debilita uno del rival.
 OPTIONS_RESET_SHORT,Reset,Reiniciar

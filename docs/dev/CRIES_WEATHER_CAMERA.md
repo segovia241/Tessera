@@ -23,8 +23,9 @@ art: the cries of B2W2's 649 species from Pokémon Essentials, copied by `tools/
 
 `TWeather` (addons/tessera_runtime/weather): a map starts with its properties' weather
 (`TMapProperties.weather`). `TWeatherView`, a node in the map over everything on it, follows the view
-and draws in the game's pixels: rain, downpour, thunderstorm (lightning flashes), snow, blizzard, fog,
-sandstorm, ash, harsh sun, cloudy and overcast tints, underwater bubbles. A change fades over the map's
+and draws in the game's pixels: rain, downpour, thunderstorm (lightning flashes), snow, blizzard, fog (a pale veil only,
+with no drifting blobs: the owner found them too visible), sandstorm, ash, harsh sun, cloudy and
+overcast tints, underwater bubbles. A change fades over the map's
 `weather_fade_time`.
 
 Scripts: `setweather WEATHER_X` keeps one, `doweather` shows it, `resetweather` keeps the map's own

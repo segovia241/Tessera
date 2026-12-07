@@ -2,7 +2,7 @@
 
 [ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear.ttf" id="font"]
 [ext_resource type="FontFile" path="res://addons/tessera_pokebw2/fonts/power_clear_bold.ttf" id="bold"]
-[ext_resource type="PackedScene" path="res://addons/tessera_pokebw2/party/ui/pokemon_picture.tscn" id="picture"]
+[ext_resource type="PackedScene" path="res://addons/tessera_kuronia/screens/common/kuronia_pokemon_picture.tscn" id="picture"]
 [ext_resource type="Script" path="res://addons/tessera_pokebw2/screens/capture_zones/t_bw2_zone_row.gd" id="script"]
 
 [node name="KuroniaZoneRow" type="Control" node_paths=PackedStringArray("zone_labels", "not_visited_mark", "pending_mark", "caught_mark", "failed_mark", "picture", "species_label")]

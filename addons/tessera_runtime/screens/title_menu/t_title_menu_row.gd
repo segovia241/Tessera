@@ -15,9 +15,17 @@ signal pressed
 @export var new_mark: CanvasItem
 ## Where the previews of the save go, when this is the row of Continue.
 @export var previews: Container
+## Plays `pulse_animation` in a loop while the row is the selected one (the Kuronia rows darken and
+## lighten); when the row is left it goes back to the animation's first frame. Optional.
+@export var pulse: AnimationPlayer
+@export var pulse_animation: StringName = &"selected"
 
 var entry: TTitleMenu.Entry = null
 var is_selected: bool = false
+
+
+func _ready() -> void:
+	set_selected(is_selected)
 
 
 func setup(shown: TTitleMenu.Entry) -> void:
@@ -35,6 +43,15 @@ func set_selected(on: bool) -> void:
 		selected_frame.visible = on
 	if idle_frame != null:
 		idle_frame.visible = not on
+	if pulse == null or not pulse.has_animation(pulse_animation) or not pulse.is_inside_tree():
+		return
+	if on:
+		if pulse.current_animation != pulse_animation or not pulse.is_playing():
+			pulse.play(pulse_animation)
+	else:
+		pulse.play(pulse_animation)
+		pulse.seek(0.0, true)
+		pulse.stop(true)
 
 
 func _gui_input(event: InputEvent) -> void:

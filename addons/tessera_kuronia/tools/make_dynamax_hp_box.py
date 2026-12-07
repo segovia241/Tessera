@@ -38,7 +38,7 @@ PLATES = [
 RAID_SOURCE = KURONIA / "art/battle/hpbox_dynamax_foe.png"
 RAID_TARGET = KURONIA / "art/battle/hpbox_raid_foe.png"
 RAID_FROM = 60
-RAID_EXTRA = 96
+RAID_EXTRA = 48
 
 
 def recolour(image: Image.Image) -> Image.Image:

@@ -79,6 +79,26 @@ trailer maps and their assets shipped in `template/`, a fresh Kuronia project st
     el agua pero eso no debería aparecer encima del personaje, otra cosa es que durante el surf la
     sombra es demasiado grande, verifica: se debería poder surfear más rápido presionando el mismo
     botón que al correr".
+16. 2026-12-06, `done`. Title: "Pulsa Start" pulses (darkens and lightens), and the title menu's
+    selected entry (Continue, New Game, Options) pulses the same way. Owner: "el pulsa start del
+    inicio hay que darle animación > oscurecer y aclarar, igualmente ese mismo efecto a la opción
+    seleccionada".
+17. 2026-12-06, `done`. New Game modes ("¿Cómo quieres jugar?") and its question pop-up: the mouse
+    selects by hover; by touch the first tap selects and the second chooses.
+18. 2026-12-06, `done`. New Game and capture zones: the bottom bar of key hints goes; its actions
+    become buttons that can be pressed and also show their shortcut key.
+19. 2026-12-06, `done`. Locke rules in one tab instead of three: one list with a heading per group
+    (owner's choice). Normal mode has no level cap (no rules: straight to the question).
+20. 2026-12-06, `done`. An option to turn the DexNav on, in the Options screen (owner's choice).
+21. 2026-12-06, `done`. Pause menu: the party mode needs a button to leave it.
+22. 2026-12-06, `done`. Shy overworld Pokémon run away too fast and too far to be caught: try
+    sneaking (a slower walk that does not scare them), else plain walking; running scares them;
+    they flee a shorter distance. Owner: "probemos sigilo a ver como queda, sino solo acercarse
+    andando, si corremos se van y además no deben de recorrer tanta distancia".
+23. 2026-12-06, `doing`. Battle NPCs for the trailer, made by a subagent on branch `trailer-npcs`
+    (worktree `Tessera-wt/npcs`): one per mechanic used against the player (Dynamax, Gigantamax,
+    Terastal, Z-Move, Mega Evolution), Primal Groudon, Primal Kyogre, and an event drawn with
+    PixelMath that opens a Dynamax raid; then a list of other NPCs the trailer needs.
 
 ## Owner's decisions (2026-12-06)
 

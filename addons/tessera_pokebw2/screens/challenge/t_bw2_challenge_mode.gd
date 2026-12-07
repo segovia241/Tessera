@@ -15,6 +15,9 @@ extends Resource
 ## Switches turned on and off when the mode is chosen.
 @export var flags_on: PackedStringArray = []
 @export var flags_off: PackedStringArray = []
+## Switches turned on when the mode is chosen that stay rules the player can change (the Nuzlocke
+## modes turn the level caps on, which Normal turns off).
+@export var shown_flags_on: PackedStringArray = []
 
 
 ## Sets the mode's switches.
@@ -23,6 +26,8 @@ func apply() -> void:
 		TGameFlags.set_value(StringName(flag_name), true, TGameFlags.Kind.SWITCH)
 	for flag_name: String in flags_off:
 		TGameFlags.set_value(StringName(flag_name), false, TGameFlags.Kind.SWITCH)
+	for flag_name: String in shown_flags_on:
+		TGameFlags.set_value(StringName(flag_name), true, TGameFlags.Kind.SWITCH)
 
 
 ## Whether the mode sets `flag_name` itself (the rules screen does not show it).

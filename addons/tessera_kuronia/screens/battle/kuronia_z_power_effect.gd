@@ -6,8 +6,9 @@ extends TBattleMechanicEffect
 ##      around it and go into it, one after another, as it takes their colour;
 ##   3. a burst of light, and the Z-Power symbol (`symbol_texture`) shows over the Pokémon, then
 ##      fades;
-##   4. the Pokémon is left with a yellow halo around it. The effect stays so (the sky and the
-##      halo) while the messages are read, and goes when it is told to (`end`, which
+##   4. the Pokémon is left tinted yellow (`halo_tint`, no outline: `halo_width` 0, the owner's choice)
+##      with sparks rising around it (`spark_count`). The effect stays so (the sky, the tint and the
+##      sparks) while the messages are read, and goes when it is told to (`end`, which
 ##      `TBattleEffects.z_power_end` calls after the messages), when a move starts or after
 ##      `stay_time` seconds.
 ## The HP boxes and the message window fade out for the first three steps (`hide_hp_boxes`,
@@ -59,7 +60,14 @@ const HALO_SHADER: Shader = preload("res://addons/tessera_kuronia/screens/battle
 
 @export_group("Halo")
 @export var halo_color: Color = Color(1.0, 0.9, 0.1)
-@export var halo_width: float = 3.0
+## The outline's width around the Pokémon; 0 draws none, only the tint.
+@export var halo_width: float = 0.0
+## How much of `halo_color` washes over the Pokémon's own colours.
+@export_range(0.0, 1.0) var halo_tint: float = 0.4
+## Sparks of `spark_color` that rise around the Pokémon while it is tinted.
+@export var spark_count: int = 18
+@export var spark_color: Color = Color(1.0, 0.92, 0.3)
+@export var spark_size: float = 2.0
 @export var halo_pulse: float = 1.4
 ## Seconds the sky and the halo stay when no move starts.
 @export var stay_time: float = 8.0
@@ -81,6 +89,7 @@ var _ghost: Sprite2D = null
 var _symbol: Sprite2D = null
 var _dot: Texture2D = null
 var _motes: PackedVector3Array = PackedVector3Array()
+var _sparks: PackedVector3Array = PackedVector3Array()
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var _effects: TBattleEffects = null
 
@@ -99,6 +108,8 @@ func setup(target: TBattleSlot, play_speed: float) -> void:
 	(_ghost.material as ShaderMaterial).shader = HALO_SHADER
 	for i: int in maxi(0, mote_count):
 		_motes.append(Vector3(_rng.randf_range(-1.0, 1.0), _rng.randf_range(0.3, 1.0), _rng.randf()))
+	for i: int in maxi(0, spark_count):
+		_sparks.append(Vector3(_rng.randf_range(-0.55, 0.55), _rng.randf_range(0.5, 1.0), _rng.randf()))
 	var above: Node = _space
 	while above != null and not (above is TBattleScene):
 		above = above.get_parent()
@@ -220,7 +231,7 @@ func _process(delta: float) -> void:
 			shader_material.set_shader_parameter(&"glow", halo_color)
 			shader_material.set_shader_parameter(&"amount", amount)
 			shader_material.set_shader_parameter(&"tint", halo_color)
-			shader_material.set_shader_parameter(&"tint_amount", amount * 0.1)
+			shader_material.set_shader_parameter(&"tint_amount", amount * halo_tint)
 			shader_material.set_shader_parameter(&"width", halo_width)
 	_redraw()
 
@@ -304,9 +315,23 @@ func _draw_layer(layer: Node2D, front: bool) -> void:
 		if _rays > 0.0:
 			_draw_falling_rays(layer, center, size, _rays, ray_colors, ray_count, ray_time, ray_length, ray_width, ray_spin, 3.2, 0.1)
 		return
+	if _halo > 0.0:
+		_draw_sparks(layer)
 	if _rays > 0.0:
 		_draw_sweeps(layer, center, size)
 	if _flash > 0.0:
 		var glow: float = size * (0.8 + 1.4 * (1.0 - _flash))
 		layer.draw_texture_rect(_dot, Rect2(center - Vector2(glow, glow), Vector2(glow, glow) * 2.0), false, Color(1.0, 1.0, 1.0, _flash))
 		layer.draw_rect(Rect2(center - Vector2(4000.0, 4000.0), Vector2(8000.0, 8000.0)), Color(1.0, 1.0, 1.0, _flash * flash_strength * 0.6))
+
+
+## Sparks that rise from the Pokémon's feet to over its head and fade, while it is tinted.
+func _draw_sparks(layer: Node2D) -> void:
+	for i: int in _sparks.size():
+		var spark: Vector3 = _sparks[i]
+		var rise: float = fposmod(_time * spark.y * 0.55 + spark.z, 1.0)
+		var spot: Vector2 = Vector2(box.get_center().x + spark.x * box.size.x + sin(_time * 3.0 + i) * 2.0, box.end.y - rise * box.size.y * 1.15)
+		var alpha: float = _halo * sin(PI * rise)
+		var radius: float = spark_size * (0.6 + 0.6 * spark.y)
+		layer.draw_texture_rect(_dot, Rect2(spot - Vector2(radius, radius) * 2.5, Vector2(radius, radius) * 5.0), false, Color(spark_color.r, spark_color.g, spark_color.b, alpha * 0.6))
+		layer.draw_circle(spot, radius * 0.5, Color(1.0, 1.0, 0.9, alpha), true, -1.0, true)

@@ -12,8 +12,8 @@ extends TBattleDynamaxEffect
 ##      size it falls and lands as a heavy Pokémon sent out does, squashing for a moment; then it cries, the
 ##      energy is at its strongest and the Pokémon lights up, and the energy goes while the
 ##      electric clouds of the base effect start over its head.
-## While it is Dynamaxed the Pokémon is shown through `body_modulate` instead of the base effect's
-## outline. The camera follows it (`focus_camera`). The HP boxes and the message window fade out
+## While it is Dynamaxed the Pokémon is shown through `body_modulate` (a foe's `foe_body_modulate`) with
+## sparks rising around it (`aura_spark_count`), with no outline (`aura_width` 0, the owner's choice). The camera follows it (`focus_camera`). The HP boxes and the message window fade out
 ## while it plays (`hide_hp_boxes`, `hide_message_box`) and come back when the energy is out.
 ## `settle` and `shrink` are the base effect's.
 
@@ -93,10 +93,21 @@ extends TBattleDynamaxEffect
 @export var mote_count: int = 150
 @export var mote_color: Color = Color(1.0, 0.55, 0.95)
 @export var spark_bolts: int = 4
-## The Pokémon's colours while it is Dynamaxed.
+## The Pokémon's colours while it is Dynamaxed: the player's (`body_modulate`) and a foe's, stronger
+## (`foe_body_modulate`, the owner asked for more on the foe, 2026-12-06).
 @export var body_modulate: Color = Color(1.0, 0.62, 0.78)
+@export var foe_body_modulate: Color = Color(1.0, 0.4, 0.6)
+## Sparks that rise around the Pokémon while it is Dynamaxed (the Gigantamax ones in
+## `gmax_bolt_color`).
+@export var aura_spark_count: int = 16
+@export var aura_spark_color: Color = Color(1.0, 0.3, 0.5)
+@export var aura_spark_size: float = 2.5
 
 var _energy_light: float = 0.0
+var _aura_sparks: PackedVector3Array = PackedVector3Array()
+## Whether the Pokémon Gigantamaxed. Kuronia shows it with the Dynamax's own look (the owner's
+## choice, 2026-12-06): the base effect's purple, swirling Gigantamax clouds are not used.
+var gmax_form: bool = false
 var _pulse: float = 0.0
 var _streaks: PackedVector3Array = PackedVector3Array()
 var _motes: PackedVector3Array = PackedVector3Array()
@@ -107,14 +118,18 @@ func _init() -> void:
 	dim_color = Color(0.32, 0.02, 0.12)
 	dim_amount = 0.6
 	others_modulate = Color(0.6, 0.3, 0.4)
+	aura_width = 0.0
 
 
 func setup(target: TBattleSlot, play_speed: float, is_gigantamax: bool = false) -> void:
-	super.setup(target, play_speed, is_gigantamax)
+	super.setup(target, play_speed, false)
+	gmax_form = is_gigantamax
 	for i: int in maxi(0, streak_count):
 		_streaks.append(Vector3(_rng.randf_range(-1.0, 1.0), _rng.randf_range(0.7, 1.5), _rng.randf()))
 	for i: int in maxi(0, mote_count):
 		_motes.append(Vector3(_rng.randf_range(-1.0, 1.0), _rng.randf_range(0.4, 1.0), _rng.randf()))
+	for i: int in maxi(0, aura_spark_count):
+		_aura_sparks.append(Vector3(_rng.randf_range(-0.5, 0.5), _rng.randf_range(0.5, 1.0), _rng.randf()))
 
 
 func _exit_tree() -> void:
@@ -314,7 +329,7 @@ func burst(grow: Callable = Callable()) -> void:
 		if sound_land != null or effects == null:
 			_play_sound(sound_land)
 		else:
-			effects._land(_space, slot, landing_weight)
+			effects._land(_space, slot, landing_weight, true)
 		_pulse = 1.0
 		var flat: Vector2 = Vector2(target.x * (1.0 + land_squash), target.y * (1.0 - land_squash))
 		var land: Tween = _tween()
@@ -334,8 +349,8 @@ func burst(grow: Callable = Callable()) -> void:
 	out.tween_property(self, "_clouds", 1.0, duration * 0.7)
 	out.tween_property(self, "_bolt_rate_now", bolt_rate, duration * 0.5)
 	if sprite != null:
-		slot.body_tint = body_modulate
-		out.tween_property(sprite, "modulate", body_modulate, duration * 0.5).set_delay(duration * 0.1)
+		slot.body_tint = _body_colour()
+		out.tween_property(sprite, "modulate", _body_colour(), duration * 0.5).set_delay(duration * 0.1)
 	await out.finished
 	_energy_light = 0.0
 	if not slot.near:
@@ -347,15 +362,35 @@ func burst(grow: Callable = Callable()) -> void:
 ## A Pokémon that comes out already Dynamaxed (a raid) has Kuronia's Dynamax colours at once.
 func appear_giant() -> void:
 	super.appear_giant()
-	slot.body_tint = body_modulate
+	slot.body_tint = _body_colour()
 	if slot.sprite != null:
-		slot.sprite.modulate = body_modulate
+		slot.sprite.modulate = _body_colour()
+
+
+## The colour of this slot's Pokémon while Dynamaxed: the player's or a foe's.
+func _body_colour() -> Color:
+	return body_modulate if slot != null and slot.near else foe_body_modulate
 
 
 func _draw_layer(layer: Node2D, front: bool) -> void:
 	if _energy_light > 0.0 and box.size != Vector2.ZERO:
 		_draw_energy(layer, front)
 	super._draw_layer(layer, front)
+	if front and _aura > 0.0 and box.size != Vector2.ZERO:
+		_draw_aura_sparks(layer)
+
+
+## Sparks that rise from the giant's feet to over its head and fade, while it is Dynamaxed.
+func _draw_aura_sparks(layer: Node2D) -> void:
+	var colour: Color = gmax_bolt_color if gigantamax else aura_spark_color
+	for i: int in _aura_sparks.size():
+		var spark: Vector3 = _aura_sparks[i]
+		var rise: float = fposmod(_time * spark.y * 0.4 + spark.z, 1.0)
+		var spot: Vector2 = Vector2(box.get_center().x + spark.x * box.size.x + sin(_time * 2.5 + i) * 3.0, box.end.y - rise * box.size.y * 1.1)
+		var alpha: float = _aura * sin(PI * rise)
+		var radius: float = aura_spark_size * (0.6 + 0.6 * spark.y)
+		layer.draw_texture_rect(_dot, Rect2(spot - Vector2(radius, radius) * 2.5, Vector2(radius, radius) * 5.0), false, Color(colour.r, colour.g, colour.b, alpha * 0.6))
+		layer.draw_circle(spot, radius * 0.5, Color(1.0, 0.92, 0.95, alpha), true, -1.0, true)
 
 
 ## The Dynamax energy: behind the Pokémon, the wash of colour, the clouds and the light of each
