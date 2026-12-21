@@ -78,6 +78,14 @@ func build_grid() -> TMapGrid:
 	return g
 
 
+func has_ground_view() -> bool:
+	return view != null and view.camera != null
+
+
+func ground_view() -> Basis:
+	return view.ground_view() if has_ground_view() else Basis.IDENTITY
+
+
 ## Height of the ground at the center of a cell, in cells.
 func height_at(cell: Vector2i) -> float:
 	if not has_terrain() or not terrain.area.has_point(cell):

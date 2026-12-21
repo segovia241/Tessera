@@ -127,8 +127,22 @@ func _draw() -> void:
 			draw_line(point - Vector2(0, arm), point + Vector2(0, arm), color, 1.5)
 			draw_circle(point, 1.2, Color(1, 1, 1, color.a))
 		return
+	draw_balloon(self, _frame(), Vector2(0, _rise()))
+
+
+func _frame() -> int:
 	var step: float = SLEEP_FRAME_SECONDS if kind == Kind.SLEEP else FRAME_SECONDS
 	var first: int = balloon if balloon >= 0 else FRAMES[kind]
-	var frame: int = first + (int(time / step) % 2 if first < SMALL_EXCLAIM else 0)
-	var up: float = 0.0 if kind == Kind.SLEEP else -minf(time * 30.0, 3.0)
-	draw_balloon(self, frame, Vector2(0, up))
+	return first + (int(time / step) % 2 if first < SMALL_EXCLAIM else 0)
+
+
+func _rise() -> float:
+	return 0.0 if kind == Kind.SLEEP else -minf(time * 30.0, 3.0)
+
+
+## What the balloon draws now, for a view that shows the map's characters itself (TMapView3D). The
+## sparkle, drawn with lines, has no picture.
+func view_picture() -> Dictionary:
+	if kind == Kind.SPARKLE:
+		return {}
+	return {"texture": SHEET, "region": region(_frame()), "corner": Vector2(-CELL.x / 2.0, _rise() - CELL.y)}

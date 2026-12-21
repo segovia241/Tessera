@@ -3,6 +3,13 @@ extends TTest
 const SHEET: String = "res://templates/pokebw2/assets/bw2/characters/bianca.png"
 
 
+class Painted:
+	extends Node2D
+
+	func view_picture() -> Dictionary:
+		return {"texture": load(SHEET), "region": Rect2(4.0, 8.0, 16.0, 12.0), "corner": Vector2(-8.0, -2.0)}
+
+
 func run() -> void:
 	var cache: String = OS.get_environment("HOME").path_join(".cache/tessera_tests/map_3d")
 	TSettings.user_path = cache.path_join("settings.cfg")
@@ -54,6 +61,14 @@ func run() -> void:
 	var pitch: float = deg_to_rad(map.camera_pitch)
 	var aim: Vector3 = figure.position + Vector3(0.0, TMapView3D.CAMERA_AIM, 0.0)
 	check(view.camera.position.is_equal_approx(aim + Vector3(0.0, sin(pitch), cos(pitch)) * map.camera_distance), "the camera is behind and above the player, at B2W2's distance and angle")
+	check(map.has_ground_view(), "what is drawn over the screen can ask where the ground is")
+	var middle: Vector2 = view.get_viewport().get_visible_rect().size / 2.0
+	var under: Vector3 = map.ground_view() * Vector3(middle.x, middle.y, 1.0)
+	var looked_at: Vector3 = view.camera.global_position - view.camera.global_basis.z * ((view.camera.global_position.y - 1.0) / view.camera.global_basis.z.y)
+	check((Vector2(under.x, under.y) / under.z).distance_to(Vector2(looked_at.x, looked_at.z) * 16.0) < 0.01, "the middle of the screen is the ground the camera looks at, in the map's pixels")
+	var feet: Vector2 = view.camera.unproject_position(figure.position)
+	var below: Vector3 = map.ground_view() * Vector3(feet.x, feet.y, 1.0)
+	check((Vector2(below.x, below.y) / below.z).distance_to(Vector2(11.5, 20.5) * 16.0) < 0.05, "and the pixel at the player's feet is the player's place")
 	check_eq(map.world.try_step(player.actor, TDir.DOWN, TMotion.WALK), TCollision.NONE, "the player walks onto higher ground")
 	for i: int in 8:
 		map.tick()
@@ -69,6 +84,35 @@ func run() -> void:
 	map.tick()
 	view.sync()
 	check_eq(material.get_shader_parameter("region"), Vector4(0.0, 64.0, 32.0, 32.0), "a turn shows the row of that side")
+	var drawn: Painted = Painted.new()
+	drawn.position = Vector2(0.0, -40.0)
+	player.add_child(drawn)
+	view.sync()
+	var painted: ShaderMaterial = null
+	for piece: Node in figure.get_children():
+		var part: MeshInstance3D = piece as MeshInstance3D
+		var shown_with: ShaderMaterial = part.material_override as ShaderMaterial
+		if part.visible and shown_with != null and shown_with.get_shader_parameter("region") == Vector4(4.0, 8.0, 16.0, 12.0):
+			painted = shown_with
+	check(painted != null, "something a character draws in code is shown when it says what it draws (view_picture)")
+	check(painted != null and painted.get_shader_parameter("offset") == Vector2(0.0, 30.0), "at its place over the character")
+	player.remove_child(drawn)
+	drawn.free()
+	var effect: TStepEffects.Effect = TStepEffects.Effect.new()
+	effect.texture = player.sheet
+	effect.frames = 1
+	effect.hold = true
+	var grass: TStepEffectSprite = TStepEffectSprite.new()
+	grass.setup(effect, player.actor, player.actor.cell, map)
+	map.add_child(grass)
+	view.sync()
+	var standing: Node3D = view.effect_figure_of(grass)
+	check(standing != null and standing.visible, "a step effect on a cell (tall grass) is shown in the 3D view")
+	check(standing != null and standing.position.is_equal_approx(Vector3(player.actor.cell.x + 0.5, map.height_at(player.actor.cell), player.actor.cell.y + 0.5)), "on its cell, at the ground's height")
+	map.remove_child(grass)
+	grass.free()
+	view.sync()
+	check(not is_instance_valid(standing) or standing.is_queued_for_deletion(), "and leaves with it")
 	var other: TesseraActor = TesseraActor.new()
 	other.name = &"Other"
 	other.sheet = load(SHEET) as Texture2D

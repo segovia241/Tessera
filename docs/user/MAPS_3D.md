@@ -39,8 +39,26 @@ gate (`maps/aspertia_gate.tscn`), Route 19 (`maps/route_19.tscn`) and Floccesy T
 (`maps/floccesy_town.tscn`). The city, the gate and the route are joined by their warps. Collisions,
 heights, tall grass and water are the game's own.
 
+## The same map painted with a GridMap
+
+`maps/aspertia_city_pieces.tscn` is Aspertia City again, with the same terrain, player and warps, but
+its `Models` node holds two `GridMap` nodes instead of the game's models: `Terrain`, painted with the
+game's own ground and walls cut cell by cell (4,770 different pieces), and `Props`, with every house,
+sign and lamp as one item. Both use the library `tilesets/bw2_pieces_aspertia_city.res`, so the map can
+be repainted cell by cell in Godot's editor. Seen from the game's camera it differs from the model map
+in under 1 % of the pixels (the order of see-through fences).
+
+## In the 3D view
+
+- Tall grass plays its step effect over the character's feet; the template's effect is Emerald's.
+- A balloon over a character (talking to the Pokémon that follows) is shown.
+- Wild encounters, talking, surfing and playing online work as on a 2D map. The maps taken from the
+  game have no encounter table of their own yet, and their ponds are closed by the game's own
+  collisions, so Surf cannot be started on them.
+
 ## Not done yet
 
-- Tall grass does not move or cover the character's feet, and water has no reflections.
+- Water has no reflections, and footprints (effects that lie flat and turn) are not drawn.
+- Other players' name tags are not drawn.
 - The map editor does not show or edit a 3D map.
 - Doors of buildings whose inside is not in the template lead nowhere.

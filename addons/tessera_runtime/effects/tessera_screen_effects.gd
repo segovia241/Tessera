@@ -175,6 +175,9 @@ func _update() -> void:
 	_material.set_shader_parameter(&"view_origin", origin)
 	_material.set_shader_parameter(&"stretch", stretch_of(get_viewport()))
 	_material.set_shader_parameter(&"cloud_time", _clock)
+	_material.set_shader_parameter(&"ground_3d", shown_map.has_ground_view())
+	if shown_map.has_ground_view():
+		_material.set_shader_parameter(&"ground_view", shown_map.ground_view())
 	_light(get_tree().current_scene as TesseraMap, origin, view.get_scale())
 
 

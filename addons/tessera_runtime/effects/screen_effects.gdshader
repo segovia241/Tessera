@@ -18,6 +18,10 @@ uniform vec3 cloud_tint : source_color = vec3(0.55, 0.6, 0.78);
 uniform vec2 world_offset = vec2(0.0);
 uniform vec2 world_scale = vec2(1.0);
 uniform float cloud_time = 0.0;
+// On a map seen in 3D: from the game's pixel on the screen to the place on the ground it shows, in
+// the map's pixels (a projective map: divide x and y by z), so the cloud shadows lie on the ground.
+uniform bool ground_3d = false;
+uniform mat3 ground_view = mat3(1.0);
 
 uniform vec3 day_tint = vec3(1.0);
 uniform float night = 0.0;
@@ -71,6 +75,10 @@ void fragment() {
 	vec3 colour = texture(screen_texture, uv).rgb;
 	if (cloud_strength > 0.0) {
 		vec2 ground = (game + world_offset) / world_scale;
+		if (ground_3d) {
+			vec3 seen = ground_view * vec3(game, 1.0);
+			ground = seen.xy / seen.z;
+		}
 		float low = texture(cloud_noise, (ground + cloud_wind * cloud_time) / cloud_scale).r;
 		float high = texture(cloud_noise, (ground + cloud_wind * cloud_time * 1.7) / (cloud_scale * 0.47) + vec2(0.37, 0.11)).r;
 		float shade = smoothstep(cloud_cover - cloud_softness, cloud_cover + cloud_softness, low * 0.92 + high * 0.08);

@@ -148,7 +148,8 @@ def write_scene(root, zone, info, terrain, zones):
         '[ext_resource type="Resource" path="%s/%s_terrain.tres" id="terrain"]' % (root["maps_res"], zone),
         '[ext_resource type="Script" path="%s/nodes/tessera_player.gd" id="player"]' % RUNTIME,
         '[ext_resource type="Texture2D" path="%s/%s" id="sheet"]' % (root["assets_res"], PLAYER_SHEET),
-        '[ext_resource type="Script" path="%s/nodes/tessera_warp.gd" id="warp"]' % RUNTIME]
+        '[ext_resource type="Script" path="%s/nodes/tessera_warp.gd" id="warp"]' % RUNTIME,
+        '[ext_resource type="Script" path="%s/nodes/tessera_network.gd" id="network"]' % RUNTIME]
     for index, model in enumerate(models):
         out.append('[ext_resource type="PackedScene" path="%s" id="m%d"]' % (asset_path(root, model), index))
     out += ["", '[sub_resource type="Environment" id="env"]', "background_mode = 1",
@@ -170,6 +171,8 @@ def write_scene(root, zone, info, terrain, zones):
         '[node name="Player" type="Node2D" parent="."]',
         "position = Vector2(%d, %d)" % (start[0] * PIXELS + PIXELS // 2, start[1] * PIXELS + PIXELS),
         'script = ExtResource("player")', 'sheet = ExtResource("sheet")', "",
+        '[node name="Network" type="Node" parent="."]', "process_physics_priority = -1", 'script = ExtResource("network")',
+        "shared_maps = PackedStringArray(%s)" % ", ".join('"%s/%s.tscn"' % (root["maps_res"], other) for other in zones), "",
         '[node name="Warps" type="Node2D" parent="."]', ""]
     for index, warp in enumerate(info.get("warps", [])):
         cell = warp["casilla"]

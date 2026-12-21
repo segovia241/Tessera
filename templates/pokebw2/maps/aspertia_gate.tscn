@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://addons/tessera_runtime/nodes/tessera_player.gd" id="player"]
 [ext_resource type="Texture2D" path="res://assets/bw2/characters/nate.png" id="sheet"]
 [ext_resource type="Script" path="res://addons/tessera_runtime/nodes/tessera_warp.gd" id="warp"]
+[ext_resource type="Script" path="res://addons/tessera_runtime/nodes/tessera_network.gd" id="network"]
 [ext_resource type="PackedScene" path="res://assets/bw2/campo/mapas/shared_chip_counter_16/route_gate_m_gate01_00_00/model.glb" id="m0"]
 [ext_resource type="PackedScene" path="res://assets/bw2/campo/props/interior/mobiliario/chair01/model.glb" id="m1"]
 [ext_resource type="PackedScene" path="res://assets/bw2/campo/props/interior/comunes/dust01/model.glb" id="m2"]
@@ -43,6 +44,11 @@ environment = SubResource("env")
 position = Vector2(88, 80)
 script = ExtResource("player")
 sheet = ExtResource("sheet")
+
+[node name="Network" type="Node" parent="."]
+process_physics_priority = -1
+script = ExtResource("network")
+shared_maps = PackedStringArray("res://maps/aspertia_city.tscn", "res://maps/aspertia_gate.tscn", "res://maps/route_19.tscn", "res://maps/floccesy_town.tscn")
 
 [node name="Warps" type="Node2D" parent="."]
 

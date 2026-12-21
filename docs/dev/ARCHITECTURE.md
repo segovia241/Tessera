@@ -427,5 +427,22 @@ wrap modes of the original, which glTF import loses and the terrain's `wraps` ke
 data (`data/mapas3d/<zone>.json`, `graphics/bw2_campo`): pokebw2's terrain planes give the heights,
 its tile types the collisions (flag 0x1), water (flag 0x2) and tall grass (classes 0x4 and 0x6).
 
-Tests: `tests/run.sh test_map_3d test_followers_3d`. Not reproduced: the 2D field effects (tall
-grass, footprints, water) are not drawn in the 3D view; the map editor does not open these maps.
+The view also shows the step effects that stand on a cell (`TStepEffectSprite` without `turn`) and
+whatever a child of a character draws in code, when that node has `view_picture()` (the balloon,
+`TBw2WildEmote`). Figures are kept by instance id, since characters are freed by others (a network
+player leaving).
+
+`tools/maps/slice_bw2_map_pieces.py` cuts a zone's models along the cell grid into deduplicated
+pieces (it reads the layout of `tools/maps/extract_bw2_tile_layout.py`), and
+`tools/maps/make_bw2_piece_map.gd`, run inside a game project, makes the MeshLibrary and the
+`<zone>_pieces.tscn` map: the model map's scene with two GridMaps under `Models`. Collisions and
+heights stay the terrain's, so both maps play the same.
+
+The screen effects are drawn over the screen in 2D. Their cloud shadows must lie on the ground, so
+`TesseraScreenEffects` asks the map (`TesseraMap.has_ground_view`, `ground_view`): a 3D map answers
+with the projective map from a screen pixel to the ground at the player's level (`TMapView3D.ground_view`,
+the camera's ray through the pixel met with that level), which the shader uses instead of the 2D
+camera's offset. The night lights of lamps and windows still use the 2D place.
+
+Tests: `tests/run.sh test_map_3d test_followers_3d`. Not reproduced: effects that turn with the walker
+(footprints), water reflections, name tags; the map editor does not open these maps.

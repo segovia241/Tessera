@@ -455,6 +455,18 @@ func _on_interacted(actor: TActor, target: TActor, cell: Vector2i) -> void:
 	actor_interacted.emit(node_for_actor(actor), node_for_actor(target), cell)
 
 
+## Whether the map is seen through a 3D camera instead of the 2D one (TesseraMap3D), so what is drawn
+## over the screen and must lie on the ground (cloud shadows) asks `ground_view` where each pixel is.
+func has_ground_view() -> bool:
+	return false
+
+
+## From a pixel of the game's screen, as (x, y, 1), to the place on the ground it shows, in the map's
+## pixels: divide the result's x and y by its z.
+func ground_view() -> Basis:
+	return Basis.IDENTITY
+
+
 func handles_talk() -> bool:
 	return not talk_started.get_connections().is_empty()
 
