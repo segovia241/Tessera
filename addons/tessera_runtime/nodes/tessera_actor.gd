@@ -339,6 +339,12 @@ func _apply_frame(dir: int, column: int, jump: int) -> void:
 	_apply_sink(frame_size.y)
 
 
+## Whether `sprite` is this character's ground shadow, for a view that lays it on the ground itself
+## (TMapView3D).
+func is_shadow(sprite: Sprite2D) -> bool:
+	return sprite != null and sprite == _shadow
+
+
 ## The shadow for a character whose frames are `frame_width` pixels wide: a pixel oval a bit under half
 ## that wide, like the one Black 2 and White 2 draw under their 32-pixel characters.
 static func shadow_texture(frame_width: int) -> ImageTexture:

@@ -402,3 +402,30 @@ Multiplayer must work over the internet, not only on a LAN. Transports sit behin
   GDExtension on desktop and mobile; the transport reports itself unavailable without it.
 - Later: a signaling/matchmaking server replaces the manual invite code exchange and a TURN relay
   covers strict NATs. Both plug in as transports or signaling providers without touching game sync.
+
+## 3D maps
+
+`TesseraMap3D` (`addons/tessera_runtime/nodes/tessera_map_3d.gd`) extends `TesseraMap`, so the world,
+the actors, the warps, `TMapTravel`, the scripts and `TFollowers` run on it unchanged. It differs in
+two places:
+
+- `build_grid()` makes the `TMapGrid` from a `TModelTerrain3D` (`addons/tessera_runtime/maps3d/`): one
+  entry per cell with its height, whether it blocks and its behavior. Every cell is on the map's
+  default elevation; heights are only for drawing, as in Black 2 / White 2, where the collision is
+  flat.
+- `build()` hides the map's 2D drawing and adds a `TMapView3D`, which each frame copies every
+  `Sprite2D` a `TesseraActor` draws (sheet frame, surf mount, balloons) to a quad drawn by
+  `t_actor_3d.gdshader`: a billboard anchored at the character's feet, snapped to screen pixels, with
+  its depth taken from an upright plane so that it sorts with the models. The shadow
+  (`TesseraActor.is_shadow`) is laid flat on the ground. The view's camera follows the first player
+  with B2W2's field of view, pitch and distance.
+
+The models are drawn with `TModelMaterial3D` (unshaded, nearest texels, vertex colors, the texture
+wrap modes of the original, which glTF import loses and the terrain's `wraps` keeps).
+
+`tools/maps/import_bw2_model_maps.py` writes the template's B2W2 maps from NoomEngine's extracted
+data (`data/mapas3d/<zone>.json`, `graphics/bw2_campo`): pokebw2's terrain planes give the heights,
+its tile types the collisions (flag 0x1), water (flag 0x2) and tall grass (classes 0x4 and 0x6).
+
+Tests: `tests/run.sh test_map_3d test_followers_3d`. Not reproduced: the 2D field effects (tall
+grass, footprints, water) are not drawn in the 3D view; the map editor does not open these maps.

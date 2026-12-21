@@ -1,0 +1,189 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_runtime/nodes/tessera_map_3d.gd" id="map"]
+[ext_resource type="Resource" path="res://maps/aspertia_city_terrain.tres" id="terrain"]
+[ext_resource type="Script" path="res://addons/tessera_runtime/nodes/tessera_player.gd" id="player"]
+[ext_resource type="Texture2D" path="res://assets/bw2/characters/nate.png" id="sheet"]
+[ext_resource type="Script" path="res://addons/tessera_runtime/nodes/tessera_warp.gd" id="warp"]
+[ext_resource type="PackedScene" path="res://assets/bw2/campo/mapas/aspertia_city/overworld_2_map01_21/model.glb" id="m0"]
+[ext_resource type="PackedScene" path="res://assets/bw2/campo/mapas/shared_dansa01a/overworld_2_map02_21/model.glb" id="m1"]
+[ext_resource type="PackedScene" path="res://assets/bw2/campo/mapas/aspertia_city/overworld_2_map01_22/model.glb" id="m2"]
+[ext_resource type="PackedScene" path="res://assets/bw2/campo/mapas/aspertia_city/overworld_2_map01_23/model.glb" id="m3"]
+[ext_resource type="PackedScene" path="res://assets/bw2/campo/props/exterior/carteles/sign04/model.glb" id="m4"]
+[ext_resource type="PackedScene" path="res://assets/bw2/campo/props/exterior/cielo/c12_cloud01/model.glb" id="m5"]
+[ext_resource type="PackedScene" path="res://assets/bw2/campo/props/exterior/cielo/c12_sky/model.glb" id="m6"]
+[ext_resource type="PackedScene" path="res://assets/bw2/campo/props/exterior/rocas/rock_01/model.glb" id="m7"]
+[ext_resource type="PackedScene" path="res://assets/bw2/campo/props/exterior/carteles/sign01/model.glb" id="m8"]
+[ext_resource type="PackedScene" path="res://assets/bw2/campo/props/exterior/rocas/rock_02/model.glb" id="m9"]
+[ext_resource type="PackedScene" path="res://assets/bw2/campo/props/exterior/vallas/gate_01/model.glb" id="m10"]
+[ext_resource type="PackedScene" path="res://assets/bw2/campo/props/exterior/carteles/sign03/model.glb" id="m11"]
+[ext_resource type="PackedScene" path="res://assets/bw2/campo/props/exterior/comunes/out_dust01/model.glb" id="m12"]
+[ext_resource type="PackedScene" path="res://assets/bw2/campo/props/exterior/aspertia_city/c12_house_01/model.glb" id="m13"]
+[ext_resource type="PackedScene" path="res://assets/bw2/campo/props/exterior/aspertia_city/c12_house_02/model.glb" id="m14"]
+[ext_resource type="PackedScene" path="res://assets/bw2/campo/props/exterior/mobiliario/pc_01/model.glb" id="m15"]
+[ext_resource type="PackedScene" path="res://assets/bw2/campo/props/exterior/arboles/plant_01/model.glb" id="m16"]
+[ext_resource type="PackedScene" path="res://assets/bw2/campo/props/exterior/carteles/sign02/model.glb" id="m17"]
+[ext_resource type="PackedScene" path="res://assets/bw2/campo/props/exterior/aspertia_city/c12_build_01/model.glb" id="m18"]
+[ext_resource type="PackedScene" path="res://assets/bw2/campo/props/exterior/aspertia_city/c12_gym_01/model.glb" id="m19"]
+
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+background_color = Color(0.5161, 0.7742, 0.9677, 1)
+
+[node name="AspertiaCity" type="Node2D"]
+script = ExtResource("map")
+terrain = ExtResource("terrain")
+
+[node name="Models" type="Node3D" parent="."]
+transform = Transform3D(0.0625, 0, 0, 0, 0.0625, 0, 0, 0, 0.0625, 0, 0, 0)
+
+[node name="Chunks" type="Node3D" parent="Models"]
+
+[node name="overworld_2_map01_21" parent="Models/Chunks" instance=ExtResource("m0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 768, 0, 11008)
+
+[node name="overworld_2_map02_21" parent="Models/Chunks" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1280, 0, 11008)
+
+[node name="overworld_2_map01_22" parent="Models/Chunks" instance=ExtResource("m2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 768, 0, 11520)
+
+[node name="overworld_2_map01_23" parent="Models/Chunks" instance=ExtResource("m3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 768, 0, 12032)
+
+[node name="Props" type="Node3D" parent="Models"]
+
+[node name="sign04_00" parent="Models/Props" instance=ExtResource("m4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 856, 16, 11112)
+
+[node name="c12_cloud01_01" parent="Models/Props" instance=ExtResource("m5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 768, -16, 11008)
+
+[node name="c12_sky_02" parent="Models/Props" instance=ExtResource("m6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 768, -16, 11008)
+
+[node name="rock_01_03" parent="Models/Props" instance=ExtResource("m7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1296, 16, 11080)
+
+[node name="rock_01_04" parent="Models/Props" instance=ExtResource("m7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1360, 16, 10856)
+
+[node name="sign01_05" parent="Models/Props" instance=ExtResource("m8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1176, 16, 11000)
+
+[node name="sign04_06" parent="Models/Props" instance=ExtResource("m4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1400, 16, 11112)
+
+[node name="rock_02_07" parent="Models/Props" instance=ExtResource("m9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1160, 96, 10792)
+
+[node name="rock_02_08" parent="Models/Props" instance=ExtResource("m9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1256, 96, 10792)
+
+[node name="rock_02_09" parent="Models/Props" instance=ExtResource("m9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1192, 96, 10792)
+
+[node name="gate_01_10" parent="Models/Props" instance=ExtResource("m10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 856, 16, 11312)
+
+[node name="sign03_11" parent="Models/Props" instance=ExtResource("m11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 792, 16, 11576)
+
+[node name="out_dust01_12" parent="Models/Props" instance=ExtResource("m12")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 536, 144, 11448)
+
+[node name="rock_02_13" parent="Models/Props" instance=ExtResource("m9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 536, 80, 11544)
+
+[node name="rock_02_14" parent="Models/Props" instance=ExtResource("m9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 520, 80, 11560)
+
+[node name="c12_house_01_15" parent="Models/Props" instance=ExtResource("m13")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 944, 16, 11552)
+
+[node name="c12_house_02_16" parent="Models/Props" instance=ExtResource("m14")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 944, 16, 11728)
+
+[node name="pc_01_17" parent="Models/Props" instance=ExtResource("m15")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 776, 16, 11800)
+
+[node name="plant_01_18" parent="Models/Props" instance=ExtResource("m16")]
+transform = Transform3D(-2.22045e-16, 0, -1, 0, 1, 0, 1, 0, -2.22045e-16, 784, 16, 11912)
+
+[node name="plant_01_19" parent="Models/Props" instance=ExtResource("m16")]
+transform = Transform3D(-2.22045e-16, 0, -1, 0, 1, 0, 1, 0, -2.22045e-16, 736, 16, 11912)
+
+[node name="plant_01_20" parent="Models/Props" instance=ExtResource("m16")]
+transform = Transform3D(-2.22045e-16, 0, -1, 0, 1, 0, 1, 0, -2.22045e-16, 688, 16, 11912)
+
+[node name="sign02_21" parent="Models/Props" instance=ExtResource("m17")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 904, 16, 11832)
+
+[node name="c12_build_01_22" parent="Models/Props" instance=ExtResource("m18")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 768, 16, 12160)
+
+[node name="c12_house_01_23" parent="Models/Props" instance=ExtResource("m13")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 688, 16, 11984)
+
+[node name="c12_house_01_24" parent="Models/Props" instance=ExtResource("m13")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 608, 16, 12160)
+
+[node name="c12_house_02_25" parent="Models/Props" instance=ExtResource("m14")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 768, 16, 11984)
+
+[node name="c12_gym_01_26" parent="Models/Props" instance=ExtResource("m19")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 624, 16, 11792)
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Player" type="Node2D" parent="."]
+position = Vector2(760, 12208)
+script = ExtResource("player")
+sheet = ExtResource("sheet")
+
+[node name="Warps" type="Node2D" parent="."]
+
+[node name="Warp0" type="Node2D" parent="Warps"]
+position = Vector2(840, 11368)
+script = ExtResource("warp")
+target_map = "res://maps/aspertia_gate.tscn"
+target_warp = &"Warp0"
+size = Vector2i(3, 1)
+arrival_facing = 1
+
+[node name="Warp1" type="Node2D" parent="Warps"]
+position = Vector2(760, 12184)
+script = ExtResource("warp")
+size = Vector2i(1, 1)
+arrival_facing = 1
+
+[node name="Warp2" type="Node2D" parent="Warps"]
+position = Vector2(616, 12184)
+script = ExtResource("warp")
+size = Vector2i(1, 1)
+arrival_facing = 1
+
+[node name="Warp3" type="Node2D" parent="Warps"]
+position = Vector2(696, 12008)
+script = ExtResource("warp")
+size = Vector2i(1, 1)
+arrival_facing = 1
+
+[node name="Warp4" type="Node2D" parent="Warps"]
+position = Vector2(632, 11816)
+script = ExtResource("warp")
+size = Vector2i(1, 1)
+arrival_facing = 1
+
+[node name="Warp5" type="Node2D" parent="Warps"]
+position = Vector2(776, 11832)
+script = ExtResource("warp")
+size = Vector2i(1, 1)
+arrival_facing = 1
+
+[node name="Warp6" type="Node2D" parent="Warps"]
+position = Vector2(952, 11576)
+script = ExtResource("warp")
+size = Vector2i(1, 1)
+arrival_facing = 1

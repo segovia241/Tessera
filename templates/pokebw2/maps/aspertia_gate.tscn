@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tessera_runtime/nodes/tessera_map_3d.gd" id="map"]
+[ext_resource type="Resource" path="res://maps/aspertia_gate_terrain.tres" id="terrain"]
+[ext_resource type="Script" path="res://addons/tessera_runtime/nodes/tessera_player.gd" id="player"]
+[ext_resource type="Texture2D" path="res://assets/bw2/characters/nate.png" id="sheet"]
+[ext_resource type="Script" path="res://addons/tessera_runtime/nodes/tessera_warp.gd" id="warp"]
+[ext_resource type="PackedScene" path="res://assets/bw2/campo/mapas/shared_chip_counter_16/route_gate_m_gate01_00_00/model.glb" id="m0"]
+[ext_resource type="PackedScene" path="res://assets/bw2/campo/props/interior/mobiliario/chair01/model.glb" id="m1"]
+[ext_resource type="PackedScene" path="res://assets/bw2/campo/props/interior/comunes/dust01/model.glb" id="m2"]
+
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+background_color = Color(0, 0, 0, 1)
+
+[node name="AspertiaGate" type="Node2D"]
+script = ExtResource("map")
+terrain = ExtResource("terrain")
+
+[node name="Models" type="Node3D" parent="."]
+transform = Transform3D(0.0625, 0, 0, 0, 0.0625, 0, 0, 0, 0.0625, 0, 0, 0)
+
+[node name="Chunks" type="Node3D" parent="Models"]
+
+[node name="route_gate_m_gate01_00_00" parent="Models/Chunks" instance=ExtResource("m0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 256, 0, 256)
+
+[node name="Props" type="Node3D" parent="Models"]
+
+[node name="chair01_00" parent="Models/Props" instance=ExtResource("m1")]
+transform = Transform3D(-2.22045e-16, 0, -1, 0, 1, 0, 1, 0, -2.22045e-16, 152, 0, 72)
+
+[node name="chair01_01" parent="Models/Props" instance=ExtResource("m1")]
+transform = Transform3D(-2.22045e-16, 0, -1, 0, 1, 0, 1, 0, -2.22045e-16, 152, 0, 56)
+
+[node name="dust01_02" parent="Models/Props" instance=ExtResource("m2")]
+transform = Transform3D(-2.22045e-16, 0, -1, 0, 1, 0, 1, 0, -2.22045e-16, 152, 0, 40)
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Player" type="Node2D" parent="."]
+position = Vector2(88, 80)
+script = ExtResource("player")
+sheet = ExtResource("sheet")
+
+[node name="Warps" type="Node2D" parent="."]
+
+[node name="Warp0" type="Node2D" parent="Warps"]
+position = Vector2(72, 232)
+script = ExtResource("warp")
+target_map = "res://maps/aspertia_city.tscn"
+target_warp = &"Warp0"
+size = Vector2i(3, 1)
+arrival_facing = 2
+
+[node name="Warp1" type="Node2D" parent="Warps"]
+position = Vector2(72, 24)
+script = ExtResource("warp")
+target_map = "res://maps/route_19.tscn"
+target_warp = &"Warp0"
+size = Vector2i(3, 1)
+arrival_facing = 1
